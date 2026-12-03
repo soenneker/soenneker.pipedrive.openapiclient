@@ -4724,7 +4724,7 @@
           "Persons"
         ],
         "summary": "Add a new person",
-        "description": "Adds a new person.\u003Cbr\u003EThe \u0060im\u0060, \u0060postal_address\u0060, \u0060notes\u0060, \u0060birthday\u0060 and \u0060job_title\u0060 fields don\u0027t exist by default in Pipedrive and are only created when you set up your contact sync \u2014 attempting to set any of them without contact sync enabled returns a 403.\u003Cbr\u003EIf the company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also accept and return the \u0060marketing_status\u0060 field.\u003Cbr\u003EIf the company has the Email tracking consent setting enabled, then this endpoint will also accept and return the \u0060track_open\u0060 and \u0060track_click\u0060 fields.",
+        "description": "Adds a new person.\u003Cbr\u003EThe \u0060im\u0060, \u0060postal_address\u0060, \u0060notes\u0060, \u0060birthday\u0060 and \u0060job_title\u0060 fields don\u0027t exist by default in Pipedrive and are only created when you set up your contact sync \u2014 attempting to set any of them without contact sync enabled returns a 403.\u003Cbr\u003EIf the company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also accept and return the \u0060marketing_status\u0060 field.\u003Cbr\u003EIf the company has the Email tracking consent setting enabled, then this endpoint will also accept and return the \u0060track_open\u0060 and \u0060track_click\u0060 fields.\u003Cbr\u003ETo set the first and last name separately, send both \u0060first_name\u0060 and \u0060last_name\u0060 instead of \u0060name\u0060. Don\u0027t combine them with \u0060name\u0060 or send only one of them.",
         "operationId": "AddPerson",
         "requestBody": {
           "content": {
@@ -4831,7 +4831,7 @@
           }
         ],
         "x-token-cost": 5,
-        "x-tool-description": "Creates a new contact person, requiring only a name. The im, postal_address, notes, birthday, and job_title fields are only accepted when contact sync is enabled for the company; otherwise the request returns 403. If the company uses the Campaigns product, this endpoint also accepts and returns the marketing_status field. If the company has the Email tracking consent setting enabled, this endpoint also accepts and returns the track_open and track_click fields."
+        "x-tool-description": "Creates a new contact person, requiring either a name or both first_name and last_name (never mixed with name, never only one of them). The im, postal_address, notes, birthday, and job_title fields are only accepted when contact sync is enabled for the company; otherwise the request returns 403. If the company uses the Campaigns product, this endpoint also accepts and returns the marketing_status field. If the company has the Email tracking consent setting enabled, this endpoint also accepts and returns the track_open and track_click fields."
       }
     },
     "/persons/{id}": {
@@ -5047,7 +5047,7 @@
           "Persons"
         ],
         "summary": "Update a person",
-        "description": "Updates the properties of a person. \u003Cbr\u003EThe \u0060im\u0060, \u0060postal_address\u0060, \u0060notes\u0060, \u0060birthday\u0060 and \u0060job_title\u0060 fields don\u0027t exist by default in Pipedrive and are only created when you set up your contact sync \u2014 attempting to set any of them without contact sync enabled returns a 403. \u003Cbr\u003EIf the company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also accept and return the \u0060marketing_status\u0060 field. \u003Cbr\u003EIf the company has the Email tracking consent setting enabled, then this endpoint will also accept and return the \u0060track_open\u0060 and \u0060track_click\u0060 fields.",
+        "description": "Updates the properties of a person. \u003Cbr\u003EThe \u0060im\u0060, \u0060postal_address\u0060, \u0060notes\u0060, \u0060birthday\u0060 and \u0060job_title\u0060 fields don\u0027t exist by default in Pipedrive and are only created when you set up your contact sync \u2014 attempting to set any of them without contact sync enabled returns a 403. \u003Cbr\u003EIf the company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also accept and return the \u0060marketing_status\u0060 field. \u003Cbr\u003EIf the company has the Email tracking consent setting enabled, then this endpoint will also accept and return the \u0060track_open\u0060 and \u0060track_click\u0060 fields. \u003Cbr\u003ETo change the first or last name separately, send \u0060first_name\u0060 and/or \u0060last_name\u0060 instead of \u0060name\u0060; a part you leave out keeps its current value. Don\u0027t combine them with \u0060name\u0060.",
         "operationId": "UpdatePerson",
         "parameters": [
           {
@@ -5165,7 +5165,7 @@
           }
         ],
         "x-token-cost": 5,
-        "x-tool-description": "Updates a contact person. The im, postal_address, notes, birthday, and job_title fields are only accepted when contact sync is enabled for the company; otherwise the request returns 403. If the company uses the Campaigns product, this endpoint also accepts and returns the marketing_status field. If the company has the Email tracking consent setting enabled, this endpoint also accepts and returns the track_open and track_click fields (no_preference_set, consent_given, or consent_declined)."
+        "x-tool-description": "Updates a contact person. To change the name, send either name, or first_name and/or last_name (never mixed with name; a part left out keeps its current value). The im, postal_address, notes, birthday, and job_title fields are only accepted when contact sync is enabled for the company; otherwise the request returns 403. If the company uses the Campaigns product, this endpoint also accepts and returns the marketing_status field. If the company has the Email tracking consent setting enabled, this endpoint also accepts and returns the track_open and track_click fields (no_preference_set, consent_given, or consent_declined)."
       }
     },
     "/persons/{id}/followers": {
@@ -15818,14 +15818,19 @@
         }
       },
       "AddPersonRequest": {
-        "required": [
-          "name"
-        ],
         "type": "object",
         "properties": {
           "name": {
             "type": "string",
-            "description": "The name of the person"
+            "description": "The name of the person. Required unless both \u0060first_name\u0060 and \u0060last_name\u0060 are given; do not combine it with them."
+          },
+          "first_name": {
+            "type": "string",
+            "description": "The first name of the person. Must be sent together with \u0060last_name\u0060 and cannot be combined with \u0060name\u0060. Can be an empty string if \u0060last_name\u0060 is not empty. The value is saved as given, without automatic name splitting."
+          },
+          "last_name": {
+            "type": "string",
+            "description": "The last name of the person. Must be sent together with \u0060first_name\u0060 and cannot be combined with \u0060name\u0060. Can be an empty string if \u0060first_name\u0060 is not empty. The value is saved as given, without automatic name splitting."
           },
           "owner_id": {
             "type": "integer",
@@ -15944,7 +15949,15 @@
         "properties": {
           "name": {
             "type": "string",
-            "description": "The name of the person"
+            "description": "The name of the person. Cannot be combined with \u0060first_name\u0060 or \u0060last_name\u0060."
+          },
+          "first_name": {
+            "type": "string",
+            "description": "The first name of the person. Cannot be combined with \u0060name\u0060. If sent without \u0060last_name\u0060, the person\u0027s current last name is kept. The value is saved as given, without automatic name splitting."
+          },
+          "last_name": {
+            "type": "string",
+            "description": "The last name of the person. Cannot be combined with \u0060name\u0060. If sent without \u0060first_name\u0060, the person\u0027s current first name is kept. The value is saved as given, without automatic name splitting."
           },
           "owner_id": {
             "type": "integer",
