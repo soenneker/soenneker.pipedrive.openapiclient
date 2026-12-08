@@ -22,7 +22,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Deals.Products
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ProductsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/deals/products?deal_ids={deal_ids}{&cursor*,limit*,sort_by*,sort_direction*}", pathParameters)
+        public ProductsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/deals/products?deal_ids={deal_ids}{&cursor*,custom_fields,limit*,sort_by*,sort_direction*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Deals.Products
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ProductsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/deals/products?deal_ids={deal_ids}{&cursor*,limit*,sort_by*,sort_direction*}", rawUrl)
+        public ProductsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/deals/products?deal_ids={deal_ids}{&cursor*,custom_fields,limit*,sort_by*,sort_direction*}", rawUrl)
         {
         }
         /// <summary>
@@ -94,6 +94,16 @@ namespace Soenneker.Pipedrive.OpenApiClient.Deals.Products
 #else
             [QueryParameter("cursor")]
             public string Cursor { get; set; }
+#endif
+            /// <summary>Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("custom_fields")]
+            public string[]? CustomFields { get; set; }
+#nullable restore
+#else
+            [QueryParameter("custom_fields")]
+            public string[] CustomFields { get; set; }
 #endif
             /// <summary>An array of integers with the IDs of the deals for which the attached products will be returned. A maximum of 100 deal IDs can be provided.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

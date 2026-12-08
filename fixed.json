@@ -2160,6 +2160,20 @@
             "schema": {
               "$ref": "#/components/schemas/GetDealsProductsSortDirectionParameter"
             }
+          },
+          {
+            "name": "custom_fields",
+            "in": "query",
+            "description": "Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.\u003Cbr/\u003EA maximum of 15 keys is allowed.",
+            "explode": false,
+            "schema": {
+              "maxItems": 15,
+              "uniqueItems": true,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         ],
         "responses": {
@@ -2194,7 +2208,10 @@
                       "is_enabled": true,
                       "billing_frequency": "one-time",
                       "billing_frequency_cycles": null,
-                      "billing_start_date": "2019-12-19"
+                      "billing_start_date": "2019-12-19",
+                      "custom_fields": {
+                        "946947d1b02fd3ef20798d6112ec5d895a686a21": "SN-1234"
+                      }
                     }
                   ],
                   "additional_data": {
@@ -2434,6 +2451,20 @@
             "schema": {
               "$ref": "#/components/schemas/GetDealProductsSortDirectionParameter"
             }
+          },
+          {
+            "name": "custom_fields",
+            "in": "query",
+            "description": "Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.\u003Cbr/\u003EA maximum of 15 keys is allowed.",
+            "explode": false,
+            "schema": {
+              "maxItems": 15,
+              "uniqueItems": true,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         ],
         "responses": {
@@ -2468,7 +2499,10 @@
                       "is_enabled": true,
                       "billing_frequency": "one-time",
                       "billing_frequency_cycles": null,
-                      "billing_start_date": "2019-12-19"
+                      "billing_start_date": "2019-12-19",
+                      "custom_fields": {
+                        "946947d1b02fd3ef20798d6112ec5d895a686a21": "SN-1234"
+                      }
                     }
                   ],
                   "additional_data": {
@@ -2553,7 +2587,10 @@
                     "is_enabled": true,
                     "billing_frequency": "one-time",
                     "billing_frequency_cycles": null,
-                    "billing_start_date": "2019-12-19"
+                    "billing_start_date": "2019-12-19",
+                    "custom_fields": {
+                      "946947d1b02fd3ef20798d6112ec5d895a686a21": "SN-1234"
+                    }
                   }
                 }
               }
@@ -2589,7 +2626,10 @@
                     "is_enabled": true,
                     "billing_frequency": "one-time",
                     "billing_frequency_cycles": null,
-                    "billing_start_date": "2019-12-19"
+                    "billing_start_date": "2019-12-19",
+                    "custom_fields": {
+                      "946947d1b02fd3ef20798d6112ec5d895a686a21": "SN-1234"
+                    }
                   }
                 }
               }
@@ -2756,7 +2796,10 @@
                     "is_enabled": true,
                     "billing_frequency": "one-time",
                     "billing_frequency_cycles": null,
-                    "billing_start_date": "2019-12-19"
+                    "billing_start_date": "2019-12-19",
+                    "custom_fields": {
+                      "946947d1b02fd3ef20798d6112ec5d895a686a21": "SN-1234"
+                    }
                   }
                 }
               }
@@ -2897,7 +2940,10 @@
                       "is_enabled": true,
                       "billing_frequency": "one-time",
                       "billing_frequency_cycles": null,
-                      "billing_start_date": null
+                      "billing_start_date": null,
+                      "custom_fields": {
+                        "946947d1b02fd3ef20798d6112ec5d895a686a21": null
+                      }
                     },
                     {
                       "id": 2,
@@ -2920,7 +2966,10 @@
                       "is_enabled": true,
                       "billing_frequency": "one-time",
                       "billing_frequency_cycles": null,
-                      "billing_start_date": null
+                      "billing_start_date": null,
+                      "custom_fields": {
+                        "946947d1b02fd3ef20798d6112ec5d895a686a21": null
+                      }
                     }
                   ]
                 }
@@ -2958,7 +3007,10 @@
                       "is_enabled": true,
                       "billing_frequency": "one-time",
                       "billing_frequency_cycles": null,
-                      "billing_start_date": null
+                      "billing_start_date": null,
+                      "custom_fields": {
+                        "946947d1b02fd3ef20798d6112ec5d895a686a21": null
+                      }
                     },
                     {
                       "id": 2,
@@ -2981,7 +3033,10 @@
                       "is_enabled": true,
                       "billing_frequency": "one-time",
                       "billing_frequency_cycles": null,
-                      "billing_start_date": null
+                      "billing_start_date": null,
+                      "custom_fields": {
+                        "946947d1b02fd3ef20798d6112ec5d895a686a21": null
+                      }
                     }
                   ]
                 }
@@ -9456,6 +9511,602 @@
         "x-token-cost": 6
       }
     },
+    "/dealProductFields": {
+      "get": {
+        "tags": [
+          "DealProductFields"
+        ],
+        "summary": "Get all deal product fields",
+        "description": "Returns metadata about all deal product fields in the company. System fields use the same codes as the deal product endpoints, for example \u0060quantity\u0060, \u0060is_enabled\u0060 and \u0060update_time\u0060. The \u0060name\u0060 field holds the name of the linked product and is read-only.",
+        "operationId": "GetDealProductFields",
+        "parameters": [
+          {
+            "name": "include_fields",
+            "in": "query",
+            "description": "Optional comma separated string array of additional data namespaces to include in response",
+            "explode": false,
+            "schema": {
+              "uniqueItems": true,
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/UiVisibilityItem"
+              }
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.",
+            "schema": {
+              "maximum": 500,
+              "minimum": 1,
+              "type": "integer",
+              "example": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "For pagination, the marker (an opaque string value) representing the first item on the next page",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get all deal product fields",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetDealProductFields200Response"
+                },
+                "example": {
+                  "success": true,
+                  "data": [
+                    {
+                      "field_name": "Name",
+                      "field_code": "name",
+                      "field_type": "varchar",
+                      "options": null,
+                      "subfields": null,
+                      "is_custom_field": false,
+                      "is_optional_response_field": false,
+                      "ui_visibility": {
+                        "add_visible_flag": false,
+                        "details_visible_flag": true
+                      }
+                    },
+                    {
+                      "field_name": "Quantity",
+                      "field_code": "quantity",
+                      "field_type": "double",
+                      "options": null,
+                      "subfields": null,
+                      "is_custom_field": false,
+                      "is_optional_response_field": false,
+                      "ui_visibility": {
+                        "add_visible_flag": false,
+                        "details_visible_flag": true
+                      }
+                    },
+                    {
+                      "field_name": "Delivery options",
+                      "field_code": "40characterhashforcustomfieldidentifier",
+                      "field_type": "set",
+                      "options": [
+                        {
+                          "id": 1,
+                          "label": "Express",
+                          "color": "blue"
+                        },
+                        {
+                          "id": 2,
+                          "label": "Standard",
+                          "color": "green"
+                        },
+                        {
+                          "id": 3,
+                          "label": "Pickup",
+                          "color": "orange"
+                        }
+                      ],
+                      "subfields": null,
+                      "is_custom_field": true,
+                      "is_optional_response_field": false,
+                      "ui_visibility": {
+                        "add_visible_flag": true,
+                        "details_visible_flag": true
+                      }
+                    }
+                  ],
+                  "additional_data": {
+                    "next_cursor": "eyJmaWVsZCI6ImlkIiwiZmllbGRWYWx1ZSI6Nywic29ydERpcmVjdGlvbiI6ImFzYyIsImlkIjo3fQ"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "oauth2": [
+              "products:read",
+              "products:full",
+              "product-fields:full"
+            ]
+          }
+        ],
+        "x-token-cost": 10
+      },
+      "post": {
+        "tags": [
+          "DealProductFields"
+        ],
+        "summary": "Create one deal product field",
+        "description": "Creates a new deal product custom field.",
+        "operationId": "AddDealProductField",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddDealProductFieldRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Create one deal product field",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddDealProductField200Response"
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "field_name": "Delivery options",
+                    "field_code": "946947d1b02fd3ef20798d6112ec5d895a686a21",
+                    "field_type": "set",
+                    "options": [
+                      {
+                        "id": 1,
+                        "label": "Express",
+                        "color": "blue"
+                      },
+                      {
+                        "id": 2,
+                        "label": "Standard",
+                        "color": "green"
+                      },
+                      {
+                        "id": 3,
+                        "label": "Pickup",
+                        "color": "orange"
+                      }
+                    ],
+                    "subfields": null,
+                    "is_custom_field": true,
+                    "is_optional_response_field": false,
+                    "ui_visibility": {
+                      "add_visible_flag": false,
+                      "details_visible_flag": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "oauth2": [
+              "products:full",
+              "product-fields:full"
+            ]
+          }
+        ],
+        "x-token-cost": 5
+      }
+    },
+    "/dealProductFields/{fieldCode}": {
+      "get": {
+        "tags": [
+          "DealProductFields"
+        ],
+        "summary": "Get one deal product field",
+        "description": "Returns metadata about a specific deal product field.",
+        "operationId": "GetDealProductField",
+        "parameters": [
+          {
+            "name": "fieldCode",
+            "in": "path",
+            "description": "The unique code identifying the field",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "include_fields",
+            "in": "query",
+            "description": "Optional comma separated string array of additional data namespaces to include in response",
+            "explode": false,
+            "schema": {
+              "uniqueItems": true,
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/UiVisibilityItem"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get one deal product field",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetDealProductField200Response"
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "field_name": "Quantity",
+                    "field_code": "quantity",
+                    "field_type": "double",
+                    "options": null,
+                    "subfields": null,
+                    "is_custom_field": false,
+                    "is_optional_response_field": false,
+                    "ui_visibility": {
+                      "add_visible_flag": false,
+                      "details_visible_flag": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "oauth2": [
+              "products:read",
+              "products:full",
+              "product-fields:full"
+            ]
+          }
+        ],
+        "x-token-cost": 1
+      },
+      "patch": {
+        "tags": [
+          "DealProductFields"
+        ],
+        "summary": "Update one deal product field",
+        "description": "Updates a deal product custom field. The field_code and field_type cannot be changed. At least one field must be provided in the request body.",
+        "operationId": "UpdateDealProductField",
+        "parameters": [
+          {
+            "name": "fieldCode",
+            "in": "path",
+            "description": "The unique code identifying the field",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDealProductFieldRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Get one deal product field",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateDealProductField200Response"
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "field_name": "Quantity",
+                    "field_code": "quantity",
+                    "field_type": "double",
+                    "options": null,
+                    "subfields": null,
+                    "is_custom_field": false,
+                    "is_optional_response_field": false,
+                    "ui_visibility": {
+                      "add_visible_flag": false,
+                      "details_visible_flag": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "oauth2": [
+              "products:full",
+              "product-fields:full"
+            ]
+          }
+        ],
+        "x-token-cost": 5
+      },
+      "delete": {
+        "tags": [
+          "DealProductFields"
+        ],
+        "summary": "Delete one deal product field",
+        "description": "Marks a custom field as deleted.",
+        "operationId": "DeleteDealProductField",
+        "parameters": [
+          {
+            "name": "fieldCode",
+            "in": "path",
+            "description": "The unique code identifying the field",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Delete one deal product field",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteDealProductField200Response"
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "field_name": "Serial number",
+                    "field_code": "946947d1b02fd3ef20798d6112ec5d895a686a21",
+                    "field_type": "varchar",
+                    "options": null,
+                    "subfields": null,
+                    "is_custom_field": true,
+                    "is_optional_response_field": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "oauth2": [
+              "products:full",
+              "product-fields:full"
+            ]
+          }
+        ],
+        "x-token-cost": 3
+      }
+    },
+    "/dealProductFields/{fieldCode}/options": {
+      "post": {
+        "tags": [
+          "DealProductFields"
+        ],
+        "summary": "Add deal product field options in bulk",
+        "description": "Adds new options to a deal product custom field that supports options (enum or set field types). This operation is atomic - all options are added or none are added. Returns only the newly added options.",
+        "operationId": "AddDealProductFieldOptions",
+        "parameters": [
+          {
+            "name": "fieldCode",
+            "in": "path",
+            "description": "The unique code identifying the field",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddDealProductFieldOptionsRequestRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Field options operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddDealProductFieldOptions200Response"
+                },
+                "example": {
+                  "success": true,
+                  "data": [
+                    {
+                      "id": 4,
+                      "label": "Courier"
+                    }
+                  ],
+                  "additional_data": null
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "oauth2": [
+              "products:full",
+              "product-fields:full"
+            ]
+          }
+        ],
+        "x-token-cost": 5
+      },
+      "delete": {
+        "tags": [
+          "DealProductFields"
+        ],
+        "summary": "Delete deal product field options in bulk",
+        "description": "Removes existing options from a deal product custom field. This operation is atomic and fails if any of the specified option IDs do not exist. Returns only the deleted options.",
+        "operationId": "DeleteDealProductFieldOptions",
+        "parameters": [
+          {
+            "name": "fieldCode",
+            "in": "path",
+            "description": "The unique code identifying the field",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteDealProductFieldOptionsRequestRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Field options operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteDealProductFieldOptions200Response"
+                },
+                "example": {
+                  "success": true,
+                  "data": [
+                    {
+                      "id": 4,
+                      "label": "Courier"
+                    }
+                  ],
+                  "additional_data": null
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "oauth2": [
+              "products:full",
+              "product-fields:full"
+            ]
+          }
+        ],
+        "x-token-cost": 3
+      },
+      "patch": {
+        "tags": [
+          "DealProductFields"
+        ],
+        "summary": "Update deal product field options in bulk",
+        "description": "Updates existing options for a deal product custom field. This operation is atomic and fails if any of the specified option IDs do not exist. Returns only the updated options.",
+        "operationId": "UpdateDealProductFieldOptions",
+        "parameters": [
+          {
+            "name": "fieldCode",
+            "in": "path",
+            "description": "The unique code identifying the field",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDealProductFieldOptionsRequestRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Field options operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateDealProductFieldOptions200Response"
+                },
+                "example": {
+                  "success": true,
+                  "data": [
+                    {
+                      "id": 4,
+                      "label": "Courier"
+                    }
+                  ],
+                  "additional_data": null
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          },
+          {
+            "oauth2": [
+              "products:full",
+              "product-fields:full"
+            ]
+          }
+        ],
+        "x-token-cost": 5
+      }
+    },
     "/productFields": {
       "get": {
         "tags": [
@@ -15172,6 +15823,9 @@
             "description": "The ID of the product variation",
             "nullable": true
           },
+          "custom_fields": {
+            "$ref": "#/components/schemas/AddDealProductRequestCustomFields"
+          },
           "billing_frequency": {
             "$ref": "#/components/schemas/AddDealProductRequestBillingFrequency"
           },
@@ -15264,6 +15918,9 @@
             "type": "integer",
             "description": "The ID of the product variation",
             "nullable": true
+          },
+          "custom_fields": {
+            "$ref": "#/components/schemas/UpdateDealProductRequestCustomFields"
           },
           "billing_frequency": {
             "$ref": "#/components/schemas/UpdateDealProductRequestBillingFrequency"
@@ -17224,6 +17881,166 @@
           }
         }
       },
+      "GetDealProductFields200Response": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Whether the request was successful"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetDealProductFields200ResponseDataItem"
+            }
+          },
+          "additional_data": {
+            "$ref": "#/components/schemas/GetDealProductFields200ResponseAdditionalData"
+          }
+        }
+      },
+      "AddDealProductFieldRequest": {
+        "required": [
+          "field_name",
+          "field_type"
+        ],
+        "type": "object",
+        "properties": {
+          "field_name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "description": "Field name"
+          },
+          "field_type": {
+            "$ref": "#/components/schemas/AddDealProductFieldRequestFieldType"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AddDealProductFieldRequestOptionsItem"
+            },
+            "description": "Field options (required for enum and set field types)"
+          },
+          "ui_visibility": {
+            "$ref": "#/components/schemas/AddDealProductFieldRequestUiVisibility"
+          }
+        }
+      },
+      "AddDealProductField200Response": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Whether the request was successful"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AddDealProductField200ResponseData"
+          }
+        }
+      },
+      "GetDealProductField200Response": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Whether the request was successful"
+          },
+          "data": {
+            "$ref": "#/components/schemas/GetDealProductField200ResponseData"
+          }
+        }
+      },
+      "UpdateDealProductFieldRequest": {
+        "minProperties": 1,
+        "type": "object",
+        "properties": {
+          "field_name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "description": "Field name"
+          },
+          "ui_visibility": {
+            "$ref": "#/components/schemas/UpdateDealProductFieldRequestUiVisibility"
+          }
+        }
+      },
+      "UpdateDealProductField200Response": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Whether the request was successful"
+          },
+          "data": {
+            "$ref": "#/components/schemas/UpdateDealProductField200ResponseData"
+          }
+        }
+      },
+      "DeleteDealProductField200Response": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Whether the request was successful"
+          },
+          "data": {
+            "$ref": "#/components/schemas/DeleteDealProductField200ResponseData"
+          }
+        }
+      },
+      "AddDealProductFieldOptions200Response": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AddDealProductFieldOptions200ResponseDataItem"
+            }
+          },
+          "additional_data": {
+            "$ref": "#/components/schemas/AddDealProductFieldOptions200ResponseAdditionalData"
+          }
+        }
+      },
+      "DeleteDealProductFieldOptions200Response": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeleteDealProductFieldOptions200ResponseDataItem"
+            }
+          },
+          "additional_data": {
+            "$ref": "#/components/schemas/DeleteDealProductFieldOptions200ResponseAdditionalData"
+          }
+        }
+      },
+      "UpdateDealProductFieldOptions200Response": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateDealProductFieldOptions200ResponseDataItem"
+            }
+          },
+          "additional_data": {
+            "$ref": "#/components/schemas/UpdateDealProductFieldOptions200ResponseAdditionalData"
+          }
+        }
+      },
       "GetProductFields200Response": {
         "type": "object",
         "properties": {
@@ -18835,6 +19652,27 @@
         },
         "description": "Array of options to update. Each item must contain an ID and the updated label. At least one option is required. The entire request fails if any option does not exist."
       },
+      "AddDealProductFieldOptionsRequestRequestBody": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/AddDealProductFieldOptionsRequestRequestBodyItem"
+        },
+        "description": "Array of options to add. Each item must contain a label. At least one option is required."
+      },
+      "DeleteDealProductFieldOptionsRequestRequestBody": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/DeleteDealProductFieldOptionsRequestRequestBodyItem"
+        },
+        "description": "Array of option IDs to delete. Each item must contain an ID of the option to delete. At least one option ID is required. The entire request fails if any option does not exist."
+      },
+      "UpdateDealProductFieldOptionsRequestRequestBody": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/UpdateDealProductFieldOptionsRequestRequestBodyItem"
+        },
+        "description": "Array of options to update. Each item must contain an ID and the updated label. At least one option is required. The entire request fails if any option does not exist."
+      },
       "AddProductFieldOptionsRequestRequestBody": {
         "type": "array",
         "items": {
@@ -18886,7 +19724,8 @@
           },
           "subject": {
             "type": "string",
-            "description": "The subject of the activity"
+            "description": "The subject of the activity",
+            "nullable": true
           },
           "type": {
             "type": "string",
@@ -18898,7 +19737,8 @@
           },
           "creator_user_id": {
             "type": "integer",
-            "description": "The ID of the user who created the activity"
+            "description": "The ID of the user who created the activity",
+            "nullable": true
           },
           "is_deleted": {
             "type": "boolean",
@@ -18910,7 +19750,8 @@
           },
           "update_time": {
             "type": "string",
-            "description": "The last updated date and time of the activity"
+            "description": "The last updated date and time of the activity",
+            "nullable": true
           },
           "deal_id": {
             "type": "integer",
@@ -18939,7 +19780,8 @@
           },
           "due_date": {
             "type": "string",
-            "description": "The due date of the activity"
+            "description": "The due date of the activity",
+            "nullable": true
           },
           "due_time": {
             "type": "string",
@@ -18983,23 +19825,28 @@
           },
           "conference_meeting_client": {
             "type": "string",
-            "description": "The client used for the conference meeting"
+            "description": "The client used for the conference meeting",
+            "nullable": true
           },
           "conference_meeting_url": {
             "type": "string",
-            "description": "The URL of the conference meeting"
+            "description": "The URL of the conference meeting",
+            "nullable": true
           },
           "conference_meeting_id": {
             "type": "string",
-            "description": "The ID of the conference meeting"
+            "description": "The ID of the conference meeting",
+            "nullable": true
           },
           "public_description": {
             "type": "string",
-            "description": "The public description of the activity"
+            "description": "The public description of the activity",
+            "nullable": true
           },
           "priority": {
             "type": "integer",
-            "description": "The priority of the activity. Mappable to a specific string using activityFields API."
+            "description": "The priority of the activity. Mappable to a specific string using activityFields API.",
+            "nullable": true
           },
           "outcome": {
             "type": "integer",
@@ -19008,7 +19855,8 @@
           },
           "note": {
             "type": "string",
-            "description": "The note of the activity"
+            "description": "The note of the activity",
+            "nullable": true
           },
           "custom_fields": {
             "$ref": "#/components/schemas/GetActivitiesResponseDataItemCustomFields"
@@ -19127,7 +19975,8 @@
           },
           "subject": {
             "type": "string",
-            "description": "The subject of the activity"
+            "description": "The subject of the activity",
+            "nullable": true
           },
           "type": {
             "type": "string",
@@ -19139,7 +19988,8 @@
           },
           "creator_user_id": {
             "type": "integer",
-            "description": "The ID of the user who created the activity"
+            "description": "The ID of the user who created the activity",
+            "nullable": true
           },
           "is_deleted": {
             "type": "boolean",
@@ -19151,7 +20001,8 @@
           },
           "update_time": {
             "type": "string",
-            "description": "The last updated date and time of the activity"
+            "description": "The last updated date and time of the activity",
+            "nullable": true
           },
           "deal_id": {
             "type": "integer",
@@ -19180,7 +20031,8 @@
           },
           "due_date": {
             "type": "string",
-            "description": "The due date of the activity"
+            "description": "The due date of the activity",
+            "nullable": true
           },
           "due_time": {
             "type": "string",
@@ -19224,23 +20076,28 @@
           },
           "conference_meeting_client": {
             "type": "string",
-            "description": "The client used for the conference meeting"
+            "description": "The client used for the conference meeting",
+            "nullable": true
           },
           "conference_meeting_url": {
             "type": "string",
-            "description": "The URL of the conference meeting"
+            "description": "The URL of the conference meeting",
+            "nullable": true
           },
           "conference_meeting_id": {
             "type": "string",
-            "description": "The ID of the conference meeting"
+            "description": "The ID of the conference meeting",
+            "nullable": true
           },
           "public_description": {
             "type": "string",
-            "description": "The public description of the activity"
+            "description": "The public description of the activity",
+            "nullable": true
           },
           "priority": {
             "type": "integer",
-            "description": "The priority of the activity. Mappable to a specific string using activityFields API."
+            "description": "The priority of the activity. Mappable to a specific string using activityFields API.",
+            "nullable": true
           },
           "outcome": {
             "type": "integer",
@@ -19249,7 +20106,8 @@
           },
           "note": {
             "type": "string",
-            "description": "The note of the activity"
+            "description": "The note of the activity",
+            "nullable": true
           },
           "custom_fields": {
             "$ref": "#/components/schemas/AddActivity200ResponseDataCustomFields"
@@ -19274,7 +20132,8 @@
           },
           "subject": {
             "type": "string",
-            "description": "The subject of the activity"
+            "description": "The subject of the activity",
+            "nullable": true
           },
           "type": {
             "type": "string",
@@ -19286,7 +20145,8 @@
           },
           "creator_user_id": {
             "type": "integer",
-            "description": "The ID of the user who created the activity"
+            "description": "The ID of the user who created the activity",
+            "nullable": true
           },
           "is_deleted": {
             "type": "boolean",
@@ -19298,7 +20158,8 @@
           },
           "update_time": {
             "type": "string",
-            "description": "The last updated date and time of the activity"
+            "description": "The last updated date and time of the activity",
+            "nullable": true
           },
           "deal_id": {
             "type": "integer",
@@ -19327,7 +20188,8 @@
           },
           "due_date": {
             "type": "string",
-            "description": "The due date of the activity"
+            "description": "The due date of the activity",
+            "nullable": true
           },
           "due_time": {
             "type": "string",
@@ -19371,23 +20233,28 @@
           },
           "conference_meeting_client": {
             "type": "string",
-            "description": "The client used for the conference meeting"
+            "description": "The client used for the conference meeting",
+            "nullable": true
           },
           "conference_meeting_url": {
             "type": "string",
-            "description": "The URL of the conference meeting"
+            "description": "The URL of the conference meeting",
+            "nullable": true
           },
           "conference_meeting_id": {
             "type": "string",
-            "description": "The ID of the conference meeting"
+            "description": "The ID of the conference meeting",
+            "nullable": true
           },
           "public_description": {
             "type": "string",
-            "description": "The public description of the activity"
+            "description": "The public description of the activity",
+            "nullable": true
           },
           "priority": {
             "type": "integer",
-            "description": "The priority of the activity. Mappable to a specific string using activityFields API."
+            "description": "The priority of the activity. Mappable to a specific string using activityFields API.",
+            "nullable": true
           },
           "outcome": {
             "type": "integer",
@@ -19396,7 +20263,8 @@
           },
           "note": {
             "type": "string",
-            "description": "The note of the activity"
+            "description": "The note of the activity",
+            "nullable": true
           },
           "custom_fields": {
             "$ref": "#/components/schemas/GetActivity200ResponseDataCustomFields"
@@ -19504,7 +20372,8 @@
           },
           "subject": {
             "type": "string",
-            "description": "The subject of the activity"
+            "description": "The subject of the activity",
+            "nullable": true
           },
           "type": {
             "type": "string",
@@ -19516,7 +20385,8 @@
           },
           "creator_user_id": {
             "type": "integer",
-            "description": "The ID of the user who created the activity"
+            "description": "The ID of the user who created the activity",
+            "nullable": true
           },
           "is_deleted": {
             "type": "boolean",
@@ -19528,7 +20398,8 @@
           },
           "update_time": {
             "type": "string",
-            "description": "The last updated date and time of the activity"
+            "description": "The last updated date and time of the activity",
+            "nullable": true
           },
           "deal_id": {
             "type": "integer",
@@ -19557,7 +20428,8 @@
           },
           "due_date": {
             "type": "string",
-            "description": "The due date of the activity"
+            "description": "The due date of the activity",
+            "nullable": true
           },
           "due_time": {
             "type": "string",
@@ -19601,23 +20473,28 @@
           },
           "conference_meeting_client": {
             "type": "string",
-            "description": "The client used for the conference meeting"
+            "description": "The client used for the conference meeting",
+            "nullable": true
           },
           "conference_meeting_url": {
             "type": "string",
-            "description": "The URL of the conference meeting"
+            "description": "The URL of the conference meeting",
+            "nullable": true
           },
           "conference_meeting_id": {
             "type": "string",
-            "description": "The ID of the conference meeting"
+            "description": "The ID of the conference meeting",
+            "nullable": true
           },
           "public_description": {
             "type": "string",
-            "description": "The public description of the activity"
+            "description": "The public description of the activity",
+            "nullable": true
           },
           "priority": {
             "type": "integer",
-            "description": "The priority of the activity. Mappable to a specific string using activityFields API."
+            "description": "The priority of the activity. Mappable to a specific string using activityFields API.",
+            "nullable": true
           },
           "outcome": {
             "type": "integer",
@@ -19626,7 +20503,8 @@
           },
           "note": {
             "type": "string",
-            "description": "The note of the activity"
+            "description": "The note of the activity",
+            "nullable": true
           },
           "custom_fields": {
             "$ref": "#/components/schemas/UpdateActivity200ResponseDataCustomFields"
@@ -20720,6 +21598,9 @@
             "description": "Whether this product is enabled for the deal",
             "default": true
           },
+          "custom_fields": {
+            "$ref": "#/components/schemas/GetDealsProducts200ResponseDataItemCustomFields"
+          },
           "billing_frequency": {
             "$ref": "#/components/schemas/GetDealsProducts200ResponseDataItemBillingFrequency"
           },
@@ -20849,6 +21730,9 @@
             "description": "Whether this product is enabled for the deal",
             "default": true
           },
+          "custom_fields": {
+            "$ref": "#/components/schemas/GetDealProducts200ResponseDataItemCustomFields"
+          },
           "billing_frequency": {
             "$ref": "#/components/schemas/GetDealProducts200ResponseDataItemBillingFrequency"
           },
@@ -20877,6 +21761,10 @@
           }
         },
         "description": "Pagination related data"
+      },
+      "AddDealProductRequestCustomFields": {
+        "type": "object",
+        "description": "An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to \u0060null\u0060. For multi-option fields (field type \u0060set\u0060), use \u0060null\u0060 to clear the selection \u2014 sending an empty array \u0060[]\u0060 is not supported and will result in a validation error."
       },
       "AddDealProduct201ResponseData": {
         "type": "object",
@@ -20955,6 +21843,9 @@
             "description": "Whether this product is enabled for the deal",
             "default": true
           },
+          "custom_fields": {
+            "$ref": "#/components/schemas/AddDealProduct201ResponseDataCustomFields"
+          },
           "billing_frequency": {
             "$ref": "#/components/schemas/AddDealProduct201ResponseDataBillingFrequency"
           },
@@ -20994,6 +21885,10 @@
           }
         },
         "nullable": true
+      },
+      "UpdateDealProductRequestCustomFields": {
+        "type": "object",
+        "description": "An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to \u0060null\u0060. For multi-option fields (field type \u0060set\u0060), use \u0060null\u0060 to clear the selection \u2014 sending an empty array \u0060[]\u0060 is not supported and will result in a validation error."
       },
       "UpdateDealProduct200ResponseData": {
         "type": "object",
@@ -21072,6 +21967,9 @@
             "description": "Whether this product is enabled for the deal",
             "default": true
           },
+          "custom_fields": {
+            "$ref": "#/components/schemas/UpdateDealProduct200ResponseDataCustomFields"
+          },
           "billing_frequency": {
             "$ref": "#/components/schemas/UpdateDealProduct200ResponseDataBillingFrequency"
           },
@@ -21149,6 +22047,9 @@
             "type": "integer",
             "description": "The ID of the product variation",
             "nullable": true
+          },
+          "custom_fields": {
+            "$ref": "#/components/schemas/AddManyDealProductsRequestDataItemCustomFields"
           },
           "billing_frequency": {
             "$ref": "#/components/schemas/AddManyDealProductsRequestDataItemBillingFrequency"
@@ -21244,6 +22145,9 @@
             "type": "boolean",
             "description": "Whether this product is enabled for the deal",
             "default": true
+          },
+          "custom_fields": {
+            "$ref": "#/components/schemas/AddManyDealProductResponseDataItemCustomFields"
           },
           "billing_frequency": {
             "$ref": "#/components/schemas/AddManyDealProductResponseDataItemBillingFrequency"
@@ -22079,7 +22983,8 @@
           },
           "org_id": {
             "type": "integer",
-            "description": "The ID of the organization linked to the person"
+            "description": "The ID of the organization linked to the person",
+            "nullable": true
           },
           "add_time": {
             "type": "string",
@@ -22129,7 +23034,8 @@
           },
           "notes": {
             "type": "string",
-            "description": "Contact sync notes of the person, maximum 10 000 characters, included if contact sync is enabled for the company"
+            "description": "Contact sync notes of the person, maximum 10 000 characters, included if contact sync is enabled for the company",
+            "nullable": true
           },
           "im": {
             "type": "array",
@@ -22140,11 +23046,13 @@
           },
           "birthday": {
             "type": "string",
-            "description": "The birthday of the person, included if contact sync is enabled for the company"
+            "description": "The birthday of the person, included if contact sync is enabled for the company",
+            "nullable": true
           },
           "job_title": {
             "type": "string",
-            "description": "The job title of the person, included if contact sync is enabled for the company"
+            "description": "The job title of the person, included if contact sync is enabled for the company",
+            "nullable": true
           },
           "track_open": {
             "$ref": "#/components/schemas/GetPersonsResponseDataItemTrackOpen"
@@ -22308,7 +23216,8 @@
           },
           "org_id": {
             "type": "integer",
-            "description": "The ID of the organization linked to the person"
+            "description": "The ID of the organization linked to the person",
+            "nullable": true
           },
           "add_time": {
             "type": "string",
@@ -22358,7 +23267,8 @@
           },
           "notes": {
             "type": "string",
-            "description": "Contact sync notes of the person, maximum 10 000 characters, included if contact sync is enabled for the company"
+            "description": "Contact sync notes of the person, maximum 10 000 characters, included if contact sync is enabled for the company",
+            "nullable": true
           },
           "im": {
             "type": "array",
@@ -22369,11 +23279,13 @@
           },
           "birthday": {
             "type": "string",
-            "description": "The birthday of the person, included if contact sync is enabled for the company"
+            "description": "The birthday of the person, included if contact sync is enabled for the company",
+            "nullable": true
           },
           "job_title": {
             "type": "string",
-            "description": "The job title of the person, included if contact sync is enabled for the company"
+            "description": "The job title of the person, included if contact sync is enabled for the company",
+            "nullable": true
           },
           "track_open": {
             "$ref": "#/components/schemas/AddPerson200ResponseDataTrackOpen"
@@ -22420,7 +23332,8 @@
           },
           "org_id": {
             "type": "integer",
-            "description": "The ID of the organization linked to the person"
+            "description": "The ID of the organization linked to the person",
+            "nullable": true
           },
           "add_time": {
             "type": "string",
@@ -22470,7 +23383,8 @@
           },
           "notes": {
             "type": "string",
-            "description": "Contact sync notes of the person, maximum 10 000 characters, included if contact sync is enabled for the company"
+            "description": "Contact sync notes of the person, maximum 10 000 characters, included if contact sync is enabled for the company",
+            "nullable": true
           },
           "im": {
             "type": "array",
@@ -22481,11 +23395,13 @@
           },
           "birthday": {
             "type": "string",
-            "description": "The birthday of the person, included if contact sync is enabled for the company"
+            "description": "The birthday of the person, included if contact sync is enabled for the company",
+            "nullable": true
           },
           "job_title": {
             "type": "string",
-            "description": "The job title of the person, included if contact sync is enabled for the company"
+            "description": "The job title of the person, included if contact sync is enabled for the company",
+            "nullable": true
           },
           "track_open": {
             "$ref": "#/components/schemas/GetPerson200ResponseDataTrackOpen"
@@ -22638,7 +23554,8 @@
           },
           "org_id": {
             "type": "integer",
-            "description": "The ID of the organization linked to the person"
+            "description": "The ID of the organization linked to the person",
+            "nullable": true
           },
           "add_time": {
             "type": "string",
@@ -22688,7 +23605,8 @@
           },
           "notes": {
             "type": "string",
-            "description": "Contact sync notes of the person, maximum 10 000 characters, included if contact sync is enabled for the company"
+            "description": "Contact sync notes of the person, maximum 10 000 characters, included if contact sync is enabled for the company",
+            "nullable": true
           },
           "im": {
             "type": "array",
@@ -22699,11 +23617,13 @@
           },
           "birthday": {
             "type": "string",
-            "description": "The birthday of the person, included if contact sync is enabled for the company"
+            "description": "The birthday of the person, included if contact sync is enabled for the company",
+            "nullable": true
           },
           "job_title": {
             "type": "string",
-            "description": "The job title of the person, included if contact sync is enabled for the company"
+            "description": "The job title of the person, included if contact sync is enabled for the company",
+            "nullable": true
           },
           "track_open": {
             "$ref": "#/components/schemas/UpdatePerson200ResponseDataTrackOpen"
@@ -25074,6 +25994,360 @@
           }
         }
       },
+      "GetDealProductFields200ResponseDataItem": {
+        "required": [
+          "field_name",
+          "field_code",
+          "field_type",
+          "is_custom_field",
+          "is_optional_response_field"
+        ],
+        "type": "object",
+        "properties": {
+          "field_name": {
+            "type": "string",
+            "description": "The display name/label of the field"
+          },
+          "field_code": {
+            "type": "string",
+            "description": "The unique identifier for the field (40-character hash for custom fields)"
+          },
+          "field_type": {
+            "$ref": "#/components/schemas/GetDealProductFields200ResponseDataItemFieldType"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetDealProductFields200ResponseDataItemOptionsItem"
+            },
+            "description": "Array of available options for enum/set fields, null for other field types",
+            "nullable": true
+          },
+          "subfields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetDealProductFields200ResponseDataItemSubfieldsItem"
+            },
+            "description": "Array of subfields for complex field types (address, monetary), null for simple field types",
+            "nullable": true
+          },
+          "is_custom_field": {
+            "type": "boolean",
+            "description": "Whether this is a user-created custom field"
+          },
+          "is_optional_response_field": {
+            "type": "boolean",
+            "description": "Whether this field is not returned by default in entity responses"
+          },
+          "ui_visibility": {
+            "$ref": "#/components/schemas/GetDealProductFields200ResponseDataItemUiVisibility"
+          }
+        }
+      },
+      "GetDealProductFields200ResponseAdditionalData": {
+        "type": "object",
+        "properties": {
+          "next_cursor": {
+            "type": "string",
+            "description": "Base64url-encoded cursor for fetching the next page of results, null if no more pages",
+            "nullable": true
+          }
+        }
+      },
+      "AddDealProductFieldRequestOptionsItem": {
+        "required": [
+          "label"
+        ],
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "The option label"
+          }
+        }
+      },
+      "AddDealProductFieldRequestUiVisibility": {
+        "type": "object",
+        "properties": {
+          "add_visible_flag": {
+            "type": "boolean",
+            "description": "Whether the field is shown in the add modal. Default is false.",
+            "default": false
+          }
+        },
+        "description": "UI visibility settings for the field. Controls where the field appears in the Pipedrive web UI."
+      },
+      "AddDealProductField200ResponseData": {
+        "required": [
+          "field_name",
+          "field_code",
+          "field_type",
+          "is_custom_field",
+          "is_optional_response_field"
+        ],
+        "type": "object",
+        "properties": {
+          "field_name": {
+            "type": "string",
+            "description": "The display name/label of the field"
+          },
+          "field_code": {
+            "type": "string",
+            "description": "The unique identifier for the field (40-character hash for custom fields)"
+          },
+          "field_type": {
+            "$ref": "#/components/schemas/AddDealProductField200ResponseDataFieldType"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AddDealProductField200ResponseDataOptionsItem"
+            },
+            "description": "Array of available options for enum/set fields, null for other field types",
+            "nullable": true
+          },
+          "subfields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AddDealProductField200ResponseDataSubfieldsItem"
+            },
+            "description": "Array of subfields for complex field types (address, monetary), null for simple field types",
+            "nullable": true
+          },
+          "is_custom_field": {
+            "type": "boolean",
+            "description": "Whether this is a user-created custom field"
+          },
+          "is_optional_response_field": {
+            "type": "boolean",
+            "description": "Whether this field is not returned by default in entity responses"
+          },
+          "ui_visibility": {
+            "$ref": "#/components/schemas/AddDealProductField200ResponseDataUiVisibility"
+          }
+        }
+      },
+      "GetDealProductField200ResponseData": {
+        "required": [
+          "field_name",
+          "field_code",
+          "field_type",
+          "is_custom_field",
+          "is_optional_response_field"
+        ],
+        "type": "object",
+        "properties": {
+          "field_name": {
+            "type": "string",
+            "description": "The display name/label of the field"
+          },
+          "field_code": {
+            "type": "string",
+            "description": "The unique identifier for the field (40-character hash for custom fields)"
+          },
+          "field_type": {
+            "$ref": "#/components/schemas/GetDealProductField200ResponseDataFieldType"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetDealProductField200ResponseDataOptionsItem"
+            },
+            "description": "Array of available options for enum/set fields, null for other field types",
+            "nullable": true
+          },
+          "subfields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetDealProductField200ResponseDataSubfieldsItem"
+            },
+            "description": "Array of subfields for complex field types (address, monetary), null for simple field types",
+            "nullable": true
+          },
+          "is_custom_field": {
+            "type": "boolean",
+            "description": "Whether this is a user-created custom field"
+          },
+          "is_optional_response_field": {
+            "type": "boolean",
+            "description": "Whether this field is not returned by default in entity responses"
+          },
+          "ui_visibility": {
+            "$ref": "#/components/schemas/GetDealProductField200ResponseDataUiVisibility"
+          }
+        }
+      },
+      "UpdateDealProductFieldRequestUiVisibility": {
+        "type": "object",
+        "properties": {
+          "add_visible_flag": {
+            "type": "boolean",
+            "description": "Whether the field is shown in the add modal"
+          }
+        },
+        "description": "UI visibility settings for the field. Controls where the field appears in the Pipedrive web UI."
+      },
+      "UpdateDealProductField200ResponseData": {
+        "required": [
+          "field_name",
+          "field_code",
+          "field_type",
+          "is_custom_field",
+          "is_optional_response_field"
+        ],
+        "type": "object",
+        "properties": {
+          "field_name": {
+            "type": "string",
+            "description": "The display name/label of the field"
+          },
+          "field_code": {
+            "type": "string",
+            "description": "The unique identifier for the field (40-character hash for custom fields)"
+          },
+          "field_type": {
+            "$ref": "#/components/schemas/UpdateDealProductField200ResponseDataFieldType"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateDealProductField200ResponseDataOptionsItem"
+            },
+            "description": "Array of available options for enum/set fields, null for other field types",
+            "nullable": true
+          },
+          "subfields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateDealProductField200ResponseDataSubfieldsItem"
+            },
+            "description": "Array of subfields for complex field types (address, monetary), null for simple field types",
+            "nullable": true
+          },
+          "is_custom_field": {
+            "type": "boolean",
+            "description": "Whether this is a user-created custom field"
+          },
+          "is_optional_response_field": {
+            "type": "boolean",
+            "description": "Whether this field is not returned by default in entity responses"
+          },
+          "ui_visibility": {
+            "$ref": "#/components/schemas/UpdateDealProductField200ResponseDataUiVisibility"
+          }
+        }
+      },
+      "DeleteDealProductField200ResponseData": {
+        "required": [
+          "field_name",
+          "field_code",
+          "field_type",
+          "is_custom_field",
+          "is_optional_response_field"
+        ],
+        "type": "object",
+        "properties": {
+          "field_name": {
+            "type": "string",
+            "description": "The display name/label of the field"
+          },
+          "field_code": {
+            "type": "string",
+            "description": "The unique identifier for the field (40-character hash for custom fields)"
+          },
+          "field_type": {
+            "type": "string",
+            "description": "The type of the field"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeleteDealProductField200ResponseDataOptionsItem"
+            },
+            "description": "Array of available options for enum/set fields, null for other field types",
+            "nullable": true
+          },
+          "subfields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeleteDealProductField200ResponseDataSubfieldsItem"
+            },
+            "description": "Array of subfields for complex field types (address, monetary), null for simple field types",
+            "nullable": true
+          },
+          "is_custom_field": {
+            "type": "boolean",
+            "description": "Whether this is a user-created custom field"
+          },
+          "is_optional_response_field": {
+            "type": "boolean",
+            "description": "Whether this field is not returned by default in entity responses"
+          }
+        }
+      },
+      "AddDealProductFieldOptions200ResponseDataItem": {
+        "required": [
+          "id",
+          "label"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The unique identifier of the option"
+          },
+          "label": {
+            "type": "string",
+            "description": "The display label of the option"
+          }
+        }
+      },
+      "AddDealProductFieldOptions200ResponseAdditionalData": {
+        "type": "object",
+        "nullable": true
+      },
+      "DeleteDealProductFieldOptions200ResponseDataItem": {
+        "required": [
+          "id",
+          "label"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The unique identifier of the option"
+          },
+          "label": {
+            "type": "string",
+            "description": "The display label of the option"
+          }
+        }
+      },
+      "DeleteDealProductFieldOptions200ResponseAdditionalData": {
+        "type": "object",
+        "nullable": true
+      },
+      "UpdateDealProductFieldOptions200ResponseDataItem": {
+        "required": [
+          "id",
+          "label"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The unique identifier of the option"
+          },
+          "label": {
+            "type": "string",
+            "description": "The display label of the option"
+          }
+        }
+      },
+      "UpdateDealProductFieldOptions200ResponseAdditionalData": {
+        "type": "object",
+        "nullable": true
+      },
       "GetProductFields200ResponseDataItem": {
         "required": [
           "field_name",
@@ -26466,7 +27740,8 @@
           },
           "description": {
             "type": "string",
-            "description": "The description of the project"
+            "description": "The description of the project",
+            "nullable": true
           },
           "status": {
             "type": "string",
@@ -26487,12 +27762,14 @@
           "start_date": {
             "type": "string",
             "description": "The start date of the project. Format: YYYY-MM-DD",
-            "format": "date"
+            "format": "date",
+            "nullable": true
           },
           "end_date": {
             "type": "string",
             "description": "The end date of the project. Format: YYYY-MM-DD",
-            "format": "date"
+            "format": "date",
+            "nullable": true
           },
           "deal_ids": {
             "type": "array",
@@ -26578,7 +27855,8 @@
           },
           "description": {
             "type": "string",
-            "description": "The description of the project"
+            "description": "The description of the project",
+            "nullable": true
           },
           "status": {
             "type": "string",
@@ -26599,12 +27877,14 @@
           "start_date": {
             "type": "string",
             "description": "The start date of the project. Format: YYYY-MM-DD",
-            "format": "date"
+            "format": "date",
+            "nullable": true
           },
           "end_date": {
             "type": "string",
             "description": "The end date of the project. Format: YYYY-MM-DD",
-            "format": "date"
+            "format": "date",
+            "nullable": true
           },
           "deal_ids": {
             "type": "array",
@@ -26675,7 +27955,8 @@
           },
           "description": {
             "type": "string",
-            "description": "The description of the project"
+            "description": "The description of the project",
+            "nullable": true
           },
           "status": {
             "type": "string",
@@ -26696,12 +27977,14 @@
           "start_date": {
             "type": "string",
             "description": "The start date of the project. Format: YYYY-MM-DD",
-            "format": "date"
+            "format": "date",
+            "nullable": true
           },
           "end_date": {
             "type": "string",
             "description": "The end date of the project. Format: YYYY-MM-DD",
-            "format": "date"
+            "format": "date",
+            "nullable": true
           },
           "deal_ids": {
             "type": "array",
@@ -26783,7 +28066,8 @@
           },
           "description": {
             "type": "string",
-            "description": "The description of the project"
+            "description": "The description of the project",
+            "nullable": true
           },
           "status": {
             "type": "string",
@@ -26804,12 +28088,14 @@
           "start_date": {
             "type": "string",
             "description": "The start date of the project. Format: YYYY-MM-DD",
-            "format": "date"
+            "format": "date",
+            "nullable": true
           },
           "end_date": {
             "type": "string",
             "description": "The end date of the project. Format: YYYY-MM-DD",
-            "format": "date"
+            "format": "date",
+            "nullable": true
           },
           "deal_ids": {
             "type": "array",
@@ -26884,7 +28170,8 @@
           },
           "description": {
             "type": "string",
-            "description": "The description of the project"
+            "description": "The description of the project",
+            "nullable": true
           },
           "status": {
             "type": "string",
@@ -26905,12 +28192,14 @@
           "start_date": {
             "type": "string",
             "description": "The start date of the project. Format: YYYY-MM-DD",
-            "format": "date"
+            "format": "date",
+            "nullable": true
           },
           "end_date": {
             "type": "string",
             "description": "The end date of the project. Format: YYYY-MM-DD",
-            "format": "date"
+            "format": "date",
+            "nullable": true
           },
           "deal_ids": {
             "type": "array",
@@ -26990,7 +28279,8 @@
           },
           "description": {
             "type": "string",
-            "description": "The description of the project template"
+            "description": "The description of the project template",
+            "nullable": true
           },
           "projects_board_id": {
             "type": "integer",
@@ -27035,7 +28325,8 @@
           },
           "description": {
             "type": "string",
-            "description": "The description of the project template"
+            "description": "The description of the project template",
+            "nullable": true
           },
           "projects_board_id": {
             "type": "integer",
@@ -27097,7 +28388,8 @@
           },
           "description": {
             "type": "string",
-            "description": "The description of the project"
+            "description": "The description of the project",
+            "nullable": true
           },
           "status": {
             "type": "string",
@@ -27118,12 +28410,14 @@
           "start_date": {
             "type": "string",
             "description": "The start date of the project. Format: YYYY-MM-DD",
-            "format": "date"
+            "format": "date",
+            "nullable": true
           },
           "end_date": {
             "type": "string",
             "description": "The end date of the project. Format: YYYY-MM-DD",
-            "format": "date"
+            "format": "date",
+            "nullable": true
           },
           "deal_ids": {
             "type": "array",
@@ -27977,6 +29271,51 @@
           }
         }
       },
+      "AddDealProductFieldOptionsRequestRequestBodyItem": {
+        "required": [
+          "label"
+        ],
+        "type": "object",
+        "properties": {
+          "label": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "description": "The display label for the new option"
+          }
+        }
+      },
+      "DeleteDealProductFieldOptionsRequestRequestBodyItem": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The unique identifier of the option to delete"
+          }
+        }
+      },
+      "UpdateDealProductFieldOptionsRequestRequestBodyItem": {
+        "required": [
+          "id",
+          "label"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The unique identifier of the option to update"
+          },
+          "label": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "description": "The new display label for the option"
+          }
+        }
+      },
       "AddProductFieldOptionsRequestRequestBodyItem": {
         "required": [
           "label"
@@ -28145,11 +29484,13 @@
           },
           "name": {
             "type": "string",
-            "description": "The name of the attendee"
+            "description": "The name of the attendee",
+            "nullable": true
           },
           "status": {
             "type": "string",
-            "description": "The status of the attendee"
+            "description": "The status of the attendee",
+            "nullable": true
           },
           "is_organizer": {
             "type": "boolean",
@@ -28157,11 +29498,13 @@
           },
           "person_id": {
             "type": "integer",
-            "description": "The ID of the person if the attendee has a person record"
+            "description": "The ID of the person if the attendee has a person record",
+            "nullable": true
           },
           "user_id": {
             "type": "integer",
-            "description": "The ID of the user if the attendee is a user"
+            "description": "The ID of the user if the attendee is a user",
+            "nullable": true
           }
         }
       },
@@ -28247,11 +29590,13 @@
           },
           "name": {
             "type": "string",
-            "description": "The name of the attendee"
+            "description": "The name of the attendee",
+            "nullable": true
           },
           "status": {
             "type": "string",
-            "description": "The status of the attendee"
+            "description": "The status of the attendee",
+            "nullable": true
           },
           "is_organizer": {
             "type": "boolean",
@@ -28259,11 +29604,13 @@
           },
           "person_id": {
             "type": "integer",
-            "description": "The ID of the person if the attendee has a person record"
+            "description": "The ID of the person if the attendee has a person record",
+            "nullable": true
           },
           "user_id": {
             "type": "integer",
-            "description": "The ID of the user if the attendee is a user"
+            "description": "The ID of the user if the attendee is a user",
+            "nullable": true
           }
         }
       },
@@ -28349,11 +29696,13 @@
           },
           "name": {
             "type": "string",
-            "description": "The name of the attendee"
+            "description": "The name of the attendee",
+            "nullable": true
           },
           "status": {
             "type": "string",
-            "description": "The status of the attendee"
+            "description": "The status of the attendee",
+            "nullable": true
           },
           "is_organizer": {
             "type": "boolean",
@@ -28361,11 +29710,13 @@
           },
           "person_id": {
             "type": "integer",
-            "description": "The ID of the person if the attendee has a person record"
+            "description": "The ID of the person if the attendee has a person record",
+            "nullable": true
           },
           "user_id": {
             "type": "integer",
-            "description": "The ID of the user if the attendee is a user"
+            "description": "The ID of the user if the attendee is a user",
+            "nullable": true
           }
         }
       },
@@ -28451,11 +29802,13 @@
           },
           "name": {
             "type": "string",
-            "description": "The name of the attendee"
+            "description": "The name of the attendee",
+            "nullable": true
           },
           "status": {
             "type": "string",
-            "description": "The status of the attendee"
+            "description": "The status of the attendee",
+            "nullable": true
           },
           "is_organizer": {
             "type": "boolean",
@@ -28463,11 +29816,13 @@
           },
           "person_id": {
             "type": "integer",
-            "description": "The ID of the person if the attendee has a person record"
+            "description": "The ID of the person if the attendee has a person record",
+            "nullable": true
           },
           "user_id": {
             "type": "integer",
-            "description": "The ID of the user if the attendee is a user"
+            "description": "The ID of the user if the attendee is a user",
+            "nullable": true
           }
         }
       },
@@ -28705,6 +30060,10 @@
         "type": "object",
         "description": "An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to \u0060null\u0060. For multi-option fields (field type \u0060set\u0060), use \u0060null\u0060 to clear the selection \u2014 sending an empty array \u0060[]\u0060 is not supported and will result in a validation error."
       },
+      "GetDealsProducts200ResponseDataItemCustomFields": {
+        "type": "object",
+        "description": "An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to \u0060null\u0060. For multi-option fields (field type \u0060set\u0060), use \u0060null\u0060 to clear the selection \u2014 sending an empty array \u0060[]\u0060 is not supported and will result in a validation error."
+      },
       "GetDealSearchResponseDataItemsItem": {
         "type": "object",
         "properties": {
@@ -28716,6 +30075,26 @@
             "$ref": "#/components/schemas/GetDealSearchResponseDataItemsItemItem"
           }
         }
+      },
+      "GetDealProducts200ResponseDataItemCustomFields": {
+        "type": "object",
+        "description": "An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to \u0060null\u0060. For multi-option fields (field type \u0060set\u0060), use \u0060null\u0060 to clear the selection \u2014 sending an empty array \u0060[]\u0060 is not supported and will result in a validation error."
+      },
+      "AddDealProduct201ResponseDataCustomFields": {
+        "type": "object",
+        "description": "An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to \u0060null\u0060. For multi-option fields (field type \u0060set\u0060), use \u0060null\u0060 to clear the selection \u2014 sending an empty array \u0060[]\u0060 is not supported and will result in a validation error."
+      },
+      "UpdateDealProduct200ResponseDataCustomFields": {
+        "type": "object",
+        "description": "An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to \u0060null\u0060. For multi-option fields (field type \u0060set\u0060), use \u0060null\u0060 to clear the selection \u2014 sending an empty array \u0060[]\u0060 is not supported and will result in a validation error."
+      },
+      "AddManyDealProductsRequestDataItemCustomFields": {
+        "type": "object",
+        "description": "An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to \u0060null\u0060. For multi-option fields (field type \u0060set\u0060), use \u0060null\u0060 to clear the selection \u2014 sending an empty array \u0060[]\u0060 is not supported and will result in a validation error."
+      },
+      "AddManyDealProductResponseDataItemCustomFields": {
+        "type": "object",
+        "description": "An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to \u0060null\u0060. For multi-option fields (field type \u0060set\u0060), use \u0060null\u0060 to clear the selection \u2014 sending an empty array \u0060[]\u0060 is not supported and will result in a validation error."
       },
       "GetDealFields200ResponseDataItemOptionsItem": {
         "type": "object",
@@ -31190,6 +32569,284 @@
           }
         }
       },
+      "GetDealProductFields200ResponseDataItemOptionsItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "The option ID (integer for custom fields, string for built-in fields)"
+          },
+          "label": {
+            "type": "string",
+            "description": "The option display label"
+          },
+          "color": {
+            "type": "string",
+            "description": "Optional color code for the option",
+            "nullable": true
+          },
+          "update_time": {
+            "type": "string",
+            "description": "When the option was last updated",
+            "format": "date-time",
+            "nullable": true
+          },
+          "add_time": {
+            "type": "string",
+            "description": "When the option was created",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "GetDealProductFields200ResponseDataItemSubfieldsItem": {
+        "type": "object",
+        "properties": {
+          "field_code": {
+            "type": "string",
+            "description": "The subfield identifier"
+          },
+          "field_name": {
+            "type": "string",
+            "description": "The subfield display name"
+          },
+          "field_type": {
+            "type": "string",
+            "description": "The subfield type"
+          }
+        }
+      },
+      "GetDealProductFields200ResponseDataItemUiVisibility": {
+        "type": "object",
+        "properties": {
+          "add_visible_flag": {
+            "type": "boolean",
+            "description": "Whether the field is shown in the add modal"
+          },
+          "details_visible_flag": {
+            "type": "boolean",
+            "description": "Whether the field is shown in the details view (read-only)"
+          }
+        },
+        "description": "UI visibility settings (only included when requested via include_fields parameter)"
+      },
+      "AddDealProductField200ResponseDataOptionsItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "The option ID (integer for custom fields, string for built-in fields)"
+          },
+          "label": {
+            "type": "string",
+            "description": "The option display label"
+          },
+          "color": {
+            "type": "string",
+            "description": "Optional color code for the option",
+            "nullable": true
+          },
+          "update_time": {
+            "type": "string",
+            "description": "When the option was last updated",
+            "format": "date-time",
+            "nullable": true
+          },
+          "add_time": {
+            "type": "string",
+            "description": "When the option was created",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "AddDealProductField200ResponseDataSubfieldsItem": {
+        "type": "object",
+        "properties": {
+          "field_code": {
+            "type": "string",
+            "description": "The subfield identifier"
+          },
+          "field_name": {
+            "type": "string",
+            "description": "The subfield display name"
+          },
+          "field_type": {
+            "type": "string",
+            "description": "The subfield type"
+          }
+        }
+      },
+      "AddDealProductField200ResponseDataUiVisibility": {
+        "type": "object",
+        "properties": {
+          "add_visible_flag": {
+            "type": "boolean",
+            "description": "Whether the field is shown in the add modal"
+          },
+          "details_visible_flag": {
+            "type": "boolean",
+            "description": "Whether the field is shown in the details view (read-only)"
+          }
+        },
+        "description": "UI visibility settings (only included when requested via include_fields parameter)"
+      },
+      "GetDealProductField200ResponseDataOptionsItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "The option ID (integer for custom fields, string for built-in fields)"
+          },
+          "label": {
+            "type": "string",
+            "description": "The option display label"
+          },
+          "color": {
+            "type": "string",
+            "description": "Optional color code for the option",
+            "nullable": true
+          },
+          "update_time": {
+            "type": "string",
+            "description": "When the option was last updated",
+            "format": "date-time",
+            "nullable": true
+          },
+          "add_time": {
+            "type": "string",
+            "description": "When the option was created",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "GetDealProductField200ResponseDataSubfieldsItem": {
+        "type": "object",
+        "properties": {
+          "field_code": {
+            "type": "string",
+            "description": "The subfield identifier"
+          },
+          "field_name": {
+            "type": "string",
+            "description": "The subfield display name"
+          },
+          "field_type": {
+            "type": "string",
+            "description": "The subfield type"
+          }
+        }
+      },
+      "GetDealProductField200ResponseDataUiVisibility": {
+        "type": "object",
+        "properties": {
+          "add_visible_flag": {
+            "type": "boolean",
+            "description": "Whether the field is shown in the add modal"
+          },
+          "details_visible_flag": {
+            "type": "boolean",
+            "description": "Whether the field is shown in the details view (read-only)"
+          }
+        },
+        "description": "UI visibility settings (only included when requested via include_fields parameter)"
+      },
+      "UpdateDealProductField200ResponseDataOptionsItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "The option ID (integer for custom fields, string for built-in fields)"
+          },
+          "label": {
+            "type": "string",
+            "description": "The option display label"
+          },
+          "color": {
+            "type": "string",
+            "description": "Optional color code for the option",
+            "nullable": true
+          },
+          "update_time": {
+            "type": "string",
+            "description": "When the option was last updated",
+            "format": "date-time",
+            "nullable": true
+          },
+          "add_time": {
+            "type": "string",
+            "description": "When the option was created",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "UpdateDealProductField200ResponseDataSubfieldsItem": {
+        "type": "object",
+        "properties": {
+          "field_code": {
+            "type": "string",
+            "description": "The subfield identifier"
+          },
+          "field_name": {
+            "type": "string",
+            "description": "The subfield display name"
+          },
+          "field_type": {
+            "type": "string",
+            "description": "The subfield type"
+          }
+        }
+      },
+      "UpdateDealProductField200ResponseDataUiVisibility": {
+        "type": "object",
+        "properties": {
+          "add_visible_flag": {
+            "type": "boolean",
+            "description": "Whether the field is shown in the add modal"
+          },
+          "details_visible_flag": {
+            "type": "boolean",
+            "description": "Whether the field is shown in the details view (read-only)"
+          }
+        },
+        "description": "UI visibility settings (only included when requested via include_fields parameter)"
+      },
+      "DeleteDealProductField200ResponseDataOptionsItem": {
+        "type": "object"
+      },
+      "DeleteDealProductField200ResponseDataSubfieldsItem": {
+        "type": "object"
+      },
       "GetProductFields200ResponseDataItemOptionsItem": {
         "type": "object",
         "properties": {
@@ -33605,6 +35262,93 @@
             {
               "value": "weekly",
               "name": "Weekly"
+            }
+          ]
+        }
+      },
+      "AddDealProductFieldRequestFieldType": {
+        "enum": [
+          "varchar",
+          "text",
+          "double",
+          "phone",
+          "date",
+          "daterange",
+          "time",
+          "timerange",
+          "set",
+          "enum",
+          "address",
+          "monetary",
+          "org",
+          "people",
+          "user"
+        ],
+        "type": "string",
+        "description": "The type of the field\u003Ctable\u003E\u003Ctr\u003E\u003Cth\u003EValue\u003C/th\u003E\u003Cth\u003EDescription\u003C/th\u003E\u003C/tr\u003E\u003Ctr\u003E\u003Ctd\u003E\u0060varchar\u0060\u003C/td\u003E\u003Ctd\u003EText (up to 255 characters)\u003C/td\u003E\u003Ctr\u003E\u003Ctd\u003E\u0060text\u0060\u003C/td\u003E\u003Ctd\u003ELong text (up to 65k characters)\u003C/td\u003E\u003Ctr\u003E\u003Ctd\u003E\u0060double\u0060\u003C/td\u003E\u003Ctd\u003ENumeric value\u003C/td\u003E\u003Ctr\u003E\u003Ctd\u003E\u0060monetary\u0060\u003C/td\u003E\u003Ctd\u003EMonetary field (has a numeric value and a currency value)\u003C/td\u003E\u003Ctr\u003E\u003Ctd\u003E\u0060date\u0060\u003C/td\u003E\u003Ctd\u003EDate (format YYYY-MM-DD)\u003C/td\u003E\u003Ctr\u003E\u003Ctd\u003E\u0060set\u0060\u003C/td\u003E\u003Ctd\u003EOptions field with a possibility of having multiple chosen options\u003C/td\u003E\u003Ctr\u003E\u003Ctd\u003E\u0060enum\u0060\u003C/td\u003E\u003Ctd\u003EOptions field with a single possible chosen option\u003C/td\u003E\u003Ctr\u003E\u003Ctd\u003E\u0060user\u0060\u003C/td\u003E\u003Ctd\u003EUser field (contains a user ID of another Pipedrive user)\u003C/td\u003E\u003Ctr\u003E\u003Ctd\u003E\u0060org\u0060\u003C/td\u003E\u003Ctd\u003EOrganization field (contains an organization ID which is stored on the same account)\u003C/td\u003E\u003Ctr\u003E\u003Ctd\u003E\u0060people\u0060\u003C/td\u003E\u003Ctd\u003EPerson field (contains a person ID which is stored on the same account)\u003C/td\u003E\u003Ctr\u003E\u003Ctd\u003E\u0060phone\u0060\u003C/td\u003E\u003Ctd\u003EPhone field (up to 255 numbers and/or characters)\u003C/td\u003E\u003Ctr\u003E\u003Ctd\u003E\u0060time\u0060\u003C/td\u003E\u003Ctd\u003ETime field (format HH:MM:SS)\u003C/td\u003E\u003Ctr\u003E\u003Ctd\u003E\u0060timerange\u0060\u003C/td\u003E\u003Ctd\u003ETime-range field (has a start time and end time value, both HH:MM:SS)\u003C/td\u003E\u003Ctr\u003E\u003Ctd\u003E\u0060daterange\u0060\u003C/td\u003E\u003Ctd\u003EDate-range field (has a start date and end date value, both YYYY-MM-DD)\u003C/td\u003E\u003Ctr\u003E\u003Ctd\u003E\u0060address\u0060\u003C/td\u003E\u003Ctd\u003EAddress field\u003C/dd\u003E\u003C/table\u003E",
+        "x-ms-enum": {
+          "name": "AddDealProductFieldRequestFieldType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "varchar",
+              "name": "Varchar"
+            },
+            {
+              "value": "text",
+              "name": "Text"
+            },
+            {
+              "value": "double",
+              "name": "DoubleValue"
+            },
+            {
+              "value": "phone",
+              "name": "Phone"
+            },
+            {
+              "value": "date",
+              "name": "Date"
+            },
+            {
+              "value": "daterange",
+              "name": "Daterange"
+            },
+            {
+              "value": "time",
+              "name": "Time"
+            },
+            {
+              "value": "timerange",
+              "name": "Timerange"
+            },
+            {
+              "value": "set",
+              "name": "Set"
+            },
+            {
+              "value": "enum",
+              "name": "EnumValue"
+            },
+            {
+              "value": "address",
+              "name": "Address"
+            },
+            {
+              "value": "monetary",
+              "name": "Monetary"
+            },
+            {
+              "value": "org",
+              "name": "Org"
+            },
+            {
+              "value": "people",
+              "name": "People"
+            },
+            {
+              "value": "user",
+              "name": "User"
             }
           ]
         }
@@ -37448,6 +39192,714 @@
           ]
         }
       },
+      "GetDealProductFields200ResponseDataItemFieldType": {
+        "enum": [
+          "int",
+          "double",
+          "boolean",
+          "varchar",
+          "text",
+          "phone",
+          "varchar_options",
+          "varchar_auto",
+          "date",
+          "daterange",
+          "time",
+          "timerange",
+          "enum",
+          "set",
+          "address",
+          "monetary",
+          "deal",
+          "deals",
+          "lead",
+          "org",
+          "people",
+          "project",
+          "stage",
+          "user",
+          "activity",
+          "json",
+          "picture",
+          "status",
+          "visible_to",
+          "price_list",
+          "billing_frequency",
+          "projects_board",
+          "projects_phase"
+        ],
+        "type": "string",
+        "description": "The type of the field",
+        "x-ms-enum": {
+          "name": "GetDealProductFields200ResponseDataItemFieldType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "int",
+              "name": "IntValue"
+            },
+            {
+              "value": "double",
+              "name": "DoubleValue"
+            },
+            {
+              "value": "boolean",
+              "name": "Boolean"
+            },
+            {
+              "value": "varchar",
+              "name": "Varchar"
+            },
+            {
+              "value": "text",
+              "name": "Text"
+            },
+            {
+              "value": "phone",
+              "name": "Phone"
+            },
+            {
+              "value": "varchar_options",
+              "name": "VarcharOptions"
+            },
+            {
+              "value": "varchar_auto",
+              "name": "VarcharAuto"
+            },
+            {
+              "value": "date",
+              "name": "Date"
+            },
+            {
+              "value": "daterange",
+              "name": "Daterange"
+            },
+            {
+              "value": "time",
+              "name": "Time"
+            },
+            {
+              "value": "timerange",
+              "name": "Timerange"
+            },
+            {
+              "value": "enum",
+              "name": "EnumValue"
+            },
+            {
+              "value": "set",
+              "name": "Set"
+            },
+            {
+              "value": "address",
+              "name": "Address"
+            },
+            {
+              "value": "monetary",
+              "name": "Monetary"
+            },
+            {
+              "value": "deal",
+              "name": "Deal"
+            },
+            {
+              "value": "deals",
+              "name": "Deals"
+            },
+            {
+              "value": "lead",
+              "name": "Lead"
+            },
+            {
+              "value": "org",
+              "name": "Org"
+            },
+            {
+              "value": "people",
+              "name": "People"
+            },
+            {
+              "value": "project",
+              "name": "Project"
+            },
+            {
+              "value": "stage",
+              "name": "Stage"
+            },
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "activity",
+              "name": "Activity"
+            },
+            {
+              "value": "json",
+              "name": "Json"
+            },
+            {
+              "value": "picture",
+              "name": "Picture"
+            },
+            {
+              "value": "status",
+              "name": "Status"
+            },
+            {
+              "value": "visible_to",
+              "name": "VisibleTo"
+            },
+            {
+              "value": "price_list",
+              "name": "PriceList"
+            },
+            {
+              "value": "billing_frequency",
+              "name": "BillingFrequency"
+            },
+            {
+              "value": "projects_board",
+              "name": "ProjectsBoard"
+            },
+            {
+              "value": "projects_phase",
+              "name": "ProjectsPhase"
+            }
+          ]
+        }
+      },
+      "AddDealProductField200ResponseDataFieldType": {
+        "enum": [
+          "int",
+          "double",
+          "boolean",
+          "varchar",
+          "text",
+          "phone",
+          "varchar_options",
+          "varchar_auto",
+          "date",
+          "daterange",
+          "time",
+          "timerange",
+          "enum",
+          "set",
+          "address",
+          "monetary",
+          "deal",
+          "deals",
+          "lead",
+          "org",
+          "people",
+          "project",
+          "stage",
+          "user",
+          "activity",
+          "json",
+          "picture",
+          "status",
+          "visible_to",
+          "price_list",
+          "billing_frequency",
+          "projects_board",
+          "projects_phase"
+        ],
+        "type": "string",
+        "description": "The type of the field",
+        "x-ms-enum": {
+          "name": "AddDealProductField200ResponseDataFieldType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "int",
+              "name": "IntValue"
+            },
+            {
+              "value": "double",
+              "name": "DoubleValue"
+            },
+            {
+              "value": "boolean",
+              "name": "Boolean"
+            },
+            {
+              "value": "varchar",
+              "name": "Varchar"
+            },
+            {
+              "value": "text",
+              "name": "Text"
+            },
+            {
+              "value": "phone",
+              "name": "Phone"
+            },
+            {
+              "value": "varchar_options",
+              "name": "VarcharOptions"
+            },
+            {
+              "value": "varchar_auto",
+              "name": "VarcharAuto"
+            },
+            {
+              "value": "date",
+              "name": "Date"
+            },
+            {
+              "value": "daterange",
+              "name": "Daterange"
+            },
+            {
+              "value": "time",
+              "name": "Time"
+            },
+            {
+              "value": "timerange",
+              "name": "Timerange"
+            },
+            {
+              "value": "enum",
+              "name": "EnumValue"
+            },
+            {
+              "value": "set",
+              "name": "Set"
+            },
+            {
+              "value": "address",
+              "name": "Address"
+            },
+            {
+              "value": "monetary",
+              "name": "Monetary"
+            },
+            {
+              "value": "deal",
+              "name": "Deal"
+            },
+            {
+              "value": "deals",
+              "name": "Deals"
+            },
+            {
+              "value": "lead",
+              "name": "Lead"
+            },
+            {
+              "value": "org",
+              "name": "Org"
+            },
+            {
+              "value": "people",
+              "name": "People"
+            },
+            {
+              "value": "project",
+              "name": "Project"
+            },
+            {
+              "value": "stage",
+              "name": "Stage"
+            },
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "activity",
+              "name": "Activity"
+            },
+            {
+              "value": "json",
+              "name": "Json"
+            },
+            {
+              "value": "picture",
+              "name": "Picture"
+            },
+            {
+              "value": "status",
+              "name": "Status"
+            },
+            {
+              "value": "visible_to",
+              "name": "VisibleTo"
+            },
+            {
+              "value": "price_list",
+              "name": "PriceList"
+            },
+            {
+              "value": "billing_frequency",
+              "name": "BillingFrequency"
+            },
+            {
+              "value": "projects_board",
+              "name": "ProjectsBoard"
+            },
+            {
+              "value": "projects_phase",
+              "name": "ProjectsPhase"
+            }
+          ]
+        }
+      },
+      "GetDealProductField200ResponseDataFieldType": {
+        "enum": [
+          "int",
+          "double",
+          "boolean",
+          "varchar",
+          "text",
+          "phone",
+          "varchar_options",
+          "varchar_auto",
+          "date",
+          "daterange",
+          "time",
+          "timerange",
+          "enum",
+          "set",
+          "address",
+          "monetary",
+          "deal",
+          "deals",
+          "lead",
+          "org",
+          "people",
+          "project",
+          "stage",
+          "user",
+          "activity",
+          "json",
+          "picture",
+          "status",
+          "visible_to",
+          "price_list",
+          "billing_frequency",
+          "projects_board",
+          "projects_phase"
+        ],
+        "type": "string",
+        "description": "The type of the field",
+        "x-ms-enum": {
+          "name": "GetDealProductField200ResponseDataFieldType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "int",
+              "name": "IntValue"
+            },
+            {
+              "value": "double",
+              "name": "DoubleValue"
+            },
+            {
+              "value": "boolean",
+              "name": "Boolean"
+            },
+            {
+              "value": "varchar",
+              "name": "Varchar"
+            },
+            {
+              "value": "text",
+              "name": "Text"
+            },
+            {
+              "value": "phone",
+              "name": "Phone"
+            },
+            {
+              "value": "varchar_options",
+              "name": "VarcharOptions"
+            },
+            {
+              "value": "varchar_auto",
+              "name": "VarcharAuto"
+            },
+            {
+              "value": "date",
+              "name": "Date"
+            },
+            {
+              "value": "daterange",
+              "name": "Daterange"
+            },
+            {
+              "value": "time",
+              "name": "Time"
+            },
+            {
+              "value": "timerange",
+              "name": "Timerange"
+            },
+            {
+              "value": "enum",
+              "name": "EnumValue"
+            },
+            {
+              "value": "set",
+              "name": "Set"
+            },
+            {
+              "value": "address",
+              "name": "Address"
+            },
+            {
+              "value": "monetary",
+              "name": "Monetary"
+            },
+            {
+              "value": "deal",
+              "name": "Deal"
+            },
+            {
+              "value": "deals",
+              "name": "Deals"
+            },
+            {
+              "value": "lead",
+              "name": "Lead"
+            },
+            {
+              "value": "org",
+              "name": "Org"
+            },
+            {
+              "value": "people",
+              "name": "People"
+            },
+            {
+              "value": "project",
+              "name": "Project"
+            },
+            {
+              "value": "stage",
+              "name": "Stage"
+            },
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "activity",
+              "name": "Activity"
+            },
+            {
+              "value": "json",
+              "name": "Json"
+            },
+            {
+              "value": "picture",
+              "name": "Picture"
+            },
+            {
+              "value": "status",
+              "name": "Status"
+            },
+            {
+              "value": "visible_to",
+              "name": "VisibleTo"
+            },
+            {
+              "value": "price_list",
+              "name": "PriceList"
+            },
+            {
+              "value": "billing_frequency",
+              "name": "BillingFrequency"
+            },
+            {
+              "value": "projects_board",
+              "name": "ProjectsBoard"
+            },
+            {
+              "value": "projects_phase",
+              "name": "ProjectsPhase"
+            }
+          ]
+        }
+      },
+      "UpdateDealProductField200ResponseDataFieldType": {
+        "enum": [
+          "int",
+          "double",
+          "boolean",
+          "varchar",
+          "text",
+          "phone",
+          "varchar_options",
+          "varchar_auto",
+          "date",
+          "daterange",
+          "time",
+          "timerange",
+          "enum",
+          "set",
+          "address",
+          "monetary",
+          "deal",
+          "deals",
+          "lead",
+          "org",
+          "people",
+          "project",
+          "stage",
+          "user",
+          "activity",
+          "json",
+          "picture",
+          "status",
+          "visible_to",
+          "price_list",
+          "billing_frequency",
+          "projects_board",
+          "projects_phase"
+        ],
+        "type": "string",
+        "description": "The type of the field",
+        "x-ms-enum": {
+          "name": "UpdateDealProductField200ResponseDataFieldType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "int",
+              "name": "IntValue"
+            },
+            {
+              "value": "double",
+              "name": "DoubleValue"
+            },
+            {
+              "value": "boolean",
+              "name": "Boolean"
+            },
+            {
+              "value": "varchar",
+              "name": "Varchar"
+            },
+            {
+              "value": "text",
+              "name": "Text"
+            },
+            {
+              "value": "phone",
+              "name": "Phone"
+            },
+            {
+              "value": "varchar_options",
+              "name": "VarcharOptions"
+            },
+            {
+              "value": "varchar_auto",
+              "name": "VarcharAuto"
+            },
+            {
+              "value": "date",
+              "name": "Date"
+            },
+            {
+              "value": "daterange",
+              "name": "Daterange"
+            },
+            {
+              "value": "time",
+              "name": "Time"
+            },
+            {
+              "value": "timerange",
+              "name": "Timerange"
+            },
+            {
+              "value": "enum",
+              "name": "EnumValue"
+            },
+            {
+              "value": "set",
+              "name": "Set"
+            },
+            {
+              "value": "address",
+              "name": "Address"
+            },
+            {
+              "value": "monetary",
+              "name": "Monetary"
+            },
+            {
+              "value": "deal",
+              "name": "Deal"
+            },
+            {
+              "value": "deals",
+              "name": "Deals"
+            },
+            {
+              "value": "lead",
+              "name": "Lead"
+            },
+            {
+              "value": "org",
+              "name": "Org"
+            },
+            {
+              "value": "people",
+              "name": "People"
+            },
+            {
+              "value": "project",
+              "name": "Project"
+            },
+            {
+              "value": "stage",
+              "name": "Stage"
+            },
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "activity",
+              "name": "Activity"
+            },
+            {
+              "value": "json",
+              "name": "Json"
+            },
+            {
+              "value": "picture",
+              "name": "Picture"
+            },
+            {
+              "value": "status",
+              "name": "Status"
+            },
+            {
+              "value": "visible_to",
+              "name": "VisibleTo"
+            },
+            {
+              "value": "price_list",
+              "name": "PriceList"
+            },
+            {
+              "value": "billing_frequency",
+              "name": "BillingFrequency"
+            },
+            {
+              "value": "projects_board",
+              "name": "ProjectsBoard"
+            },
+            {
+              "value": "projects_phase",
+              "name": "ProjectsPhase"
+            }
+          ]
+        }
+      },
       "GetProductFields200ResponseDataItemFieldType": {
         "enum": [
           "int",
@@ -41206,6 +43658,10 @@
       "description": "Deal installments are scheduled payment entries attached to a deal, enabling split payment arrangements.\n"
     },
     {
+      "name": "DealProductFields",
+      "description": "Deal product fields represent the schema for a deal product (a product attached to a deal) in the context of the company of the authorized user. Each company can have a different schema for their deal products, with various custom fields.\n"
+    },
+    {
       "name": "DealFields",
       "description": "Deal fields represent the schema for a deal in the context of the company of the authorized user. Each company can have a different schema for their deals, with various custom fields.\n"
     },
@@ -41292,7 +43748,8 @@
         },
         "subject": {
           "type": "string",
-          "description": "The subject of the activity"
+          "description": "The subject of the activity",
+          "nullable": true
         },
         "type": {
           "type": "string",
@@ -41304,7 +43761,8 @@
         },
         "creator_user_id": {
           "type": "integer",
-          "description": "The ID of the user who created the activity"
+          "description": "The ID of the user who created the activity",
+          "nullable": true
         },
         "is_deleted": {
           "type": "boolean",
@@ -41316,7 +43774,8 @@
         },
         "update_time": {
           "type": "string",
-          "description": "The last updated date and time of the activity"
+          "description": "The last updated date and time of the activity",
+          "nullable": true
         },
         "deal_id": {
           "type": "integer",
@@ -41345,7 +43804,8 @@
         },
         "due_date": {
           "type": "string",
-          "description": "The due date of the activity"
+          "description": "The due date of the activity",
+          "nullable": true
         },
         "due_time": {
           "type": "string",
@@ -41389,23 +43849,28 @@
         },
         "conference_meeting_client": {
           "type": "string",
-          "description": "The client used for the conference meeting"
+          "description": "The client used for the conference meeting",
+          "nullable": true
         },
         "conference_meeting_url": {
           "type": "string",
-          "description": "The URL of the conference meeting"
+          "description": "The URL of the conference meeting",
+          "nullable": true
         },
         "conference_meeting_id": {
           "type": "string",
-          "description": "The ID of the conference meeting"
+          "description": "The ID of the conference meeting",
+          "nullable": true
         },
         "public_description": {
           "type": "string",
-          "description": "The public description of the activity"
+          "description": "The public description of the activity",
+          "nullable": true
         },
         "priority": {
           "type": "integer",
-          "description": "The priority of the activity. Mappable to a specific string using activityFields API."
+          "description": "The priority of the activity. Mappable to a specific string using activityFields API.",
+          "nullable": true
         },
         "outcome": {
           "type": "integer",
@@ -41414,7 +43879,8 @@
         },
         "note": {
           "type": "string",
-          "description": "The note of the activity"
+          "description": "The note of the activity",
+          "nullable": true
         },
         "custom_fields": {
           "$ref": "#/components/schemas/ActivityItemCustomFieldsProperty"
@@ -41685,7 +44151,8 @@
         },
         "org_id": {
           "type": "integer",
-          "description": "The ID of the organization linked to the person"
+          "description": "The ID of the organization linked to the person",
+          "nullable": true
         },
         "add_time": {
           "type": "string",
@@ -41735,7 +44202,8 @@
         },
         "notes": {
           "type": "string",
-          "description": "Contact sync notes of the person, maximum 10 000 characters, included if contact sync is enabled for the company"
+          "description": "Contact sync notes of the person, maximum 10 000 characters, included if contact sync is enabled for the company",
+          "nullable": true
         },
         "im": {
           "type": "array",
@@ -41746,11 +44214,13 @@
         },
         "birthday": {
           "type": "string",
-          "description": "The birthday of the person, included if contact sync is enabled for the company"
+          "description": "The birthday of the person, included if contact sync is enabled for the company",
+          "nullable": true
         },
         "job_title": {
           "type": "string",
-          "description": "The job title of the person, included if contact sync is enabled for the company"
+          "description": "The job title of the person, included if contact sync is enabled for the company",
+          "nullable": true
         },
         "track_open": {
           "$ref": "#/components/schemas/PersonTrackOpen"
@@ -41841,11 +44311,13 @@
         },
         "name": {
           "type": "string",
-          "description": "The name of the attendee"
+          "description": "The name of the attendee",
+          "nullable": true
         },
         "status": {
           "type": "string",
-          "description": "The status of the attendee"
+          "description": "The status of the attendee",
+          "nullable": true
         },
         "is_organizer": {
           "type": "boolean",
@@ -41853,11 +44325,13 @@
         },
         "person_id": {
           "type": "integer",
-          "description": "The ID of the person if the attendee has a person record"
+          "description": "The ID of the person if the attendee has a person record",
+          "nullable": true
         },
         "user_id": {
           "type": "integer",
-          "description": "The ID of the user if the attendee is a user"
+          "description": "The ID of the user if the attendee is a user",
+          "nullable": true
         }
       }
     },
@@ -42108,6 +44582,27 @@
       },
       "description": "Array of options to update. Each item must contain an ID and the updated label. At least one option is required. The entire request fails if any option does not exist."
     },
+    "AddDealProductFieldOptionsRequest": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/AddDealProductFieldOptionsRequestItem"
+      },
+      "description": "Array of options to add. Each item must contain a label. At least one option is required."
+    },
+    "DeleteDealProductFieldOptionsRequest": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/DeleteDealProductFieldOptionsRequestItem"
+      },
+      "description": "Array of option IDs to delete. Each item must contain an ID of the option to delete. At least one option ID is required. The entire request fails if any option does not exist."
+    },
+    "UpdateDealProductFieldOptionsRequest": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/UpdateDealProductFieldOptionsRequestItem"
+      },
+      "description": "Array of options to update. Each item must contain an ID and the updated label. At least one option is required. The entire request fails if any option does not exist."
+    },
     "AddProductFieldOptionsRequest": {
       "type": "array",
       "items": {
@@ -42287,6 +44782,51 @@
       }
     },
     "UpdateOrganizationFieldOptionsRequestItem": {
+      "required": [
+        "id",
+        "label"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "The unique identifier of the option to update"
+        },
+        "label": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string",
+          "description": "The new display label for the option"
+        }
+      }
+    },
+    "AddDealProductFieldOptionsRequestItem": {
+      "required": [
+        "label"
+      ],
+      "type": "object",
+      "properties": {
+        "label": {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string",
+          "description": "The display label for the new option"
+        }
+      }
+    },
+    "DeleteDealProductFieldOptionsRequestItem": {
+      "required": [
+        "id"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "The unique identifier of the option to delete"
+        }
+      }
+    },
+    "UpdateDealProductFieldOptionsRequestItem": {
       "required": [
         "id",
         "label"

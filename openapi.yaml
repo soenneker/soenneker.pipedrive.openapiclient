@@ -20,6 +20,9 @@ tags:
   - name: DealInstallments
     description: |
       Deal installments are scheduled payment entries attached to a deal, enabling split payment arrangements.
+  - name: DealProductFields
+    description: |
+      Deal product fields represent the schema for a deal product (a product attached to a deal) in the context of the company of the authorized user. Each company can have a different schema for their deal products, with various custom fields.
   - name: DealFields
     description: |
       Deal fields represent the schema for a deal in the context of the company of the authorized user. Each company can have a different schema for their deals, with various custom fields.
@@ -238,6 +241,7 @@ paths:
                               description: The ID of the activity
                             subject:
                               type: string
+                              nullable: true
                               description: The subject of the activity
                             type:
                               type: string
@@ -247,6 +251,7 @@ paths:
                               description: The ID of the user who owns the activity
                             creator_user_id:
                               type: integer
+                              nullable: true
                               description: The ID of the user who created the activity
                             is_deleted:
                               type: boolean
@@ -256,6 +261,7 @@ paths:
                               description: The creation date and time of the activity
                             update_time:
                               type: string
+                              nullable: true
                               description: The last updated date and time of the activity
                             deal_id:
                               type: integer
@@ -279,6 +285,7 @@ paths:
                               description: The ID of the project linked to the activity
                             due_date:
                               type: string
+                              nullable: true
                               description: The due date of the activity
                             due_time:
                               type: string
@@ -365,33 +372,42 @@ paths:
                                     description: The email address of the attendee
                                   name:
                                     type: string
+                                    nullable: true
                                     description: The name of the attendee
                                   status:
                                     type: string
+                                    nullable: true
                                     description: The status of the attendee
                                   is_organizer:
                                     type: boolean
                                     description: Whether the attendee is the organizer or not
                                   person_id:
                                     type: integer
+                                    nullable: true
                                     description: The ID of the person if the attendee has a person record
                                   user_id:
                                     type: integer
+                                    nullable: true
                                     description: The ID of the user if the attendee is a user
                             conference_meeting_client:
                               type: string
+                              nullable: true
                               description: The client used for the conference meeting
                             conference_meeting_url:
                               type: string
+                              nullable: true
                               description: The URL of the conference meeting
                             conference_meeting_id:
                               type: string
+                              nullable: true
                               description: The ID of the conference meeting
                             public_description:
                               type: string
+                              nullable: true
                               description: The public description of the activity
                             priority:
                               type: integer
+                              nullable: true
                               description: The priority of the activity. Mappable to a specific string using activityFields API.
                             outcome:
                               type: integer
@@ -399,6 +415,7 @@ paths:
                               description: The ID of the Outcome for the activity. The available Outcome values depend on the activity type and can be retrieved using the Activity Fields API.
                             note:
                               type: string
+                              nullable: true
                               description: The note of the activity
                             custom_fields:
                               type: object
@@ -632,6 +649,7 @@ paths:
                             description: The ID of the activity
                           subject:
                             type: string
+                            nullable: true
                             description: The subject of the activity
                           type:
                             type: string
@@ -641,6 +659,7 @@ paths:
                             description: The ID of the user who owns the activity
                           creator_user_id:
                             type: integer
+                            nullable: true
                             description: The ID of the user who created the activity
                           is_deleted:
                             type: boolean
@@ -650,6 +669,7 @@ paths:
                             description: The creation date and time of the activity
                           update_time:
                             type: string
+                            nullable: true
                             description: The last updated date and time of the activity
                           deal_id:
                             type: integer
@@ -673,6 +693,7 @@ paths:
                             description: The ID of the project linked to the activity
                           due_date:
                             type: string
+                            nullable: true
                             description: The due date of the activity
                           due_time:
                             type: string
@@ -759,33 +780,42 @@ paths:
                                   description: The email address of the attendee
                                 name:
                                   type: string
+                                  nullable: true
                                   description: The name of the attendee
                                 status:
                                   type: string
+                                  nullable: true
                                   description: The status of the attendee
                                 is_organizer:
                                   type: boolean
                                   description: Whether the attendee is the organizer or not
                                 person_id:
                                   type: integer
+                                  nullable: true
                                   description: The ID of the person if the attendee has a person record
                                 user_id:
                                   type: integer
+                                  nullable: true
                                   description: The ID of the user if the attendee is a user
                           conference_meeting_client:
                             type: string
+                            nullable: true
                             description: The client used for the conference meeting
                           conference_meeting_url:
                             type: string
+                            nullable: true
                             description: The URL of the conference meeting
                           conference_meeting_id:
                             type: string
+                            nullable: true
                             description: The ID of the conference meeting
                           public_description:
                             type: string
+                            nullable: true
                             description: The public description of the activity
                           priority:
                             type: integer
+                            nullable: true
                             description: The priority of the activity. Mappable to a specific string using activityFields API.
                           outcome:
                             type: integer
@@ -793,6 +823,7 @@ paths:
                             description: The ID of the Outcome for the activity. The available Outcome values depend on the activity type and can be retrieved using the Activity Fields API.
                           note:
                             type: string
+                            nullable: true
                             description: The note of the activity
                           custom_fields:
                             type: object
@@ -963,6 +994,7 @@ paths:
                             description: The ID of the activity
                           subject:
                             type: string
+                            nullable: true
                             description: The subject of the activity
                           type:
                             type: string
@@ -972,6 +1004,7 @@ paths:
                             description: The ID of the user who owns the activity
                           creator_user_id:
                             type: integer
+                            nullable: true
                             description: The ID of the user who created the activity
                           is_deleted:
                             type: boolean
@@ -981,6 +1014,7 @@ paths:
                             description: The creation date and time of the activity
                           update_time:
                             type: string
+                            nullable: true
                             description: The last updated date and time of the activity
                           deal_id:
                             type: integer
@@ -1004,6 +1038,7 @@ paths:
                             description: The ID of the project linked to the activity
                           due_date:
                             type: string
+                            nullable: true
                             description: The due date of the activity
                           due_time:
                             type: string
@@ -1090,33 +1125,42 @@ paths:
                                   description: The email address of the attendee
                                 name:
                                   type: string
+                                  nullable: true
                                   description: The name of the attendee
                                 status:
                                   type: string
+                                  nullable: true
                                   description: The status of the attendee
                                 is_organizer:
                                   type: boolean
                                   description: Whether the attendee is the organizer or not
                                 person_id:
                                   type: integer
+                                  nullable: true
                                   description: The ID of the person if the attendee has a person record
                                 user_id:
                                   type: integer
+                                  nullable: true
                                   description: The ID of the user if the attendee is a user
                           conference_meeting_client:
                             type: string
+                            nullable: true
                             description: The client used for the conference meeting
                           conference_meeting_url:
                             type: string
+                            nullable: true
                             description: The URL of the conference meeting
                           conference_meeting_id:
                             type: string
+                            nullable: true
                             description: The ID of the conference meeting
                           public_description:
                             type: string
+                            nullable: true
                             description: The public description of the activity
                           priority:
                             type: integer
+                            nullable: true
                             description: The priority of the activity. Mappable to a specific string using activityFields API.
                           outcome:
                             type: integer
@@ -1124,6 +1168,7 @@ paths:
                             description: The ID of the Outcome for the activity. The available Outcome values depend on the activity type and can be retrieved using the Activity Fields API.
                           note:
                             type: string
+                            nullable: true
                             description: The note of the activity
                           custom_fields:
                             type: object
@@ -1354,6 +1399,7 @@ paths:
                             description: The ID of the activity
                           subject:
                             type: string
+                            nullable: true
                             description: The subject of the activity
                           type:
                             type: string
@@ -1363,6 +1409,7 @@ paths:
                             description: The ID of the user who owns the activity
                           creator_user_id:
                             type: integer
+                            nullable: true
                             description: The ID of the user who created the activity
                           is_deleted:
                             type: boolean
@@ -1372,6 +1419,7 @@ paths:
                             description: The creation date and time of the activity
                           update_time:
                             type: string
+                            nullable: true
                             description: The last updated date and time of the activity
                           deal_id:
                             type: integer
@@ -1395,6 +1443,7 @@ paths:
                             description: The ID of the project linked to the activity
                           due_date:
                             type: string
+                            nullable: true
                             description: The due date of the activity
                           due_time:
                             type: string
@@ -1481,33 +1530,42 @@ paths:
                                   description: The email address of the attendee
                                 name:
                                   type: string
+                                  nullable: true
                                   description: The name of the attendee
                                 status:
                                   type: string
+                                  nullable: true
                                   description: The status of the attendee
                                 is_organizer:
                                   type: boolean
                                   description: Whether the attendee is the organizer or not
                                 person_id:
                                   type: integer
+                                  nullable: true
                                   description: The ID of the person if the attendee has a person record
                                 user_id:
                                   type: integer
+                                  nullable: true
                                   description: The ID of the user if the attendee is a user
                           conference_meeting_client:
                             type: string
+                            nullable: true
                             description: The client used for the conference meeting
                           conference_meeting_url:
                             type: string
+                            nullable: true
                             description: The URL of the conference meeting
                           conference_meeting_id:
                             type: string
+                            nullable: true
                             description: The ID of the conference meeting
                           public_description:
                             type: string
+                            nullable: true
                             description: The public description of the activity
                           priority:
                             type: integer
+                            nullable: true
                             description: The priority of the activity. Mappable to a specific string using activityFields API.
                           outcome:
                             type: integer
@@ -1515,6 +1573,7 @@ paths:
                             description: The ID of the Outcome for the activity. The available Outcome values depend on the activity type and can be retrieved using the Activity Fields API.
                           note:
                             type: string
+                            nullable: true
                             description: The note of the activity
                           custom_fields:
                             type: object
@@ -4067,6 +4126,17 @@ paths:
             enum:
               - asc
               - desc
+        - in: query
+          name: custom_fields
+          description: 'Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.<br/>A maximum of 15 keys is allowed.'
+          schema:
+            type: array
+            uniqueItems: true
+            maxItems: 15
+            items:
+              type: string
+          style: form
+          explode: false
       responses:
         '200':
           description: List of products attached to deals
@@ -4152,6 +4222,10 @@ paths:
                               type: boolean
                               description: Whether this product is enabled for the deal
                               default: true
+                            custom_fields:
+                              type: object
+                              additionalProperties: true
+                              description: 'An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to `null`. For multi-option fields (field type `set`), use `null` to clear the selection — sending an empty array `[]` is not supported and will result in a validation error.'
                         - type: object
                           properties:
                             billing_frequency:
@@ -4233,6 +4307,8 @@ paths:
                     billing_frequency: one-time
                     billing_frequency_cycles: null
                     billing_start_date: '2019-12-19'
+                    custom_fields:
+                      946947d1b02fd3ef20798d6112ec5d895a686a21: SN-1234
                 additional_data:
                   next_cursor: eyJmaWVsZCI6ImlkIiwiZmllbGRWYWx1ZSI6Nywic29ydERpcmVjdGlvbiI6ImFzYyIsImlkIjo3fQ
   /deals/search:
@@ -4513,6 +4589,17 @@ paths:
             enum:
               - asc
               - desc
+        - in: query
+          name: custom_fields
+          description: 'Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.<br/>A maximum of 15 keys is allowed.'
+          schema:
+            type: array
+            uniqueItems: true
+            maxItems: 15
+            items:
+              type: string
+          style: form
+          explode: false
       responses:
         '200':
           description: List of products attached to deals
@@ -4598,6 +4685,10 @@ paths:
                               type: boolean
                               description: Whether this product is enabled for the deal
                               default: true
+                            custom_fields:
+                              type: object
+                              additionalProperties: true
+                              description: 'An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to `null`. For multi-option fields (field type `set`), use `null` to clear the selection — sending an empty array `[]` is not supported and will result in a validation error.'
                         - type: object
                           properties:
                             billing_frequency:
@@ -4679,6 +4770,8 @@ paths:
                     billing_frequency: one-time
                     billing_frequency_cycles: null
                     billing_start_date: '2019-12-19'
+                    custom_fields:
+                      946947d1b02fd3ef20798d6112ec5d895a686a21: SN-1234
                 additional_data:
                   next_cursor: eyJmaWVsZCI6ImlkIiwiZmllbGRWYWx1ZSI6Nywic29ydERpcmVjdGlvbiI6ImFzYyIsImlkIjo3fQ
     post:
@@ -4765,6 +4858,10 @@ paths:
                       type: integer
                       nullable: true
                       description: The ID of the product variation
+                    custom_fields:
+                      type: object
+                      additionalProperties: true
+                      description: 'An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to `null`. For multi-option fields (field type `set`), use `null` to clear the selection — sending an empty array `[]` is not supported and will result in a validation error.'
                 - type: object
                   properties:
                     billing_frequency:
@@ -4896,6 +4993,10 @@ paths:
                             type: boolean
                             description: Whether this product is enabled for the deal
                             default: true
+                          custom_fields:
+                            type: object
+                            additionalProperties: true
+                            description: 'An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to `null`. For multi-option fields (field type `set`), use `null` to clear the selection — sending an empty array `[]` is not supported and will result in a validation error.'
                       - type: object
                         properties:
                           billing_frequency:
@@ -4969,6 +5070,8 @@ paths:
                   billing_frequency: one-time
                   billing_frequency_cycles: null
                   billing_start_date: '2019-12-19'
+                  custom_fields:
+                    946947d1b02fd3ef20798d6112ec5d895a686a21: SN-1234
     delete:
       summary: Delete many products from a deal
       description: 'Deletes multiple products from a deal. If no product IDs are specified, up to 100 products will be removed from the deal. A maximum of 100 product IDs can be provided per request.'
@@ -5124,6 +5227,10 @@ paths:
                       type: integer
                       nullable: true
                       description: The ID of the product variation
+                    custom_fields:
+                      type: object
+                      additionalProperties: true
+                      description: 'An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to `null`. For multi-option fields (field type `set`), use `null` to clear the selection — sending an empty array `[]` is not supported and will result in a validation error.'
                 - type: object
                   properties:
                     billing_frequency:
@@ -5252,6 +5359,10 @@ paths:
                             type: boolean
                             description: Whether this product is enabled for the deal
                             default: true
+                          custom_fields:
+                            type: object
+                            additionalProperties: true
+                            description: 'An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to `null`. For multi-option fields (field type `set`), use `null` to clear the selection — sending an empty array `[]` is not supported and will result in a validation error.'
                       - type: object
                         properties:
                           billing_frequency:
@@ -5325,6 +5436,8 @@ paths:
                   billing_frequency: one-time
                   billing_frequency_cycles: null
                   billing_start_date: '2019-12-19'
+                  custom_fields:
+                    946947d1b02fd3ef20798d6112ec5d895a686a21: SN-1234
     delete:
       summary: Delete an attached product from a deal
       description: 'Deletes a product attachment from a deal, using the `product_attachment_id`.'
@@ -5468,6 +5581,10 @@ paths:
                             type: integer
                             nullable: true
                             description: The ID of the product variation
+                          custom_fields:
+                            type: object
+                            additionalProperties: true
+                            description: 'An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to `null`. For multi-option fields (field type `set`), use `null` to clear the selection — sending an empty array `[]` is not supported and will result in a validation error.'
                       - type: object
                         properties:
                           billing_frequency:
@@ -5602,6 +5719,10 @@ paths:
                               type: boolean
                               description: Whether this product is enabled for the deal
                               default: true
+                            custom_fields:
+                              type: object
+                              additionalProperties: true
+                              description: 'An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to `null`. For multi-option fields (field type `set`), use `null` to clear the selection — sending an empty array `[]` is not supported and will result in a validation error.'
                         - type: object
                           properties:
                             billing_frequency:
@@ -5675,6 +5796,8 @@ paths:
                     billing_frequency: one-time
                     billing_frequency_cycles: null
                     billing_start_date: null
+                    custom_fields:
+                      946947d1b02fd3ef20798d6112ec5d895a686a21: null
                   - id: 2
                     sum: 40.5
                     tax: 0
@@ -5696,6 +5819,8 @@ paths:
                     billing_frequency: one-time
                     billing_frequency_cycles: null
                     billing_start_date: null
+                    custom_fields:
+                      946947d1b02fd3ef20798d6112ec5d895a686a21: null
   '/deals/{id}/discounts':
     get:
       summary: List discounts added to a deal
@@ -8230,6 +8355,7 @@ paths:
                               description: The ID of the user who owns the person
                             org_id:
                               type: integer
+                              nullable: true
                               description: The ID of the organization linked to the person
                             add_time:
                               type: string
@@ -8332,6 +8458,7 @@ paths:
                                   description: Postal code of the person
                             notes:
                               type: string
+                              nullable: true
                               description: 'Contact sync notes of the person, maximum 10 000 characters, included if contact sync is enabled for the company'
                             im:
                               type: array
@@ -8351,9 +8478,11 @@ paths:
                                     description: The instant messaging account classification label
                             birthday:
                               type: string
+                              nullable: true
                               description: 'The birthday of the person, included if contact sync is enabled for the company'
                             job_title:
                               type: string
+                              nullable: true
                               description: 'The job title of the person, included if contact sync is enabled for the company'
                             track_open:
                               type: string
@@ -8647,6 +8776,7 @@ paths:
                             description: The ID of the user who owns the person
                           org_id:
                             type: integer
+                            nullable: true
                             description: The ID of the organization linked to the person
                           add_time:
                             type: string
@@ -8749,6 +8879,7 @@ paths:
                                 description: Postal code of the person
                           notes:
                             type: string
+                            nullable: true
                             description: 'Contact sync notes of the person, maximum 10 000 characters, included if contact sync is enabled for the company'
                           im:
                             type: array
@@ -8768,9 +8899,11 @@ paths:
                                   description: The instant messaging account classification label
                           birthday:
                             type: string
+                            nullable: true
                             description: 'The birthday of the person, included if contact sync is enabled for the company'
                           job_title:
                             type: string
+                            nullable: true
                             description: 'The job title of the person, included if contact sync is enabled for the company'
                           track_open:
                             type: string
@@ -9000,6 +9133,7 @@ paths:
                             description: The ID of the user who owns the person
                           org_id:
                             type: integer
+                            nullable: true
                             description: The ID of the organization linked to the person
                           add_time:
                             type: string
@@ -9102,6 +9236,7 @@ paths:
                                 description: Postal code of the person
                           notes:
                             type: string
+                            nullable: true
                             description: 'Contact sync notes of the person, maximum 10 000 characters, included if contact sync is enabled for the company'
                           im:
                             type: array
@@ -9121,9 +9256,11 @@ paths:
                                   description: The instant messaging account classification label
                           birthday:
                             type: string
+                            nullable: true
                             description: 'The birthday of the person, included if contact sync is enabled for the company'
                           job_title:
                             type: string
+                            nullable: true
                             description: 'The job title of the person, included if contact sync is enabled for the company'
                           track_open:
                             type: string
@@ -9411,6 +9548,7 @@ paths:
                             description: The ID of the user who owns the person
                           org_id:
                             type: integer
+                            nullable: true
                             description: The ID of the organization linked to the person
                           add_time:
                             type: string
@@ -9513,6 +9651,7 @@ paths:
                                 description: Postal code of the person
                           notes:
                             type: string
+                            nullable: true
                             description: 'Contact sync notes of the person, maximum 10 000 characters, included if contact sync is enabled for the company'
                           im:
                             type: array
@@ -9532,9 +9671,11 @@ paths:
                                   description: The instant messaging account classification label
                           birthday:
                             type: string
+                            nullable: true
                             description: 'The birthday of the person, included if contact sync is enabled for the company'
                           job_title:
                             type: string
+                            nullable: true
                             description: 'The job title of the person, included if contact sync is enabled for the company'
                           track_open:
                             type: string
@@ -16448,6 +16589,1069 @@ paths:
                 success: true
                 data:
                   id: 1
+  /dealProductFields:
+    get:
+      summary: Get all deal product fields
+      description: 'Returns metadata about all deal product fields in the company. System fields use the same codes as the deal product endpoints, for example `quantity`, `is_enabled` and `update_time`. The `name` field holds the name of the linked product and is read-only.'
+      x-token-cost: 10
+      operationId: getDealProductFields
+      tags:
+        - DealProductFields
+      security:
+        - api_key: []
+        - oauth2:
+            - 'products:read'
+            - 'products:full'
+            - 'product-fields:full'
+      parameters:
+        - in: query
+          name: include_fields
+          description: Optional comma separated string array of additional data namespaces to include in response
+          schema:
+            type: array
+            uniqueItems: true
+            items:
+              type: string
+              enum:
+                - ui_visibility
+          style: form
+          explode: false
+        - in: query
+          name: limit
+          description: 'For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.'
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 500
+            example: 100
+        - in: query
+          name: cursor
+          required: false
+          schema:
+            type: string
+          description: 'For pagination, the marker (an opaque string value) representing the first item on the next page'
+      responses:
+        '200':
+          description: Get all deal product fields
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    description: Whether the request was successful
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - field_name
+                        - field_code
+                        - field_type
+                        - is_custom_field
+                        - is_optional_response_field
+                      properties:
+                        field_name:
+                          type: string
+                          description: The display name/label of the field
+                        field_code:
+                          type: string
+                          description: The unique identifier for the field (40-character hash for custom fields)
+                        field_type:
+                          type: string
+                          description: The type of the field
+                          enum:
+                            - int
+                            - double
+                            - boolean
+                            - varchar
+                            - text
+                            - phone
+                            - varchar_options
+                            - varchar_auto
+                            - date
+                            - daterange
+                            - time
+                            - timerange
+                            - enum
+                            - set
+                            - address
+                            - monetary
+                            - deal
+                            - deals
+                            - lead
+                            - org
+                            - people
+                            - project
+                            - stage
+                            - user
+                            - activity
+                            - json
+                            - picture
+                            - status
+                            - visible_to
+                            - price_list
+                            - billing_frequency
+                            - projects_board
+                            - projects_phase
+                        options:
+                          type: array
+                          nullable: true
+                          description: 'Array of available options for enum/set fields, null for other field types'
+                          items:
+                            type: object
+                            properties:
+                              id:
+                                oneOf:
+                                  - type: integer
+                                  - type: string
+                                description: 'The option ID (integer for custom fields, string for built-in fields)'
+                              label:
+                                type: string
+                                description: The option display label
+                              color:
+                                type: string
+                                nullable: true
+                                description: Optional color code for the option
+                              update_time:
+                                type: string
+                                format: date-time
+                                nullable: true
+                                description: When the option was last updated
+                              add_time:
+                                type: string
+                                format: date-time
+                                nullable: true
+                                description: When the option was created
+                        subfields:
+                          type: array
+                          nullable: true
+                          description: 'Array of subfields for complex field types (address, monetary), null for simple field types'
+                          items:
+                            type: object
+                            properties:
+                              field_code:
+                                type: string
+                                description: The subfield identifier
+                              field_name:
+                                type: string
+                                description: The subfield display name
+                              field_type:
+                                type: string
+                                description: The subfield type
+                        is_custom_field:
+                          type: boolean
+                          description: Whether this is a user-created custom field
+                        is_optional_response_field:
+                          type: boolean
+                          description: Whether this field is not returned by default in entity responses
+                        ui_visibility:
+                          type: object
+                          description: UI visibility settings (only included when requested via include_fields parameter)
+                          properties:
+                            add_visible_flag:
+                              type: boolean
+                              description: Whether the field is shown in the add modal
+                            details_visible_flag:
+                              type: boolean
+                              description: Whether the field is shown in the details view (read-only)
+                  additional_data:
+                    type: object
+                    properties:
+                      next_cursor:
+                        type: string
+                        nullable: true
+                        description: 'Base64url-encoded cursor for fetching the next page of results, null if no more pages'
+              example:
+                success: true
+                data:
+                  - field_name: Name
+                    field_code: name
+                    field_type: varchar
+                    options: null
+                    subfields: null
+                    is_custom_field: false
+                    is_optional_response_field: false
+                    ui_visibility:
+                      add_visible_flag: false
+                      details_visible_flag: true
+                  - field_name: Quantity
+                    field_code: quantity
+                    field_type: double
+                    options: null
+                    subfields: null
+                    is_custom_field: false
+                    is_optional_response_field: false
+                    ui_visibility:
+                      add_visible_flag: false
+                      details_visible_flag: true
+                  - field_name: Delivery options
+                    field_code: 40characterhashforcustomfieldidentifier
+                    field_type: set
+                    options:
+                      - id: 1
+                        label: Express
+                        color: blue
+                      - id: 2
+                        label: Standard
+                        color: green
+                      - id: 3
+                        label: Pickup
+                        color: orange
+                    subfields: null
+                    is_custom_field: true
+                    is_optional_response_field: false
+                    ui_visibility:
+                      add_visible_flag: true
+                      details_visible_flag: true
+                additional_data:
+                  next_cursor: eyJmaWVsZCI6ImlkIiwiZmllbGRWYWx1ZSI6Nywic29ydERpcmVjdGlvbiI6ImFzYyIsImlkIjo3fQ
+    post:
+      summary: Create one deal product field
+      description: Creates a new deal product custom field.
+      x-token-cost: 5
+      operationId: addDealProductField
+      tags:
+        - DealProductFields
+      security:
+        - api_key: []
+        - oauth2:
+            - 'products:full'
+            - 'product-fields:full'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - field_name
+                - field_type
+              properties:
+                field_name:
+                  type: string
+                  minLength: 1
+                  maxLength: 255
+                  description: Field name
+                field_type:
+                  type: string
+                  description: 'The type of the field<table><tr><th>Value</th><th>Description</th></tr><tr><td>`varchar`</td><td>Text (up to 255 characters)</td><tr><td>`text`</td><td>Long text (up to 65k characters)</td><tr><td>`double`</td><td>Numeric value</td><tr><td>`monetary`</td><td>Monetary field (has a numeric value and a currency value)</td><tr><td>`date`</td><td>Date (format YYYY-MM-DD)</td><tr><td>`set`</td><td>Options field with a possibility of having multiple chosen options</td><tr><td>`enum`</td><td>Options field with a single possible chosen option</td><tr><td>`user`</td><td>User field (contains a user ID of another Pipedrive user)</td><tr><td>`org`</td><td>Organization field (contains an organization ID which is stored on the same account)</td><tr><td>`people`</td><td>Person field (contains a person ID which is stored on the same account)</td><tr><td>`phone`</td><td>Phone field (up to 255 numbers and/or characters)</td><tr><td>`time`</td><td>Time field (format HH:MM:SS)</td><tr><td>`timerange`</td><td>Time-range field (has a start time and end time value, both HH:MM:SS)</td><tr><td>`daterange`</td><td>Date-range field (has a start date and end date value, both YYYY-MM-DD)</td><tr><td>`address`</td><td>Address field</dd></table>'
+                  enum:
+                    - varchar
+                    - text
+                    - double
+                    - phone
+                    - date
+                    - daterange
+                    - time
+                    - timerange
+                    - set
+                    - enum
+                    - address
+                    - monetary
+                    - org
+                    - people
+                    - user
+                options:
+                  type: array
+                  description: Field options (required for enum and set field types)
+                  items:
+                    type: object
+                    required:
+                      - label
+                    properties:
+                      label:
+                        type: string
+                        description: The option label
+                ui_visibility:
+                  type: object
+                  description: UI visibility settings for the field. Controls where the field appears in the Pipedrive web UI.
+                  additionalProperties: true
+                  properties:
+                    add_visible_flag:
+                      type: boolean
+                      description: Whether the field is shown in the add modal. Default is false.
+                      default: false
+      responses:
+        '200':
+          description: Create one deal product field
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    description: Whether the request was successful
+                  data:
+                    type: object
+                    required:
+                      - field_name
+                      - field_code
+                      - field_type
+                      - is_custom_field
+                      - is_optional_response_field
+                    properties:
+                      field_name:
+                        type: string
+                        description: The display name/label of the field
+                      field_code:
+                        type: string
+                        description: The unique identifier for the field (40-character hash for custom fields)
+                      field_type:
+                        type: string
+                        description: The type of the field
+                        enum:
+                          - int
+                          - double
+                          - boolean
+                          - varchar
+                          - text
+                          - phone
+                          - varchar_options
+                          - varchar_auto
+                          - date
+                          - daterange
+                          - time
+                          - timerange
+                          - enum
+                          - set
+                          - address
+                          - monetary
+                          - deal
+                          - deals
+                          - lead
+                          - org
+                          - people
+                          - project
+                          - stage
+                          - user
+                          - activity
+                          - json
+                          - picture
+                          - status
+                          - visible_to
+                          - price_list
+                          - billing_frequency
+                          - projects_board
+                          - projects_phase
+                      options:
+                        type: array
+                        nullable: true
+                        description: 'Array of available options for enum/set fields, null for other field types'
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              oneOf:
+                                - type: integer
+                                - type: string
+                              description: 'The option ID (integer for custom fields, string for built-in fields)'
+                            label:
+                              type: string
+                              description: The option display label
+                            color:
+                              type: string
+                              nullable: true
+                              description: Optional color code for the option
+                            update_time:
+                              type: string
+                              format: date-time
+                              nullable: true
+                              description: When the option was last updated
+                            add_time:
+                              type: string
+                              format: date-time
+                              nullable: true
+                              description: When the option was created
+                      subfields:
+                        type: array
+                        nullable: true
+                        description: 'Array of subfields for complex field types (address, monetary), null for simple field types'
+                        items:
+                          type: object
+                          properties:
+                            field_code:
+                              type: string
+                              description: The subfield identifier
+                            field_name:
+                              type: string
+                              description: The subfield display name
+                            field_type:
+                              type: string
+                              description: The subfield type
+                      is_custom_field:
+                        type: boolean
+                        description: Whether this is a user-created custom field
+                      is_optional_response_field:
+                        type: boolean
+                        description: Whether this field is not returned by default in entity responses
+                      ui_visibility:
+                        type: object
+                        description: UI visibility settings (only included when requested via include_fields parameter)
+                        properties:
+                          add_visible_flag:
+                            type: boolean
+                            description: Whether the field is shown in the add modal
+                          details_visible_flag:
+                            type: boolean
+                            description: Whether the field is shown in the details view (read-only)
+              example:
+                success: true
+                data:
+                  field_name: Delivery options
+                  field_code: 946947d1b02fd3ef20798d6112ec5d895a686a21
+                  field_type: set
+                  options:
+                    - id: 1
+                      label: Express
+                      color: blue
+                    - id: 2
+                      label: Standard
+                      color: green
+                    - id: 3
+                      label: Pickup
+                      color: orange
+                  subfields: null
+                  is_custom_field: true
+                  is_optional_response_field: false
+                  ui_visibility:
+                    add_visible_flag: false
+                    details_visible_flag: true
+  '/dealProductFields/{field_code}':
+    get:
+      summary: Get one deal product field
+      description: Returns metadata about a specific deal product field.
+      x-token-cost: 1
+      operationId: getDealProductField
+      tags:
+        - DealProductFields
+      security:
+        - api_key: []
+        - oauth2:
+            - 'products:read'
+            - 'products:full'
+            - 'product-fields:full'
+      parameters:
+        - in: path
+          name: field_code
+          description: The unique code identifying the field
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: include_fields
+          description: Optional comma separated string array of additional data namespaces to include in response
+          schema:
+            type: array
+            uniqueItems: true
+            items:
+              type: string
+              enum:
+                - ui_visibility
+          style: form
+          explode: false
+      responses:
+        '200':
+          description: Get one deal product field
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    description: Whether the request was successful
+                  data:
+                    type: object
+                    required:
+                      - field_name
+                      - field_code
+                      - field_type
+                      - is_custom_field
+                      - is_optional_response_field
+                    properties:
+                      field_name:
+                        type: string
+                        description: The display name/label of the field
+                      field_code:
+                        type: string
+                        description: The unique identifier for the field (40-character hash for custom fields)
+                      field_type:
+                        type: string
+                        description: The type of the field
+                        enum:
+                          - int
+                          - double
+                          - boolean
+                          - varchar
+                          - text
+                          - phone
+                          - varchar_options
+                          - varchar_auto
+                          - date
+                          - daterange
+                          - time
+                          - timerange
+                          - enum
+                          - set
+                          - address
+                          - monetary
+                          - deal
+                          - deals
+                          - lead
+                          - org
+                          - people
+                          - project
+                          - stage
+                          - user
+                          - activity
+                          - json
+                          - picture
+                          - status
+                          - visible_to
+                          - price_list
+                          - billing_frequency
+                          - projects_board
+                          - projects_phase
+                      options:
+                        type: array
+                        nullable: true
+                        description: 'Array of available options for enum/set fields, null for other field types'
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              oneOf:
+                                - type: integer
+                                - type: string
+                              description: 'The option ID (integer for custom fields, string for built-in fields)'
+                            label:
+                              type: string
+                              description: The option display label
+                            color:
+                              type: string
+                              nullable: true
+                              description: Optional color code for the option
+                            update_time:
+                              type: string
+                              format: date-time
+                              nullable: true
+                              description: When the option was last updated
+                            add_time:
+                              type: string
+                              format: date-time
+                              nullable: true
+                              description: When the option was created
+                      subfields:
+                        type: array
+                        nullable: true
+                        description: 'Array of subfields for complex field types (address, monetary), null for simple field types'
+                        items:
+                          type: object
+                          properties:
+                            field_code:
+                              type: string
+                              description: The subfield identifier
+                            field_name:
+                              type: string
+                              description: The subfield display name
+                            field_type:
+                              type: string
+                              description: The subfield type
+                      is_custom_field:
+                        type: boolean
+                        description: Whether this is a user-created custom field
+                      is_optional_response_field:
+                        type: boolean
+                        description: Whether this field is not returned by default in entity responses
+                      ui_visibility:
+                        type: object
+                        description: UI visibility settings (only included when requested via include_fields parameter)
+                        properties:
+                          add_visible_flag:
+                            type: boolean
+                            description: Whether the field is shown in the add modal
+                          details_visible_flag:
+                            type: boolean
+                            description: Whether the field is shown in the details view (read-only)
+              example:
+                success: true
+                data:
+                  field_name: Quantity
+                  field_code: quantity
+                  field_type: double
+                  options: null
+                  subfields: null
+                  is_custom_field: false
+                  is_optional_response_field: false
+                  ui_visibility:
+                    add_visible_flag: false
+                    details_visible_flag: true
+    patch:
+      summary: Update one deal product field
+      description: Updates a deal product custom field. The field_code and field_type cannot be changed. At least one field must be provided in the request body.
+      x-token-cost: 5
+      operationId: updateDealProductField
+      tags:
+        - DealProductFields
+      security:
+        - api_key: []
+        - oauth2:
+            - 'products:full'
+            - 'product-fields:full'
+      parameters:
+        - in: path
+          name: field_code
+          description: The unique code identifying the field
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              minProperties: 1
+              properties:
+                field_name:
+                  type: string
+                  minLength: 1
+                  maxLength: 255
+                  description: Field name
+                ui_visibility:
+                  type: object
+                  description: UI visibility settings for the field. Controls where the field appears in the Pipedrive web UI.
+                  additionalProperties: true
+                  properties:
+                    add_visible_flag:
+                      type: boolean
+                      description: Whether the field is shown in the add modal
+      responses:
+        '200':
+          description: Get one deal product field
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    description: Whether the request was successful
+                  data:
+                    type: object
+                    required:
+                      - field_name
+                      - field_code
+                      - field_type
+                      - is_custom_field
+                      - is_optional_response_field
+                    properties:
+                      field_name:
+                        type: string
+                        description: The display name/label of the field
+                      field_code:
+                        type: string
+                        description: The unique identifier for the field (40-character hash for custom fields)
+                      field_type:
+                        type: string
+                        description: The type of the field
+                        enum:
+                          - int
+                          - double
+                          - boolean
+                          - varchar
+                          - text
+                          - phone
+                          - varchar_options
+                          - varchar_auto
+                          - date
+                          - daterange
+                          - time
+                          - timerange
+                          - enum
+                          - set
+                          - address
+                          - monetary
+                          - deal
+                          - deals
+                          - lead
+                          - org
+                          - people
+                          - project
+                          - stage
+                          - user
+                          - activity
+                          - json
+                          - picture
+                          - status
+                          - visible_to
+                          - price_list
+                          - billing_frequency
+                          - projects_board
+                          - projects_phase
+                      options:
+                        type: array
+                        nullable: true
+                        description: 'Array of available options for enum/set fields, null for other field types'
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              oneOf:
+                                - type: integer
+                                - type: string
+                              description: 'The option ID (integer for custom fields, string for built-in fields)'
+                            label:
+                              type: string
+                              description: The option display label
+                            color:
+                              type: string
+                              nullable: true
+                              description: Optional color code for the option
+                            update_time:
+                              type: string
+                              format: date-time
+                              nullable: true
+                              description: When the option was last updated
+                            add_time:
+                              type: string
+                              format: date-time
+                              nullable: true
+                              description: When the option was created
+                      subfields:
+                        type: array
+                        nullable: true
+                        description: 'Array of subfields for complex field types (address, monetary), null for simple field types'
+                        items:
+                          type: object
+                          properties:
+                            field_code:
+                              type: string
+                              description: The subfield identifier
+                            field_name:
+                              type: string
+                              description: The subfield display name
+                            field_type:
+                              type: string
+                              description: The subfield type
+                      is_custom_field:
+                        type: boolean
+                        description: Whether this is a user-created custom field
+                      is_optional_response_field:
+                        type: boolean
+                        description: Whether this field is not returned by default in entity responses
+                      ui_visibility:
+                        type: object
+                        description: UI visibility settings (only included when requested via include_fields parameter)
+                        properties:
+                          add_visible_flag:
+                            type: boolean
+                            description: Whether the field is shown in the add modal
+                          details_visible_flag:
+                            type: boolean
+                            description: Whether the field is shown in the details view (read-only)
+              example:
+                success: true
+                data:
+                  field_name: Quantity
+                  field_code: quantity
+                  field_type: double
+                  options: null
+                  subfields: null
+                  is_custom_field: false
+                  is_optional_response_field: false
+                  ui_visibility:
+                    add_visible_flag: false
+                    details_visible_flag: true
+    delete:
+      summary: Delete one deal product field
+      description: Marks a custom field as deleted.
+      x-token-cost: 3
+      operationId: deleteDealProductField
+      tags:
+        - DealProductFields
+      security:
+        - api_key: []
+        - oauth2:
+            - 'products:full'
+            - 'product-fields:full'
+      parameters:
+        - in: path
+          name: field_code
+          description: The unique code identifying the field
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Delete one deal product field
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    description: Whether the request was successful
+                  data:
+                    type: object
+                    required:
+                      - field_name
+                      - field_code
+                      - field_type
+                      - is_custom_field
+                      - is_optional_response_field
+                    properties:
+                      field_name:
+                        type: string
+                        description: The display name/label of the field
+                      field_code:
+                        type: string
+                        description: The unique identifier for the field (40-character hash for custom fields)
+                      field_type:
+                        type: string
+                        description: The type of the field
+                      options:
+                        type: array
+                        nullable: true
+                        description: 'Array of available options for enum/set fields, null for other field types'
+                        items:
+                          type: object
+                      subfields:
+                        type: array
+                        nullable: true
+                        description: 'Array of subfields for complex field types (address, monetary), null for simple field types'
+                        items:
+                          type: object
+                      is_custom_field:
+                        type: boolean
+                        description: Whether this is a user-created custom field
+                      is_optional_response_field:
+                        type: boolean
+                        description: Whether this field is not returned by default in entity responses
+              example:
+                success: true
+                data:
+                  field_name: Serial number
+                  field_code: 946947d1b02fd3ef20798d6112ec5d895a686a21
+                  field_type: varchar
+                  options: null
+                  subfields: null
+                  is_custom_field: true
+                  is_optional_response_field: false
+  '/dealProductFields/{field_code}/options':
+    post:
+      summary: Add deal product field options in bulk
+      description: Adds new options to a deal product custom field that supports options (enum or set field types). This operation is atomic - all options are added or none are added. Returns only the newly added options.
+      x-token-cost: 5
+      operationId: addDealProductFieldOptions
+      tags:
+        - DealProductFields
+      security:
+        - api_key: []
+        - oauth2:
+            - 'products:full'
+            - 'product-fields:full'
+      parameters:
+        - in: path
+          name: field_code
+          description: The unique code identifying the field
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              description: Array of options to add. Each item must contain a label. At least one option is required.
+              items:
+                type: object
+                required:
+                  - label
+                properties:
+                  label:
+                    type: string
+                    minLength: 1
+                    maxLength: 255
+                    description: The display label for the new option
+      responses:
+        '200':
+          description: Field options operation result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - id
+                        - label
+                      properties:
+                        id:
+                          type: integer
+                          description: The unique identifier of the option
+                        label:
+                          type: string
+                          description: The display label of the option
+                  additional_data:
+                    type: object
+                    nullable: true
+              example:
+                success: true
+                data:
+                  - id: 4
+                    label: Courier
+                additional_data: null
+    delete:
+      summary: Delete deal product field options in bulk
+      description: Removes existing options from a deal product custom field. This operation is atomic and fails if any of the specified option IDs do not exist. Returns only the deleted options.
+      x-token-cost: 3
+      operationId: deleteDealProductFieldOptions
+      tags:
+        - DealProductFields
+      security:
+        - api_key: []
+        - oauth2:
+            - 'products:full'
+            - 'product-fields:full'
+      parameters:
+        - in: path
+          name: field_code
+          description: The unique code identifying the field
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              description: Array of option IDs to delete. Each item must contain an ID of the option to delete. At least one option ID is required. The entire request fails if any option does not exist.
+              items:
+                type: object
+                required:
+                  - id
+                properties:
+                  id:
+                    type: integer
+                    description: The unique identifier of the option to delete
+      responses:
+        '200':
+          description: Field options operation result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - id
+                        - label
+                      properties:
+                        id:
+                          type: integer
+                          description: The unique identifier of the option
+                        label:
+                          type: string
+                          description: The display label of the option
+                  additional_data:
+                    type: object
+                    nullable: true
+              example:
+                success: true
+                data:
+                  - id: 4
+                    label: Courier
+                additional_data: null
+    patch:
+      summary: Update deal product field options in bulk
+      description: Updates existing options for a deal product custom field. This operation is atomic and fails if any of the specified option IDs do not exist. Returns only the updated options.
+      x-token-cost: 5
+      operationId: updateDealProductFieldOptions
+      tags:
+        - DealProductFields
+      security:
+        - api_key: []
+        - oauth2:
+            - 'products:full'
+            - 'product-fields:full'
+      parameters:
+        - in: path
+          name: field_code
+          description: The unique code identifying the field
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              description: Array of options to update. Each item must contain an ID and the updated label. At least one option is required. The entire request fails if any option does not exist.
+              items:
+                type: object
+                required:
+                  - id
+                  - label
+                properties:
+                  id:
+                    type: integer
+                    description: The unique identifier of the option to update
+                  label:
+                    type: string
+                    minLength: 1
+                    maxLength: 255
+                    description: The new display label for the option
+      responses:
+        '200':
+          description: Field options operation result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - id
+                        - label
+                      properties:
+                        id:
+                          type: integer
+                          description: The unique identifier of the option
+                        label:
+                          type: string
+                          description: The display label of the option
+                  additional_data:
+                    type: object
+                    nullable: true
+              example:
+                success: true
+                data:
+                  - id: 4
+                    label: Courier
+                additional_data: null
   /productFields:
     get:
       summary: Get all product fields
@@ -20768,6 +21972,7 @@ paths:
                               description: The title of the project
                             description:
                               type: string
+                              nullable: true
                               description: The description of the project
                             status:
                               type: string
@@ -20784,10 +21989,12 @@ paths:
                             start_date:
                               type: string
                               format: date
+                              nullable: true
                               description: 'The start date of the project. Format: YYYY-MM-DD'
                             end_date:
                               type: string
                               format: date
+                              nullable: true
                               description: 'The end date of the project. Format: YYYY-MM-DD'
                             deal_ids:
                               type: array
@@ -20971,6 +22178,7 @@ paths:
                             description: The title of the project
                           description:
                             type: string
+                            nullable: true
                             description: The description of the project
                           status:
                             type: string
@@ -20987,10 +22195,12 @@ paths:
                           start_date:
                             type: string
                             format: date
+                            nullable: true
                             description: 'The start date of the project. Format: YYYY-MM-DD'
                           end_date:
                             type: string
                             format: date
+                            nullable: true
                             description: 'The end date of the project. Format: YYYY-MM-DD'
                           deal_ids:
                             type: array
@@ -21135,6 +22345,7 @@ paths:
                               description: The title of the project
                             description:
                               type: string
+                              nullable: true
                               description: The description of the project
                             status:
                               type: string
@@ -21151,10 +22362,12 @@ paths:
                             start_date:
                               type: string
                               format: date
+                              nullable: true
                               description: 'The start date of the project. Format: YYYY-MM-DD'
                             end_date:
                               type: string
                               format: date
+                              nullable: true
                               description: 'The end date of the project. Format: YYYY-MM-DD'
                             deal_ids:
                               type: array
@@ -21282,6 +22495,7 @@ paths:
                             description: The title of the project
                           description:
                             type: string
+                            nullable: true
                             description: The description of the project
                           status:
                             type: string
@@ -21298,10 +22512,12 @@ paths:
                           start_date:
                             type: string
                             format: date
+                            nullable: true
                             description: 'The start date of the project. Format: YYYY-MM-DD'
                           end_date:
                             type: string
                             format: date
+                            nullable: true
                             description: 'The end date of the project. Format: YYYY-MM-DD'
                           deal_ids:
                             type: array
@@ -21479,6 +22695,7 @@ paths:
                             description: The title of the project
                           description:
                             type: string
+                            nullable: true
                             description: The description of the project
                           status:
                             type: string
@@ -21495,10 +22712,12 @@ paths:
                           start_date:
                             type: string
                             format: date
+                            nullable: true
                             description: 'The start date of the project. Format: YYYY-MM-DD'
                           end_date:
                             type: string
                             format: date
+                            nullable: true
                             description: 'The end date of the project. Format: YYYY-MM-DD'
                           deal_ids:
                             type: array
@@ -21661,6 +22880,7 @@ paths:
                           description: The title of the project template
                         description:
                           type: string
+                          nullable: true
                           description: The description of the project template
                         projects_board_id:
                           type: integer
@@ -21738,6 +22958,7 @@ paths:
                         description: The title of the project template
                       description:
                         type: string
+                        nullable: true
                         description: The description of the project template
                       projects_board_id:
                         type: integer
@@ -22045,6 +23266,7 @@ paths:
                             description: The title of the project
                           description:
                             type: string
+                            nullable: true
                             description: The description of the project
                           status:
                             type: string
@@ -22061,10 +23283,12 @@ paths:
                           start_date:
                             type: string
                             format: date
+                            nullable: true
                             description: 'The start date of the project. Format: YYYY-MM-DD'
                           end_date:
                             type: string
                             format: date
+                            nullable: true
                             description: 'The end date of the project. Format: YYYY-MM-DD'
                           deal_ids:
                             type: array
@@ -23671,6 +24895,7 @@ components:
           description: The ID of the activity
         subject:
           type: string
+          nullable: true
           description: The subject of the activity
         type:
           type: string
@@ -23680,6 +24905,7 @@ components:
           description: The ID of the user who owns the activity
         creator_user_id:
           type: integer
+          nullable: true
           description: The ID of the user who created the activity
         is_deleted:
           type: boolean
@@ -23689,6 +24915,7 @@ components:
           description: The creation date and time of the activity
         update_time:
           type: string
+          nullable: true
           description: The last updated date and time of the activity
         deal_id:
           type: integer
@@ -23712,6 +24939,7 @@ components:
           description: The ID of the project linked to the activity
         due_date:
           type: string
+          nullable: true
           description: The due date of the activity
         due_time:
           type: string
@@ -23798,33 +25026,42 @@ components:
                 description: The email address of the attendee
               name:
                 type: string
+                nullable: true
                 description: The name of the attendee
               status:
                 type: string
+                nullable: true
                 description: The status of the attendee
               is_organizer:
                 type: boolean
                 description: Whether the attendee is the organizer or not
               person_id:
                 type: integer
+                nullable: true
                 description: The ID of the person if the attendee has a person record
               user_id:
                 type: integer
+                nullable: true
                 description: The ID of the user if the attendee is a user
         conference_meeting_client:
           type: string
+          nullable: true
           description: The client used for the conference meeting
         conference_meeting_url:
           type: string
+          nullable: true
           description: The URL of the conference meeting
         conference_meeting_id:
           type: string
+          nullable: true
           description: The ID of the conference meeting
         public_description:
           type: string
+          nullable: true
           description: The public description of the activity
         priority:
           type: integer
+          nullable: true
           description: The priority of the activity. Mappable to a specific string using activityFields API.
         outcome:
           type: integer
@@ -23832,6 +25069,7 @@ components:
           description: The ID of the Outcome for the activity. The available Outcome values depend on the activity type and can be retrieved using the Activity Fields API.
         note:
           type: string
+          nullable: true
           description: The note of the activity
         custom_fields:
           type: object
@@ -24101,6 +25339,7 @@ components:
           description: The ID of the user who owns the person
         org_id:
           type: integer
+          nullable: true
           description: The ID of the organization linked to the person
         add_time:
           type: string
@@ -24203,6 +25442,7 @@ components:
               description: Postal code of the person
         notes:
           type: string
+          nullable: true
           description: 'Contact sync notes of the person, maximum 10 000 characters, included if contact sync is enabled for the company'
         im:
           type: array
@@ -24222,9 +25462,11 @@ components:
                 description: The instant messaging account classification label
         birthday:
           type: string
+          nullable: true
           description: 'The birthday of the person, included if contact sync is enabled for the company'
         job_title:
           type: string
+          nullable: true
           description: 'The job title of the person, included if contact sync is enabled for the company'
         track_open:
           type: string

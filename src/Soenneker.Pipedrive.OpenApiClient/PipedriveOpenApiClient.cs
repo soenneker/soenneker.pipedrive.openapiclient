@@ -10,6 +10,7 @@ using Soenneker.Pipedrive.OpenApiClient.Activities;
 using Soenneker.Pipedrive.OpenApiClient.ActivityFields;
 using Soenneker.Pipedrive.OpenApiClient.Boards;
 using Soenneker.Pipedrive.OpenApiClient.DealFields;
+using Soenneker.Pipedrive.OpenApiClient.DealProductFields;
 using Soenneker.Pipedrive.OpenApiClient.Deals;
 using Soenneker.Pipedrive.OpenApiClient.ItemSearch;
 using Soenneker.Pipedrive.OpenApiClient.Leads;
@@ -58,6 +59,11 @@ namespace Soenneker.Pipedrive.OpenApiClient
         public global::Soenneker.Pipedrive.OpenApiClient.DealFields.DealFieldsRequestBuilder DealFields
         {
             get => new global::Soenneker.Pipedrive.OpenApiClient.DealFields.DealFieldsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The dealProductFields property</summary>
+        public global::Soenneker.Pipedrive.OpenApiClient.DealProductFields.DealProductFieldsRequestBuilder DealProductFields
+        {
+            get => new global::Soenneker.Pipedrive.OpenApiClient.DealProductFields.DealProductFieldsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The deals property</summary>
         public global::Soenneker.Pipedrive.OpenApiClient.Deals.DealsRequestBuilder Deals

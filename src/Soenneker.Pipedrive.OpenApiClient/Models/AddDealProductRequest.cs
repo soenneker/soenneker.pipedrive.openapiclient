@@ -26,6 +26,8 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
             else if (parseNode.GetChildNode("billing_start_date") is { } nullNodeBillingStartDate && nullNodeBillingStartDate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BillingStartDate = null;
             if (parseNode.GetChildNode("comments") is null) { _explicitNullValueComments = default!; _explicitNullProperties?.Remove("comments"); }
             else if (parseNode.GetChildNode("comments") is { } nullNodeComments && nullNodeComments.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Comments = null;
+            if (parseNode.GetChildNode("custom_fields") is null) { _explicitNullValueCustomFields = default!; _explicitNullProperties?.Remove("custom_fields"); }
+            else if (parseNode.GetChildNode("custom_fields") is { } nullNodeCustomFields && nullNodeCustomFields.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CustomFields = null;
             if (parseNode.GetChildNode("discount") is null) { _explicitNullValueDiscount = default!; _explicitNullProperties?.Remove("discount"); }
             else if (parseNode.GetChildNode("discount") is { } nullNodeDiscount && nullNodeDiscount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Discount = null;
             if (parseNode.GetChildNode("discount_type") is null) { _explicitNullValueDiscountType = default!; _explicitNullProperties?.Remove("discount_type"); }
@@ -66,6 +68,16 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
 #else
         public string Comments { get => _explicitNullValueComments; set { _explicitNullValueComments = value; AdditionalData?.Remove("comments"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("comments"); else _explicitNullProperties?.Remove("comments"); } }
         private string _explicitNullValueComments = default!;
+#endif
+        /// <summary>An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to `null`. For multi-option fields (field type `set`), use `null` to clear the selection — sending an empty array `[]` is not supported and will result in a validation error.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Pipedrive.OpenApiClient.Models.AddDealProductRequestCustomFields? CustomFields { get => _explicitNullValueCustomFields; set { _explicitNullValueCustomFields = value; AdditionalData?.Remove("custom_fields"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_fields"); else _explicitNullProperties?.Remove("custom_fields"); } }
+        private global::Soenneker.Pipedrive.OpenApiClient.Models.AddDealProductRequestCustomFields? _explicitNullValueCustomFields = default!;
+#nullable restore
+#else
+        public global::Soenneker.Pipedrive.OpenApiClient.Models.AddDealProductRequestCustomFields CustomFields { get => _explicitNullValueCustomFields; set { _explicitNullValueCustomFields = value; AdditionalData?.Remove("custom_fields"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_fields"); else _explicitNullProperties?.Remove("custom_fields"); } }
+        private global::Soenneker.Pipedrive.OpenApiClient.Models.AddDealProductRequestCustomFields _explicitNullValueCustomFields = default!;
 #endif
         /// <summary>The value of the discount. The `discount_type` field can be used to specify whether the value is an amount or a percentage</summary>
         public double? Discount { get => _explicitNullValueDiscount; set { _explicitNullValueDiscount = value; AdditionalData?.Remove("discount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("discount"); else _explicitNullProperties?.Remove("discount"); } }
@@ -120,12 +132,13 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "billing_frequency", n => { var parsed = n.GetEnumValue<global::Soenneker.Pipedrive.OpenApiClient.Models.AddDealProductRequestBillingFrequency>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueBillingFrequency = default; _explicitNullProperties?.Remove("billing_frequency"); AdditionalData["billing_frequency"] = unknown; } else { BillingFrequency = parsed; AdditionalData.Remove("billing_frequency"); } } },
                 { "billing_frequency_cycles", n => { BillingFrequencyCycles = n.GetIntValue(); } },
                 { "billing_start_date", n => { BillingStartDate = n.GetDateValue(); } },
                 { "comments", n => { Comments = n.GetStringValue(); } },
+                { "custom_fields", n => { CustomFields = n.GetObjectValue<global::Soenneker.Pipedrive.OpenApiClient.Models.AddDealProductRequestCustomFields>(global::Soenneker.Pipedrive.OpenApiClient.Models.AddDealProductRequestCustomFields.CreateFromDiscriminatorValue); } },
                 { "discount", n => { Discount = n.GetDoubleValue(); } },
                 { "discount_type", n => { var parsed = n.GetEnumValue<global::Soenneker.Pipedrive.OpenApiClient.Models.AddDealProductRequestDiscountType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDiscountType = default; _explicitNullProperties?.Remove("discount_type"); AdditionalData["discount_type"] = unknown; } else { DiscountType = parsed; AdditionalData.Remove("discount_type"); } } },
                 { "is_enabled", n => { IsEnabled = n.GetBoolValue(); } },
@@ -148,6 +161,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
             writer.WriteIntValue("billing_frequency_cycles", BillingFrequencyCycles);
             writer.WriteDateValue("billing_start_date", BillingStartDate);
             writer.WriteStringValue("comments", Comments);
+            writer.WriteObjectValue<global::Soenneker.Pipedrive.OpenApiClient.Models.AddDealProductRequestCustomFields>("custom_fields", CustomFields);
             writer.WriteDoubleValue("discount", Discount);
             writer.WriteEnumValue<global::Soenneker.Pipedrive.OpenApiClient.Models.AddDealProductRequestDiscountType>("discount_type", DiscountType);
             writer.WriteBoolValue("is_enabled", IsEnabled);
