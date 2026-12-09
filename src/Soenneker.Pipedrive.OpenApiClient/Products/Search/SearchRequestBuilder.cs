@@ -121,7 +121,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Products.Search
             /// <summary>For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 100 is allowed.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>The search term to look for. Minimum 2 characters (or 1 if using `exact_match`). Please note that the search term has to be URL encoded.</summary>
+            /// <summary>The search term to look for. Minimum 2 characters (or 1 if using `exact_match`) and maximum 100 characters. Please note that the search term has to be URL encoded.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("term")]

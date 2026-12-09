@@ -100,7 +100,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
         public string DueDate { get => _explicitNullValueDueDate; set { _explicitNullValueDueDate = value; AdditionalData?.Remove("due_date"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("due_date"); else _explicitNullProperties?.Remove("due_date"); } }
         private string _explicitNullValueDueDate = default!;
 #endif
-        /// <summary>The due time of the activity</summary>
+        /// <summary>The due time of the activity, in H:MM or HH:MM format (24-hour), for example 09:30.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DueTime { get => _explicitNullValueDueTime; set { _explicitNullValueDueTime = value; AdditionalData?.Remove("due_time"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("due_time"); else _explicitNullProperties?.Remove("due_time"); } }
@@ -110,7 +110,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
         public string DueTime { get => _explicitNullValueDueTime; set { _explicitNullValueDueTime = value; AdditionalData?.Remove("due_time"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("due_time"); else _explicitNullProperties?.Remove("due_time"); } }
         private string _explicitNullValueDueTime = default!;
 #endif
-        /// <summary>The duration of the activity</summary>
+        /// <summary>The duration of the activity, in H:MM format, for example 1:30.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Duration { get => _explicitNullValueDuration; set { _explicitNullValueDuration = value; AdditionalData?.Remove("duration"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("duration"); else _explicitNullProperties?.Remove("duration"); } }
@@ -195,7 +195,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
         public string Subject { get => _explicitNullValueSubject; set { _explicitNullValueSubject = value; AdditionalData?.Remove("subject"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("subject"); else _explicitNullProperties?.Remove("subject"); } }
         private string _explicitNullValueSubject = default!;
 #endif
-        /// <summary>The type of the activity</summary>
+        /// <summary>The type of the activity. Must be the `key_string` of an existing activity type (for example `call` or `meeting`), not its display name. Activity types and their `key_string` values are returned by `GET /v1/activityTypes`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }

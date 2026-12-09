@@ -68,6 +68,10 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
         #pragma warning disable CS1591
         SmartBccEmail,
         #pragma warning restore CS1591
+        [EnumMember(Value = "next_activity_date")]
+        #pragma warning disable CS1591
+        NextActivityDate,
+        #pragma warning restore CS1591
         [EnumMember(Value = "source_lead_id")]
         #pragma warning disable CS1591
         SourceLeadId,

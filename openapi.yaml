@@ -115,6 +115,7 @@ paths:
           name: owner_id
           schema:
             type: integer
+            minimum: 1
           description: 'If supplied, only activities owned by the specified user are returned. If filter_id is provided, this is ignored.'
         - in: query
           name: deal_id
@@ -140,17 +141,17 @@ paths:
           name: done
           schema:
             type: boolean
-          description: 'If supplied, only activities with specified ''done'' flag value are returned'
+          description: 'If supplied, only activities with the specified `done` flag value are returned. Use `true` or `false`.'
         - in: query
           name: updated_since
           schema:
             type: string
-          description: 'If set, only activities with an `update_time` later than or equal to this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z.'
+          description: 'If set, only activities with an `update_time` later than or equal to this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.'
         - in: query
           name: updated_until
           schema:
             type: string
-          description: 'If set, only activities with an `update_time` earlier than this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z.'
+          description: 'If set, only activities with an `update_time` earlier than this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.'
         - in: query
           name: sort_by
           description: 'The field to sort by. Supported fields: `id`, `update_time`, `add_time`, `due_date`.'
@@ -173,7 +174,7 @@ paths:
               - desc
         - in: query
           name: include_fields
-          description: Optional comma separated string array of additional fields to include
+          description: 'Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don''t list them here.'
           schema:
             type: array
             uniqueItems: true
@@ -185,7 +186,7 @@ paths:
           explode: false
         - in: query
           name: custom_fields
-          description: 'Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.<br/>A maximum of 15 keys is allowed.'
+          description: 'Optional comma separated string array of custom field keys to include in the response. Only keys (`field_code`) of custom fields that exist for this entity in the company are accepted; get them from the entity''s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.<br/>A maximum of 15 keys is allowed.'
           schema:
             type: array
             uniqueItems: true
@@ -502,42 +503,61 @@ paths:
               properties:
                 subject:
                   type: string
+                  maxLength: 255
+                  minLength: 1
+                  nullable: true
                   description: The subject of the activity
                 type:
                   type: string
-                  description: The type of the activity
+                  description: 'The type of the activity. Must be the `key_string` of an existing activity type (for example `call` or `meeting`), not its display name. Activity types and their `key_string` values are returned by `GET /v1/activityTypes`.'
                 owner_id:
                   type: integer
+                  minimum: 1
                   description: The ID of the user who owns the activity
                 deal_id:
                   type: integer
+                  minimum: 1
+                  nullable: true
                   description: The ID of the deal linked to the activity
                 lead_id:
                   type: string
+                  maxLength: 36
+                  minLength: 36
+                  nullable: true
                   description: The ID of the lead linked to the activity
                 org_id:
                   type: integer
+                  minimum: 1
+                  nullable: true
                   description: The ID of the organization linked to the activity
                 project_id:
                   type: integer
+                  minimum: 1
+                  nullable: true
                   description: The ID of the project linked to the activity
                 due_date:
                   type: string
                   description: The due date of the activity
                 due_time:
                   type: string
-                  description: The due time of the activity
+                  pattern: '^(([01]?[0-9]|2[0-3]):[0-5][0-9])?$'
+                  nullable: true
+                  description: 'The due time of the activity, in H:MM or HH:MM format (24-hour), for example 09:30.'
                 duration:
                   type: string
-                  description: The duration of the activity
+                  pattern: '^([0-9]{1,4}:[0-5][0-9])?$'
+                  nullable: true
+                  description: 'The duration of the activity, in H:MM format, for example 1:30.'
                 busy:
                   type: boolean
+                  nullable: true
                   description: Whether the activity marks the assignee as busy or not in their calendar
                 done:
                   type: boolean
                   description: Whether the activity is marked as done or not
                 location:
                   type: object
+                  nullable: true
                   description: Location of the activity
                   properties:
                     value:
@@ -572,6 +592,7 @@ paths:
                       description: Postal code of the activity
                 participants:
                   type: array
+                  nullable: true
                   description: 'The participants of the activity. Use this to set the activity''s person — a primary participant (`primary: true`) sets `person_id` on the activity.'
                   items:
                     type: object
@@ -584,6 +605,7 @@ paths:
                         description: Whether the person is the primary participant or not
                 attendees:
                   type: array
+                  nullable: true
                   description: The attendees of the activity
                   items:
                     type: object
@@ -608,16 +630,24 @@ paths:
                         description: The ID of the user if the attendee is a user
                 public_description:
                   type: string
+                  maxLength: 10000
+                  nullable: true
                   description: The public description of the activity
                 priority:
                   type: integer
+                  minimum: 1
+                  nullable: true
                   description: The priority of the activity. Mappable to a specific string using activityFields API.
                 outcome:
                   type: integer
+                  minimum: 1
                   nullable: true
                   description: The ID of the Outcome for the activity. The available Outcome values depend on the activity type and can be retrieved using the Activity Fields API. Set to `null` to clear the Outcome.
                 note:
                   type: string
+                  maxLength: 100000
+                  minLength: 1
+                  nullable: true
                   description: The note of the activity
                 custom_fields:
                   type: object
@@ -942,7 +972,7 @@ paths:
             type: integer
         - in: query
           name: include_fields
-          description: Optional comma separated string array of additional fields to include
+          description: 'Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don''t list them here.'
           schema:
             type: array
             uniqueItems: true
@@ -954,7 +984,7 @@ paths:
           explode: false
         - in: query
           name: custom_fields
-          description: 'Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.<br/>A maximum of 15 keys is allowed.'
+          description: 'Optional comma separated string array of custom field keys to include in the response. Only keys (`field_code`) of custom fields that exist for this entity in the company are accepted; get them from the entity''s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.<br/>A maximum of 15 keys is allowed.'
           schema:
             type: array
             uniqueItems: true
@@ -1252,42 +1282,61 @@ paths:
               properties:
                 subject:
                   type: string
+                  maxLength: 255
+                  minLength: 1
+                  nullable: true
                   description: The subject of the activity
                 type:
                   type: string
-                  description: The type of the activity
+                  description: 'The type of the activity. Must be the `key_string` of an existing activity type (for example `call` or `meeting`), not its display name. Activity types and their `key_string` values are returned by `GET /v1/activityTypes`.'
                 owner_id:
                   type: integer
+                  minimum: 1
                   description: The ID of the user who owns the activity
                 deal_id:
                   type: integer
+                  minimum: 1
+                  nullable: true
                   description: The ID of the deal linked to the activity
                 lead_id:
                   type: string
+                  maxLength: 36
+                  minLength: 36
+                  nullable: true
                   description: The ID of the lead linked to the activity
                 org_id:
                   type: integer
+                  minimum: 1
+                  nullable: true
                   description: The ID of the organization linked to the activity
                 project_id:
                   type: integer
+                  minimum: 1
+                  nullable: true
                   description: The ID of the project linked to the activity
                 due_date:
                   type: string
                   description: The due date of the activity
                 due_time:
                   type: string
-                  description: The due time of the activity
+                  pattern: '^(([01]?[0-9]|2[0-3]):[0-5][0-9])?$'
+                  nullable: true
+                  description: 'The due time of the activity, in H:MM or HH:MM format (24-hour), for example 09:30.'
                 duration:
                   type: string
-                  description: The duration of the activity
+                  pattern: '^([0-9]{1,4}:[0-5][0-9])?$'
+                  nullable: true
+                  description: 'The duration of the activity, in H:MM format, for example 1:30.'
                 busy:
                   type: boolean
+                  nullable: true
                   description: Whether the activity marks the assignee as busy or not in their calendar
                 done:
                   type: boolean
                   description: Whether the activity is marked as done or not
                 location:
                   type: object
+                  nullable: true
                   description: Location of the activity
                   properties:
                     value:
@@ -1322,6 +1371,7 @@ paths:
                       description: Postal code of the activity
                 participants:
                   type: array
+                  nullable: true
                   description: 'The participants of the activity. Use this to set the activity''s person — a primary participant (`primary: true`) sets `person_id` on the activity.'
                   items:
                     type: object
@@ -1334,6 +1384,7 @@ paths:
                         description: Whether the person is the primary participant or not
                 attendees:
                   type: array
+                  nullable: true
                   description: The attendees of the activity
                   items:
                     type: object
@@ -1358,16 +1409,24 @@ paths:
                         description: The ID of the user if the attendee is a user
                 public_description:
                   type: string
+                  maxLength: 10000
+                  nullable: true
                   description: The public description of the activity
                 priority:
                   type: integer
+                  minimum: 1
+                  nullable: true
                   description: The priority of the activity. Mappable to a specific string using activityFields API.
                 outcome:
                   type: integer
+                  minimum: 1
                   nullable: true
                   description: The ID of the Outcome for the activity. The available Outcome values depend on the activity type and can be retrieved using the Activity Fields API. Set to `null` to clear the Outcome.
                 note:
                   type: string
+                  maxLength: 100000
+                  minLength: 1
+                  nullable: true
                   description: The note of the activity
                 custom_fields:
                   type: object
@@ -2211,17 +2270,17 @@ paths:
                 - deleted
           style: form
           explode: false
-          description: 'Only fetch deals with a specific status. If omitted, all not deleted deals are returned. If set to deleted, deals that have been deleted up to 30 days ago will be included. Multiple statuses can be included as a comma separated array. If filter_id is provided, this is ignored.'
+          description: 'Only fetch deals with a specific status. Allowed values: `open`, `won`, `lost`, `deleted`. If omitted, all not deleted deals are returned, so omit it instead of sending `all_not_deleted`. If set to deleted, deals that have been deleted up to 30 days ago will be included. Multiple statuses can be included as a comma separated array. If filter_id is provided, this is ignored.'
         - in: query
           name: updated_since
           schema:
             type: string
-          description: 'If set, only deals with an `update_time` later than or equal to this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z.'
+          description: 'If set, only deals with an `update_time` later than or equal to this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.'
         - in: query
           name: updated_until
           schema:
             type: string
-          description: 'If set, only deals with an `update_time` earlier than this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z.'
+          description: 'If set, only deals with an `update_time` earlier than this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.'
         - in: query
           name: sort_by
           description: 'The field to sort by. Supported fields: `id`, `update_time`, `add_time`.'
@@ -2243,7 +2302,7 @@ paths:
               - desc
         - in: query
           name: include_fields
-          description: Optional comma separated string array of additional fields to include
+          description: 'Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don''t list them here.'
           schema:
             type: array
             uniqueItems: true
@@ -2265,12 +2324,13 @@ paths:
                 - last_incoming_mail_time
                 - last_outgoing_mail_time
                 - smart_bcc_email
+                - next_activity_date
                 - source_lead_id
           style: form
           explode: false
         - in: query
           name: custom_fields
-          description: 'Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.<br/>A maximum of 15 keys is allowed.'
+          description: 'Optional comma separated string array of custom field keys to include in the response. Only keys (`field_code`) of custom fields that exist for this entity in the company are accepted; get them from the entity''s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.<br/>A maximum of 15 keys is allowed.'
           schema:
             type: array
             uniqueItems: true
@@ -2534,6 +2594,8 @@ paths:
               properties:
                 title:
                   type: string
+                  maxLength: 255
+                  minLength: 1
                   description: The title of the deal
                 owner_id:
                   type: integer
@@ -2569,17 +2631,24 @@ paths:
                 archive_time:
                   type: string
                   nullable: true
-                  description: 'The optional date and time of archiving the deal in UTC. Format: YYYY-MM-DD HH:MM:SS. If omitted and `is_archived` is true, it will be set to the current date and time.'
+                  description: 'The optional date and time of archiving the deal. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z. If omitted and `is_archived` is true, it will be set to the current date and time.'
                 status:
                   type: string
                   nullable: true
+                  enum:
+                    - open
+                    - won
+                    - lost
                   description: The status of the deal
                 probability:
                   type: integer
+                  maximum: 100
+                  minimum: 0
                   nullable: true
                   description: The success probability percentage of the deal
                 lost_reason:
                   type: string
+                  maxLength: 255
                   nullable: true
                   description: The reason for losing the deal. Can only be set if deal status is lost.
                 visible_to:
@@ -2589,15 +2658,15 @@ paths:
                 close_time:
                   type: string
                   nullable: true
-                  description: The date and time of closing the deal. Can only be set if deal status is won or lost.
+                  description: 'The date and time of closing the deal. Can only be set if deal status is won or lost. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.'
                 won_time:
                   type: string
                   nullable: true
-                  description: The date and time of changing the deal status as won. Can only be set if deal status is won.
+                  description: 'The date and time of changing the deal status as won. Can only be set if deal status is won. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.'
                 lost_time:
                   type: string
                   nullable: true
-                  description: The date and time of changing the deal status as lost. Can only be set if deal status is lost.
+                  description: 'The date and time of changing the deal status as lost. Can only be set if deal status is lost. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.'
                 expected_close_date:
                   type: string
                   format: date
@@ -2892,17 +2961,17 @@ paths:
                 - deleted
           style: form
           explode: false
-          description: 'Only fetch deals with a specific status. If omitted, all not deleted deals are returned. If set to deleted, deals that have been deleted up to 30 days ago will be included. Multiple statuses can be included as a comma separated array. If filter_id is provided, this is ignored.'
+          description: 'Only fetch deals with a specific status. Allowed values: `open`, `won`, `lost`, `deleted`. If omitted, all not deleted deals are returned, so omit it instead of sending `all_not_deleted`. If set to deleted, deals that have been deleted up to 30 days ago will be included. Multiple statuses can be included as a comma separated array. If filter_id is provided, this is ignored.'
         - in: query
           name: updated_since
           schema:
             type: string
-          description: 'If set, only deals with an `update_time` later than or equal to this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z.'
+          description: 'If set, only deals with an `update_time` later than or equal to this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.'
         - in: query
           name: updated_until
           schema:
             type: string
-          description: 'If set, only deals with an `update_time` earlier than this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z.'
+          description: 'If set, only deals with an `update_time` earlier than this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.'
         - in: query
           name: sort_by
           description: 'The field to sort by. Supported fields: `id`, `update_time`, `add_time`.'
@@ -2924,7 +2993,7 @@ paths:
               - desc
         - in: query
           name: include_fields
-          description: Optional comma separated string array of additional fields to include
+          description: 'Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don''t list them here.'
           schema:
             type: array
             uniqueItems: true
@@ -2946,12 +3015,13 @@ paths:
                 - last_incoming_mail_time
                 - last_outgoing_mail_time
                 - smart_bcc_email
+                - next_activity_date
                 - source_lead_id
           style: form
           explode: false
         - in: query
           name: custom_fields
-          description: 'Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.<br/>A maximum of 15 keys is allowed.'
+          description: 'Optional comma separated string array of custom field keys to include in the response. Only keys (`field_code`) of custom fields that exist for this entity in the company are accepted; get them from the entity''s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.<br/>A maximum of 15 keys is allowed.'
           schema:
             type: array
             uniqueItems: true
@@ -3247,7 +3317,7 @@ paths:
             type: integer
         - in: query
           name: include_fields
-          description: Optional comma separated string array of additional fields to include
+          description: 'Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don''t list them here.'
           schema:
             type: array
             uniqueItems: true
@@ -3269,12 +3339,13 @@ paths:
                 - last_incoming_mail_time
                 - last_outgoing_mail_time
                 - smart_bcc_email
+                - next_activity_date
                 - source_lead_id
           style: form
           explode: false
         - in: query
           name: custom_fields
-          description: 'Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.<br/>A maximum of 15 keys is allowed.'
+          description: 'Optional comma separated string array of custom field keys to include in the response. Only keys (`field_code`) of custom fields that exist for this entity in the company are accepted; get them from the entity''s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.<br/>A maximum of 15 keys is allowed.'
           schema:
             type: array
             uniqueItems: true
@@ -3517,6 +3588,8 @@ paths:
               properties:
                 title:
                   type: string
+                  maxLength: 255
+                  minLength: 1
                   description: The title of the deal
                 owner_id:
                   type: integer
@@ -3550,28 +3623,36 @@ paths:
                 archive_time:
                   type: string
                   nullable: true
-                  description: 'The optional date and time of archiving the deal in UTC. Format: YYYY-MM-DD HH:MM:SS. If omitted and `is_archived` is true, it will be set to the current date and time.'
+                  description: 'The optional date and time of archiving the deal. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z. If omitted and `is_archived` is true, it will be set to the current date and time.'
                 status:
                   type: string
+                  enum:
+                    - open
+                    - won
+                    - lost
                   description: The status of the deal
                 probability:
                   type: integer
+                  maximum: 100
+                  minimum: 0
+                  nullable: true
                   description: The success probability percentage of the deal
                 lost_reason:
                   type: string
+                  maxLength: 255
                   description: The reason for losing the deal. Can only be set if deal status is lost.
                 visible_to:
                   type: integer
                   description: The visibility of the deal
                 close_time:
                   type: string
-                  description: The date and time of closing the deal. Can only be set if deal status is won or lost.
+                  description: 'The date and time of closing the deal. Can only be set if deal status is won or lost. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.'
                 won_time:
                   type: string
-                  description: The date and time of changing the deal status as won. Can only be set if deal status is won.
+                  description: 'The date and time of changing the deal status as won. Can only be set if deal status is won. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.'
                 lost_time:
                   type: string
-                  description: The date and time of changing the deal status as lost. Can only be set if deal status is lost.
+                  description: 'The date and time of changing the deal status as lost. Can only be set if deal status is lost. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.'
                 expected_close_date:
                   type: string
                   format: date
@@ -4128,7 +4209,7 @@ paths:
               - desc
         - in: query
           name: custom_fields
-          description: 'Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.<br/>A maximum of 15 keys is allowed.'
+          description: 'Optional comma separated string array of custom field keys to include in the response. Only keys (`field_code`) of custom fields that exist for this entity in the company are accepted; get them from the entity''s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.<br/>A maximum of 15 keys is allowed.'
           schema:
             type: array
             uniqueItems: true
@@ -4332,8 +4413,9 @@ paths:
           required: true
           schema:
             type: string
+            minLength: 1
             maxLength: 100
-          description: The search term to look for. Minimum 2 characters (or 1 if using `exact_match`). Please note that the search term has to be URL encoded.
+          description: The search term to look for. Minimum 2 characters (or 1 if using `exact_match`) and maximum 100 characters. Please note that the search term has to be URL encoded.
         - in: query
           name: fields
           schema:
@@ -4357,11 +4439,13 @@ paths:
           name: person_id
           schema:
             type: integer
+            minimum: 1
           description: Will filter deals by the provided person ID. The upper limit of found deals associated with the person is 2000.
         - in: query
           name: organization_id
           schema:
             type: integer
+            minimum: 1
           description: Will filter deals by the provided organization ID. The upper limit of found deals associated with the organization is 2000.
         - in: query
           name: status
@@ -4591,7 +4675,7 @@ paths:
               - desc
         - in: query
           name: custom_fields
-          description: 'Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.<br/>A maximum of 15 keys is allowed.'
+          description: 'Optional comma separated string array of custom field keys to include in the response. Only keys (`field_code`) of custom fields that exist for this entity in the company are accepted; get them from the entity''s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.<br/>A maximum of 15 keys is allowed.'
           schema:
             type: array
             uniqueItems: true
@@ -8218,12 +8302,12 @@ paths:
           name: updated_since
           schema:
             type: string
-          description: 'If set, only persons with an `update_time` later than or equal to this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z.'
+          description: 'If set, only persons with an `update_time` later than or equal to this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.'
         - in: query
           name: updated_until
           schema:
             type: string
-          description: 'If set, only persons with an `update_time` earlier than this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z.'
+          description: 'If set, only persons with an `update_time` earlier than this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.'
         - in: query
           name: sort_by
           description: 'The field to sort by. Supported fields: `id`, `update_time`, `add_time`.'
@@ -8245,7 +8329,7 @@ paths:
               - desc
         - in: query
           name: include_fields
-          description: Optional comma separated string array of additional fields to include. <br>`marketing_status` and `doi_status` can only be included if the company has marketing app enabled. <br>`track_open` and `track_click` can only be included if the company has the Email tracking consent setting enabled.
+          description: 'Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don''t list them here. <br>`marketing_status` and `doi_status` can only be included if the company has marketing app enabled. <br>`track_open` and `track_click` can only be included if the company has the Email tracking consent setting enabled.'
           schema:
             type: array
             uniqueItems: true
@@ -8282,7 +8366,7 @@ paths:
           explode: false
         - in: query
           name: custom_fields
-          description: 'Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.<br/>A maximum of 15 keys is allowed.'
+          description: 'Optional comma separated string array of custom field keys to include in the response. Only keys (`field_code`) of custom fields that exist for this entity in the company are accepted; get them from the entity''s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.<br/>A maximum of 15 keys is allowed.'
           schema:
             type: array
             uniqueItems: true
@@ -8598,6 +8682,8 @@ paths:
                   description: The ID of the user who owns the person
                 org_id:
                   type: integer
+                  minimum: 1
+                  nullable: true
                   description: The ID of the organization linked to the person
                 add_time:
                   type: string
@@ -9039,7 +9125,7 @@ paths:
             type: integer
         - in: query
           name: include_fields
-          description: Optional comma separated string array of additional fields to include. <br>`marketing_status` and `doi_status` can only be included if the company has marketing app enabled. <br>`track_open` and `track_click` can only be included if the company has the Email tracking consent setting enabled.
+          description: 'Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don''t list them here. <br>`marketing_status` and `doi_status` can only be included if the company has marketing app enabled. <br>`track_open` and `track_click` can only be included if the company has the Email tracking consent setting enabled.'
           schema:
             type: array
             uniqueItems: true
@@ -9076,7 +9162,7 @@ paths:
           explode: false
         - in: query
           name: custom_fields
-          description: 'Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.<br/>A maximum of 15 keys is allowed.'
+          description: 'Optional comma separated string array of custom field keys to include in the response. Only keys (`field_code`) of custom fields that exist for this entity in the company are accepted; get them from the entity''s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.<br/>A maximum of 15 keys is allowed.'
           schema:
             type: array
             uniqueItems: true
@@ -9373,6 +9459,8 @@ paths:
                   description: The ID of the user who owns the person
                 org_id:
                   type: integer
+                  minimum: 1
+                  nullable: true
                   description: The ID of the organization linked to the person
                 emails:
                   type: array
@@ -11461,12 +11549,12 @@ paths:
           name: updated_since
           schema:
             type: string
-          description: 'If set, only organizations with an `update_time` later than or equal to this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z.'
+          description: 'If set, only organizations with an `update_time` later than or equal to this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.'
         - in: query
           name: updated_until
           schema:
             type: string
-          description: 'If set, only organizations with an `update_time` earlier than this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z.'
+          description: 'If set, only organizations with an `update_time` earlier than this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.'
         - in: query
           name: sort_by
           description: 'The field to sort by. Supported fields: `id`, `update_time`, `add_time`.'
@@ -11488,7 +11576,7 @@ paths:
               - desc
         - in: query
           name: include_fields
-          description: Optional comma separated string array of additional fields to include
+          description: 'Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don''t list them here.'
           schema:
             type: array
             uniqueItems: true
@@ -11518,7 +11606,7 @@ paths:
           explode: false
         - in: query
           name: custom_fields
-          description: 'Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.<br/>A maximum of 15 keys is allowed.'
+          description: 'Optional comma separated string array of custom field keys to include in the response. Only keys (`field_code`) of custom fields that exist for this entity in the company are accepted; get them from the entity''s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.<br/>A maximum of 15 keys is allowed.'
           schema:
             type: array
             uniqueItems: true
@@ -12028,7 +12116,7 @@ paths:
             type: integer
         - in: query
           name: include_fields
-          description: Optional comma separated string array of additional fields to include
+          description: 'Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don''t list them here.'
           schema:
             type: array
             uniqueItems: true
@@ -12058,7 +12146,7 @@ paths:
           explode: false
         - in: query
           name: custom_fields
-          description: 'Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.<br/>A maximum of 15 keys is allowed.'
+          description: 'Optional comma separated string array of custom field keys to include in the response. Only keys (`field_code`) of custom fields that exist for this entity in the company are accepted; get them from the entity''s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.<br/>A maximum of 15 keys is allowed.'
           schema:
             type: array
             uniqueItems: true
@@ -14279,7 +14367,7 @@ paths:
           explode: false
         - in: query
           name: custom_fields
-          description: 'Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.<br/>A maximum of 15 keys is allowed.'
+          description: 'Optional comma separated string array of custom field keys to include in the response. Only keys (`field_code`) of custom fields that exist for this entity in the company are accepted; get them from the entity''s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.<br/>A maximum of 15 keys is allowed.'
           schema:
             type: array
             uniqueItems: true
@@ -15098,8 +15186,9 @@ paths:
           required: true
           schema:
             type: string
+            minLength: 1
             maxLength: 100
-          description: The search term to look for. Minimum 2 characters (or 1 if using `exact_match`). Please note that the search term has to be URL encoded.
+          description: The search term to look for. Minimum 2 characters (or 1 if using `exact_match`) and maximum 100 characters. Please note that the search term has to be URL encoded.
         - in: query
           name: fields
           schema:
@@ -18751,8 +18840,9 @@ paths:
           required: true
           schema:
             type: string
+            minLength: 1
             maxLength: 100
-          description: The search term to look for. Minimum 2 characters (or 1 if using `exact_match`). Please note that the search term has to be URL encoded.
+          description: The search term to look for. Minimum 2 characters (or 1 if using `exact_match`) and maximum 100 characters. Please note that the search term has to be URL encoded.
         - in: query
           name: fields
           schema:
@@ -18776,11 +18866,13 @@ paths:
           name: person_id
           schema:
             type: integer
+            minimum: 1
           description: Will filter leads by the provided person ID. The upper limit of found leads associated with the person is 2000.
         - in: query
           name: organization_id
           schema:
             type: integer
+            minimum: 1
           description: Will filter leads by the provided organization ID. The upper limit of found leads associated with the organization is 2000.
         - in: query
           name: include_fields
@@ -19166,8 +19258,9 @@ paths:
           required: true
           schema:
             type: string
+            minLength: 1
             maxLength: 100
-          description: The search term to look for. Minimum 2 characters (or 1 if using `exact_match`). Please note that the search term has to be URL encoded.
+          description: The search term to look for. Minimum 2 characters (or 1 if using `exact_match`) and maximum 100 characters. Please note that the search term has to be URL encoded.
         - in: query
           name: fields
           schema:
@@ -19310,8 +19403,9 @@ paths:
           required: true
           schema:
             type: string
+            minLength: 1
             maxLength: 100
-          description: The search term to look for. Minimum 2 characters (or 1 if using `exact_match`). Please note that the search term has to be URL encoded.
+          description: The search term to look for. Minimum 2 characters (or 1 if using `exact_match`) and maximum 100 characters. Please note that the search term has to be URL encoded.
         - in: query
           name: fields
           schema:
@@ -19337,6 +19431,7 @@ paths:
           name: organization_id
           schema:
             type: integer
+            minimum: 1
           description: Will filter persons by the provided organization ID. The upper limit of found persons associated with the organization is 2000.
         - in: query
           name: include_fields
@@ -19492,8 +19587,9 @@ paths:
           required: true
           schema:
             type: string
+            minLength: 1
             maxLength: 100
-          description: The search term to look for. Minimum 2 characters (or 1 if using `exact_match`). Please note that the search term has to be URL encoded.
+          description: The search term to look for. Minimum 2 characters (or 1 if using `exact_match`) and maximum 100 characters. Please note that the search term has to be URL encoded.
         - in: query
           name: item_types
           schema:
@@ -19760,7 +19856,7 @@ paths:
           required: true
           schema:
             type: string
-            maxLength: 100
+            minLength: 1
           description: The search term to look for. Minimum 2 characters (or 1 if `match` is `exact`). Please note that the search term has to be URL encoded.
         - in: query
           name: entity_type
@@ -23008,8 +23104,9 @@ paths:
           required: true
           schema:
             type: string
+            minLength: 1
             maxLength: 100
-          description: The search term to look for. Minimum 2 characters (or 1 if using `exact_match`). Please note that the search term has to be URL encoded.
+          description: The search term to look for. Minimum 2 characters (or 1 if using `exact_match`) and maximum 100 characters. Please note that the search term has to be URL encoded.
         - in: query
           name: fields
           schema:
@@ -23034,11 +23131,13 @@ paths:
           name: person_id
           schema:
             type: integer
+            minimum: 1
           description: Will filter projects by the provided person ID
         - in: query
           name: organization_id
           schema:
             type: integer
+            minimum: 1
           description: Will filter projects by the provided organization ID
         - in: query
           name: limit

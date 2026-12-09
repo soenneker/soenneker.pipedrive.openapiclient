@@ -68,7 +68,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The optional date and time of archiving the deal in UTC. Format: YYYY-MM-DD HH:MM:SS. If omitted and `is_archived` is true, it will be set to the current date and time.</summary>
+        /// <summary>The optional date and time of archiving the deal. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z. If omitted and `is_archived` is true, it will be set to the current date and time.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ArchiveTime { get => _explicitNullValueArchiveTime; set { _explicitNullValueArchiveTime = value; AdditionalData?.Remove("archive_time"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("archive_time"); else _explicitNullProperties?.Remove("archive_time"); } }
@@ -91,7 +91,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
         public string ChannelId { get => _explicitNullValueChannelId; set { _explicitNullValueChannelId = value; AdditionalData?.Remove("channel_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("channel_id"); else _explicitNullProperties?.Remove("channel_id"); } }
         private string _explicitNullValueChannelId = default!;
 #endif
-        /// <summary>The date and time of closing the deal. Can only be set if deal status is won or lost.</summary>
+        /// <summary>The date and time of closing the deal. Can only be set if deal status is won or lost. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CloseTime { get => _explicitNullValueCloseTime; set { _explicitNullValueCloseTime = value; AdditionalData?.Remove("close_time"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("close_time"); else _explicitNullProperties?.Remove("close_time"); } }
@@ -147,7 +147,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
         public string LostReason { get => _explicitNullValueLostReason; set { _explicitNullValueLostReason = value; AdditionalData?.Remove("lost_reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lost_reason"); else _explicitNullProperties?.Remove("lost_reason"); } }
         private string _explicitNullValueLostReason = default!;
 #endif
-        /// <summary>The date and time of changing the deal status as lost. Can only be set if deal status is lost.</summary>
+        /// <summary>The date and time of changing the deal status as lost. Can only be set if deal status is lost. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LostTime { get => _explicitNullValueLostTime; set { _explicitNullValueLostTime = value; AdditionalData?.Remove("lost_time"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lost_time"); else _explicitNullProperties?.Remove("lost_time"); } }
@@ -186,15 +186,8 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
         public int? StageId { get => _explicitNullValueStageId; set { _explicitNullValueStageId = value; AdditionalData?.Remove("stage_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stage_id"); else _explicitNullProperties?.Remove("stage_id"); } }
         private int? _explicitNullValueStageId = default!;
         /// <summary>The status of the deal</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
-        private string? _explicitNullValueStatus = default!;
-#nullable restore
-#else
-        public string Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
-        private string _explicitNullValueStatus = default!;
-#endif
+        public global::Soenneker.Pipedrive.OpenApiClient.Models.AddDealRequestStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
+        private global::Soenneker.Pipedrive.OpenApiClient.Models.AddDealRequestStatus? _explicitNullValueStatus = default!;
         /// <summary>The title of the deal</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -211,7 +204,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
         /// <summary>The visibility of the deal</summary>
         public int? VisibleTo { get => _explicitNullValueVisibleTo; set { _explicitNullValueVisibleTo = value; AdditionalData?.Remove("visible_to"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("visible_to"); else _explicitNullProperties?.Remove("visible_to"); } }
         private int? _explicitNullValueVisibleTo = default!;
-        /// <summary>The date and time of changing the deal status as won. Can only be set if deal status is won.</summary>
+        /// <summary>The date and time of changing the deal status as won. Can only be set if deal status is won. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? WonTime { get => _explicitNullValueWonTime; set { _explicitNullValueWonTime = value; AdditionalData?.Remove("won_time"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("won_time"); else _explicitNullProperties?.Remove("won_time"); } }
@@ -264,7 +257,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
                 { "pipeline_id", n => { PipelineId = n.GetIntValue(); } },
                 { "probability", n => { Probability = n.GetIntValue(); } },
                 { "stage_id", n => { StageId = n.GetIntValue(); } },
-                { "status", n => { Status = n.GetStringValue(); } },
+                { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.Pipedrive.OpenApiClient.Models.AddDealRequestStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
                 { "title", n => { Title = n.GetStringValue(); } },
                 { "value", n => { Value = n.GetDoubleValue(); } },
                 { "visible_to", n => { VisibleTo = n.GetIntValue(); } },
@@ -296,7 +289,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
             writer.WriteIntValue("pipeline_id", PipelineId);
             writer.WriteIntValue("probability", Probability);
             writer.WriteIntValue("stage_id", StageId);
-            writer.WriteStringValue("status", Status);
+            writer.WriteEnumValue<global::Soenneker.Pipedrive.OpenApiClient.Models.AddDealRequestStatus>("status", Status);
             writer.WriteStringValue("title", Title);
             writer.WriteDoubleValue("value", Value);
             writer.WriteIntValue("visible_to", VisibleTo);

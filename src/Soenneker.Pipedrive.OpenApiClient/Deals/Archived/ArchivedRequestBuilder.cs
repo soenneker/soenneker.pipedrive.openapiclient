@@ -95,7 +95,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Deals.Archived
             [QueryParameter("cursor")]
             public string Cursor { get; set; }
 #endif
-            /// <summary>Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.</summary>
+            /// <summary>Optional comma separated string array of custom field keys to include in the response. Only keys (`field_code`) of custom fields that exist for this entity in the company are accepted; get them from the entity&apos;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("custom_fields")]
@@ -118,7 +118,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Deals.Archived
             [QueryParameter("ids")]
             public int?[] Ids { get; set; }
 #endif
-            /// <summary>Optional comma separated string array of additional fields to include</summary>
+            /// <summary>Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don&apos;t list them here.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("include_fields")]
@@ -152,7 +152,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Deals.Archived
             /// <summary>If supplied, only deals in the specified stage are returned. If filter_id is provided, this is ignored.</summary>
             [QueryParameter("stage_id")]
             public int? StageId { get; set; }
-            /// <summary>Only fetch deals with a specific status. If omitted, all not deleted deals are returned. If set to deleted, deals that have been deleted up to 30 days ago will be included. Multiple statuses can be included as a comma separated array. If filter_id is provided, this is ignored.</summary>
+            /// <summary>Only fetch deals with a specific status. Allowed values: `open`, `won`, `lost`, `deleted`. If omitted, all not deleted deals are returned, so omit it instead of sending `all_not_deleted`. If set to deleted, deals that have been deleted up to 30 days ago will be included. Multiple statuses can be included as a comma separated array. If filter_id is provided, this is ignored.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("status")]
@@ -162,7 +162,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Deals.Archived
             [QueryParameter("status")]
             public global::Soenneker.Pipedrive.OpenApiClient.Models.GetArchivedDealsStatusParameterItem[] Status { get; set; }
 #endif
-            /// <summary>If set, only deals with an `update_time` later than or equal to this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z.</summary>
+            /// <summary>If set, only deals with an `update_time` later than or equal to this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("updated_since")]
@@ -172,7 +172,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Deals.Archived
             [QueryParameter("updated_since")]
             public string UpdatedSince { get; set; }
 #endif
-            /// <summary>If set, only deals with an `update_time` earlier than this time are returned. In RFC3339 format, e.g. 2025-01-01T10:20:00Z.</summary>
+            /// <summary>If set, only deals with an `update_time` earlier than this time are returned. In RFC3339 format without fractional seconds, e.g. 2025-01-01T10:20:00Z.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("updated_until")]

@@ -117,7 +117,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Projects.Search
             /// <summary>Will filter projects by the provided person ID</summary>
             [QueryParameter("person_id")]
             public int? PersonId { get; set; }
-            /// <summary>The search term to look for. Minimum 2 characters (or 1 if using `exact_match`). Please note that the search term has to be URL encoded.</summary>
+            /// <summary>The search term to look for. Minimum 2 characters (or 1 if using `exact_match`) and maximum 100 characters. Please note that the search term has to be URL encoded.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("term")]

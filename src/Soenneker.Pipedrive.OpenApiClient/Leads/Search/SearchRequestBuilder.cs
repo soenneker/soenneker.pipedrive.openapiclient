@@ -127,7 +127,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Leads.Search
             /// <summary>Will filter leads by the provided person ID. The upper limit of found leads associated with the person is 2000.</summary>
             [QueryParameter("person_id")]
             public int? PersonId { get; set; }
-            /// <summary>The search term to look for. Minimum 2 characters (or 1 if using `exact_match`). Please note that the search term has to be URL encoded.</summary>
+            /// <summary>The search term to look for. Minimum 2 characters (or 1 if using `exact_match`) and maximum 100 characters. Please note that the search term has to be URL encoded.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("term")]

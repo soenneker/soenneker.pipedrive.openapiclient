@@ -140,7 +140,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.ItemSearch
             /// <summary>When enabled, the response will include up to 100 newest related leads and 100 newest related deals for each found person and organization and up to 100 newest related persons for each found organization</summary>
             [QueryParameter("search_for_related_items")]
             public bool? SearchForRelatedItems { get; set; }
-            /// <summary>The search term to look for. Minimum 2 characters (or 1 if using `exact_match`). Please note that the search term has to be URL encoded.</summary>
+            /// <summary>The search term to look for. Minimum 2 characters (or 1 if using `exact_match`) and maximum 100 characters. Please note that the search term has to be URL encoded.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("term")]

@@ -176,7 +176,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Persons.Item
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PersonsItemRequestBuilderGetQueryParameters 
         {
-            /// <summary>Optional comma separated string array of custom fields keys to include. If you are only interested in a particular set of custom fields, please use this parameter for faster results and smaller response.&lt;br/&gt;A maximum of 15 keys is allowed.</summary>
+            /// <summary>Optional comma separated string array of custom field keys to include in the response. Only keys (`field_code`) of custom fields that exist for this entity in the company are accepted; get them from the entity&apos;s fields endpoint. Use it to limit the response to specific custom fields. To get all custom fields, omit this parameter.&lt;br/&gt;A maximum of 15 keys is allowed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("custom_fields")]
@@ -186,7 +186,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Persons.Item
             [QueryParameter("custom_fields")]
             public string[] CustomFields { get; set; }
 #endif
-            /// <summary>Optional comma separated string array of additional fields to include. &lt;br&gt;`marketing_status` and `doi_status` can only be included if the company has marketing app enabled. &lt;br&gt;`track_open` and `track_click` can only be included if the company has the Email tracking consent setting enabled.</summary>
+            /// <summary>Optional comma separated string array of additional fields to include. Only the values listed here are accepted. Regular fields are always returned, so don&apos;t list them here. &lt;br&gt;`marketing_status` and `doi_status` can only be included if the company has marketing app enabled. &lt;br&gt;`track_open` and `track_click` can only be included if the company has the Email tracking consent setting enabled.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("include_fields")]
