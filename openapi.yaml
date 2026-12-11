@@ -254,6 +254,10 @@ paths:
                               type: integer
                               nullable: true
                               description: The ID of the user who created the activity
+                            update_user_id:
+                              type: integer
+                              nullable: true
+                              description: The ID of the user who last updated the activity
                             is_deleted:
                               type: boolean
                               description: Whether the activity is deleted or not
@@ -438,6 +442,7 @@ paths:
                     type: activity_type
                     owner_id: 1
                     creator_user_id: 1
+                    update_user_id: 1
                     is_deleted: false
                     add_time: '2021-01-01T00:00:00Z'
                     update_time: '2021-01-01T00:00:00Z'
@@ -691,6 +696,10 @@ paths:
                             type: integer
                             nullable: true
                             description: The ID of the user who created the activity
+                          update_user_id:
+                            type: integer
+                            nullable: true
+                            description: The ID of the user who last updated the activity
                           is_deleted:
                             type: boolean
                             description: Whether the activity is deleted or not
@@ -867,6 +876,7 @@ paths:
                   type: activity_type
                   owner_id: 1
                   creator_user_id: 1
+                  update_user_id: 1
                   is_deleted: false
                   add_time: '2021-01-01T00:00:00Z'
                   update_time: '2021-01-01T00:00:00Z'
@@ -1036,6 +1046,10 @@ paths:
                             type: integer
                             nullable: true
                             description: The ID of the user who created the activity
+                          update_user_id:
+                            type: integer
+                            nullable: true
+                            description: The ID of the user who last updated the activity
                           is_deleted:
                             type: boolean
                             description: Whether the activity is deleted or not
@@ -1212,6 +1226,7 @@ paths:
                   type: activity_type
                   owner_id: 1
                   creator_user_id: 1
+                  update_user_id: 1
                   is_deleted: false
                   add_time: '2021-01-01T00:00:00Z'
                   update_time: '2021-01-01T00:00:00Z'
@@ -1470,6 +1485,10 @@ paths:
                             type: integer
                             nullable: true
                             description: The ID of the user who created the activity
+                          update_user_id:
+                            type: integer
+                            nullable: true
+                            description: The ID of the user who last updated the activity
                           is_deleted:
                             type: boolean
                             description: Whether the activity is deleted or not
@@ -1646,6 +1665,7 @@ paths:
                   type: activity_type
                   owner_id: 1
                   creator_user_id: 1
+                  update_user_id: 1
                   is_deleted: false
                   add_time: '2021-01-01T00:00:00Z'
                   update_time: '2021-01-01T00:00:00Z'
@@ -1693,7 +1713,7 @@ paths:
     get:
       summary: Get all activity fields
       description: Returns metadata about all activity fields in the company.
-      x-token-cost: 10
+      x-token-cost: 20
       operationId: getActivityFields
       tags:
         - ActivityFields
@@ -2896,7 +2916,7 @@ paths:
       summary: Get all archived deals
       description: Returns data about all archived deals.
       x-tool-description: 'Retrieves paginated archived deals with same filtering as active deals. Essential for historical analysis, closed opportunity reporting, data recovery, and audit trails. Supports filtering by owner, person, organization, pipeline, stage, and time ranges.'
-      x-token-cost: 20
+      x-token-cost: 50
       operationId: getArchivedDeals
       tags:
         - Deals
@@ -4152,7 +4172,7 @@ paths:
       summary: Get deal products of several deals
       description: Returns data about products attached to deals
       x-tool-description: 'Retrieves product attachments across multiple deals (up to 100 IDs) in single request. Essential for bulk product analysis, revenue calculations, sales analytics, and commission calculations across deal portfolios.'
-      x-token-cost: 10
+      x-token-cost: 20
       operationId: getDealsProducts
       tags:
         - DealProducts
@@ -5910,7 +5930,7 @@ paths:
       summary: List discounts added to a deal
       description: Lists discounts attached to a deal.
       x-tool-description: 'Retrieves discount configurations applied to deal including percentage and fixed-amount discounts. Essential for discount analysis, deal value calculations, accurate pricing summaries, and complex promotional arrangements.'
-      x-token-cost: 10
+      x-token-cost: 50
       operationId: getAdditionalDiscounts
       tags:
         - Deals
@@ -6631,7 +6651,7 @@ paths:
     get:
       summary: Get all deal fields
       description: Returns metadata about all deal fields in the company.
-      x-token-cost: 10
+      x-token-cost: 20
       operationId: getDealFields
       tags:
         - DealFields
@@ -10113,7 +10133,7 @@ paths:
     get:
       summary: Get picture of a person
       description: Returns the picture associated with a person. The picture URLs include both 128x128 and 512x512 pixel versions.
-      x-token-cost: 1
+      x-token-cost: 50
       operationId: getPersonPicture
       x-tool-description: 'Retrieves the profile picture for a specific person, including URLs for both thumbnail (128x128) and full-size (512x512) versions. Use for displaying contact pictures in UI or exporting contact data. Returns 404 if the person has no picture.'
       tags:
@@ -10189,7 +10209,7 @@ paths:
     get:
       summary: Get all person fields
       description: Returns metadata about all person fields in the company.
-      x-token-cost: 10
+      x-token-cost: 20
       operationId: getPersonFields
       tags:
         - PersonFields
@@ -12846,7 +12866,7 @@ paths:
     get:
       summary: Get all organization fields
       description: Returns metadata about all organization fields in the company.
-      x-token-cost: 10
+      x-token-cost: 20
       operationId: getOrganizationFields
       tags:
         - OrganizationFields
@@ -16035,7 +16055,7 @@ paths:
     get:
       summary: Get all product variations
       description: Returns data about all product variations.
-      x-token-cost: 10
+      x-token-cost: 50
       operationId: getProductVariations
       tags:
         - Products
@@ -17745,7 +17765,7 @@ paths:
     get:
       summary: Get all product fields
       description: Returns metadata about all product fields in the company.
-      x-token-cost: 10
+      x-token-cost: 20
       operationId: getProductFields
       tags:
         - ProductFields
@@ -25006,6 +25026,10 @@ components:
           type: integer
           nullable: true
           description: The ID of the user who created the activity
+        update_user_id:
+          type: integer
+          nullable: true
+          description: The ID of the user who last updated the activity
         is_deleted:
           type: boolean
           description: Whether the activity is deleted or not

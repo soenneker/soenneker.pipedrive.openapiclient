@@ -194,6 +194,7 @@
                       "type": "activity_type",
                       "owner_id": 1,
                       "creator_user_id": 1,
+                      "update_user_id": 1,
                       "is_deleted": false,
                       "add_time": "2021-01-01T00:00:00Z",
                       "update_time": "2021-01-01T00:00:00Z",
@@ -299,6 +300,7 @@
                     "type": "activity_type",
                     "owner_id": 1,
                     "creator_user_id": 1,
+                    "update_user_id": 1,
                     "is_deleted": false,
                     "add_time": "2021-01-01T00:00:00Z",
                     "update_time": "2021-01-01T00:00:00Z",
@@ -487,6 +489,7 @@
                     "type": "activity_type",
                     "owner_id": 1,
                     "creator_user_id": 1,
+                    "update_user_id": 1,
                     "is_deleted": false,
                     "add_time": "2021-01-01T00:00:00Z",
                     "update_time": "2021-01-01T00:00:00Z",
@@ -599,6 +602,7 @@
                     "type": "activity_type",
                     "owner_id": 1,
                     "creator_user_id": 1,
+                    "update_user_id": 1,
                     "is_deleted": false,
                     "add_time": "2021-01-01T00:00:00Z",
                     "update_time": "2021-01-01T00:00:00Z",
@@ -870,7 +874,7 @@
             ]
           }
         ],
-        "x-token-cost": 10
+        "x-token-cost": 20
       }
     },
     "/activityFields/{fieldCode}": {
@@ -1529,7 +1533,7 @@
           }
         ],
         "x-tool-description": "Retrieves paginated archived deals with same filtering as active deals. Essential for historical analysis, closed opportunity reporting, data recovery, and audit trails. Supports filtering by owner, person, organization, pipeline, stage, and time ranges.",
-        "x-token-cost": 20
+        "x-token-cost": 50
       }
     },
     "/deals/{id}": {
@@ -2237,7 +2241,7 @@
           }
         ],
         "x-tool-description": "Retrieves product attachments across multiple deals (up to 100 IDs) in single request. Essential for bulk product analysis, revenue calculations, sales analytics, and commission calculations across deal portfolios.",
-        "x-token-cost": 10
+        "x-token-cost": 20
       }
     },
     "/deals/search": {
@@ -3123,7 +3127,7 @@
           }
         ],
         "x-tool-description": "Retrieves discount configurations applied to deal including percentage and fixed-amount discounts. Essential for discount analysis, deal value calculations, accurate pricing summaries, and complex promotional arrangements.",
-        "x-token-cost": 10
+        "x-token-cost": 50
       },
       "post": {
         "tags": [
@@ -3918,7 +3922,7 @@
             ]
           }
         ],
-        "x-token-cost": 10
+        "x-token-cost": 20
       },
       "post": {
         "tags": [
@@ -5573,7 +5577,7 @@
             ]
           }
         ],
-        "x-token-cost": 1,
+        "x-token-cost": 50,
         "x-tool-description": "Retrieves the profile picture for a specific person, including URLs for both thumbnail (128x128) and full-size (512x512) versions. Use for displaying contact pictures in UI or exporting contact data. Returns 404 if the person has no picture."
       }
     },
@@ -5740,7 +5744,7 @@
             ]
           }
         ],
-        "x-token-cost": 10
+        "x-token-cost": 20
       },
       "post": {
         "tags": [
@@ -7302,7 +7306,7 @@
             ]
           }
         ],
-        "x-token-cost": 10
+        "x-token-cost": 20
       },
       "post": {
         "tags": [
@@ -9033,7 +9037,7 @@
             ]
           }
         ],
-        "x-token-cost": 10
+        "x-token-cost": 50
       },
       "post": {
         "tags": [
@@ -10252,7 +10256,7 @@
             ]
           }
         ],
-        "x-token-cost": 10
+        "x-token-cost": 20
       },
       "post": {
         "tags": [
@@ -19823,6 +19827,11 @@
             "description": "The ID of the user who created the activity",
             "nullable": true
           },
+          "update_user_id": {
+            "type": "integer",
+            "description": "The ID of the user who last updated the activity",
+            "nullable": true
+          },
           "is_deleted": {
             "type": "boolean",
             "description": "Whether the activity is deleted or not"
@@ -20075,6 +20084,11 @@
             "description": "The ID of the user who created the activity",
             "nullable": true
           },
+          "update_user_id": {
+            "type": "integer",
+            "description": "The ID of the user who last updated the activity",
+            "nullable": true
+          },
           "is_deleted": {
             "type": "boolean",
             "description": "Whether the activity is deleted or not"
@@ -20230,6 +20244,11 @@
           "creator_user_id": {
             "type": "integer",
             "description": "The ID of the user who created the activity",
+            "nullable": true
+          },
+          "update_user_id": {
+            "type": "integer",
+            "description": "The ID of the user who last updated the activity",
             "nullable": true
           },
           "is_deleted": {
@@ -20471,6 +20490,11 @@
           "creator_user_id": {
             "type": "integer",
             "description": "The ID of the user who created the activity",
+            "nullable": true
+          },
+          "update_user_id": {
+            "type": "integer",
+            "description": "The ID of the user who last updated the activity",
             "nullable": true
           },
           "is_deleted": {
@@ -43917,6 +43941,11 @@
         "creator_user_id": {
           "type": "integer",
           "description": "The ID of the user who created the activity",
+          "nullable": true
+        },
+        "update_user_id": {
+          "type": "integer",
+          "description": "The ID of the user who last updated the activity",
           "nullable": true
         },
         "is_deleted": {

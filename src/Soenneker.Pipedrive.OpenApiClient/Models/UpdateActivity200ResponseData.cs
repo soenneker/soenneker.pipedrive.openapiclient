@@ -77,6 +77,8 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
             else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
             if (parseNode.GetChildNode("update_time") is null) { _explicitNullValueUpdateTime = default!; _explicitNullProperties?.Remove("update_time"); }
             else if (parseNode.GetChildNode("update_time") is { } nullNodeUpdateTime && nullNodeUpdateTime.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpdateTime = null;
+            if (parseNode.GetChildNode("update_user_id") is null) { _explicitNullValueUpdateUserId = default!; _explicitNullProperties?.Remove("update_user_id"); }
+            else if (parseNode.GetChildNode("update_user_id") is { } nullNodeUpdateUserId && nullNodeUpdateUserId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpdateUserId = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -297,6 +299,9 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
         public string UpdateTime { get => _explicitNullValueUpdateTime; set { _explicitNullValueUpdateTime = value; AdditionalData?.Remove("update_time"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("update_time"); else _explicitNullProperties?.Remove("update_time"); } }
         private string _explicitNullValueUpdateTime = default!;
 #endif
+        /// <summary>The ID of the user who last updated the activity</summary>
+        public int? UpdateUserId { get => _explicitNullValueUpdateUserId; set { _explicitNullValueUpdateUserId = value; AdditionalData?.Remove("update_user_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("update_user_id"); else _explicitNullProperties?.Remove("update_user_id"); } }
+        private int? _explicitNullValueUpdateUserId = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Pipedrive.OpenApiClient.Models.UpdateActivity200ResponseData"/> and sets the default values.
         /// </summary>
@@ -320,7 +325,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(30)
+            return new Dictionary<string, Action<IParseNode>>(31)
             {
                 { "add_time", n => { AddTime = n.GetStringValue(); } },
                 { "attendees", n => { Attendees = n.GetCollectionOfObjectValues<global::Soenneker.Pipedrive.OpenApiClient.Models.UpdateActivity200ResponseDataAttendeesItem>(global::Soenneker.Pipedrive.OpenApiClient.Models.UpdateActivity200ResponseDataAttendeesItem.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -352,6 +357,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
                 { "subject", n => { Subject = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
                 { "update_time", n => { UpdateTime = n.GetStringValue(); } },
+                { "update_user_id", n => { UpdateUserId = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -391,6 +397,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
             writer.WriteStringValue("subject", Subject);
             writer.WriteStringValue("type", Type);
             writer.WriteStringValue("update_time", UpdateTime);
+            writer.WriteIntValue("update_user_id", UpdateUserId);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }
