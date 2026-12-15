@@ -17196,28 +17196,23 @@
           },
           "website": {
             "type": "string",
-            "description": "The website of the organization",
-            "nullable": true
+            "description": "The website of the organization"
           },
           "linkedin": {
             "type": "string",
-            "description": "The LinkedIn profile URL of the organization",
-            "nullable": true
+            "description": "The LinkedIn profile URL of the organization"
           },
           "industry": {
             "type": "integer",
-            "description": "The industry the organization belongs to",
-            "nullable": true
+            "description": "The industry the organization belongs to"
           },
           "annual_revenue": {
             "type": "integer",
-            "description": "The annual revenue of the organization",
-            "nullable": true
+            "description": "The annual revenue of the organization"
           },
           "employee_count": {
             "type": "integer",
-            "description": "The number of employees in the organization",
-            "nullable": true
+            "description": "The number of employees in the organization"
           },
           "custom_fields": {
             "$ref": "#/components/schemas/UpdateOrganizationRequestCustomFields"
@@ -23560,7 +23555,7 @@
         }
       },
       "UpdatePersonRequestPostalAddress": {
-        "title": "PersonItemAddress",
+        "title": "UpdatePersonItemAddress",
         "type": "object",
         "properties": {
           "value": {
@@ -23613,8 +23608,7 @@
             "nullable": true
           }
         },
-        "description": "Postal address of the person, included if contact sync is enabled for the company",
-        "nullable": true
+        "description": "Postal address of the person, accepted only if contact sync is enabled for the company. To clear the address, send an empty object \u0060{}\u0060"
       },
       "UpdatePersonRequestImItem": {
         "title": "PersonItemIm",
@@ -24609,7 +24603,7 @@
         }
       },
       "UpdateOrganizationRequestAddress": {
-        "title": "OrganizationItemAddress",
+        "title": "UpdateOrganizationItemAddress",
         "type": "object",
         "properties": {
           "value": {
@@ -24662,8 +24656,7 @@
             "nullable": true
           }
         },
-        "description": "The address of the organization",
-        "nullable": true
+        "description": "The address of the organization. To clear the address, send an empty object \u0060{}\u0060"
       },
       "UpdateOrganizationRequestCustomFields": {
         "type": "object",

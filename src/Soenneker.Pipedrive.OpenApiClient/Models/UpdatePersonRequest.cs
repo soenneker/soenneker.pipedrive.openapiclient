@@ -176,7 +176,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
         public List<global::Soenneker.Pipedrive.OpenApiClient.Models.UpdatePersonRequestPhonesItem> Phones { get => _explicitNullValuePhones; set { _explicitNullValuePhones = value; AdditionalData?.Remove("phones"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("phones"); else _explicitNullProperties?.Remove("phones"); } }
         private List<global::Soenneker.Pipedrive.OpenApiClient.Models.UpdatePersonRequestPhonesItem> _explicitNullValuePhones = default!;
 #endif
-        /// <summary>Postal address of the person, included if contact sync is enabled for the company</summary>
+        /// <summary>Postal address of the person, accepted only if contact sync is enabled for the company. To clear the address, send an empty object `{}`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Pipedrive.OpenApiClient.Models.UpdatePersonRequestPostalAddress? PostalAddress { get => _explicitNullValuePostalAddress; set { _explicitNullValuePostalAddress = value; AdditionalData?.Remove("postal_address"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("postal_address"); else _explicitNullProperties?.Remove("postal_address"); } }

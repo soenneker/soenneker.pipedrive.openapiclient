@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Pipedrive.OpenApiClient.Models
 {
     /// <summary>
-    /// Postal address of the person, included if contact sync is enabled for the company
+    /// Postal address of the person, accepted only if contact sync is enabled for the company. To clear the address, send an empty object `{}`
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class UpdatePersonRequestPostalAddress : IAdditionalDataHolder, IParsable
@@ -157,8 +157,6 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
         public static global::Soenneker.Pipedrive.OpenApiClient.Models.UpdatePersonRequestPostalAddress CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            // Preserve a nullable root response.
-            if (parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) return null!;
             return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Pipedrive.OpenApiClient.Models.UpdatePersonRequestPostalAddress(), parseNode);
         }
         /// <summary>

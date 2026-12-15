@@ -9524,9 +9524,8 @@ paths:
                     type: integer
                 postal_address:
                   type: object
-                  nullable: true
-                  title: PersonItemAddress
-                  description: 'Postal address of the person, included if contact sync is enabled for the company'
+                  title: UpdatePersonItemAddress
+                  description: 'Postal address of the person, accepted only if contact sync is enabled for the company. To clear the address, send an empty object `{}`'
                   properties:
                     value:
                       type: string
@@ -12374,9 +12373,8 @@ paths:
                     type: integer
                 address:
                   type: object
-                  nullable: true
-                  title: OrganizationItemAddress
-                  description: The address of the organization
+                  title: UpdateOrganizationItemAddress
+                  description: 'The address of the organization. To clear the address, send an empty object `{}`'
                   properties:
                     value:
                       type: string
@@ -12419,23 +12417,18 @@ paths:
                       description: Postal code of the organization
                 website:
                   type: string
-                  nullable: true
                   description: The website of the organization
                 linkedin:
                   type: string
-                  nullable: true
                   description: The LinkedIn profile URL of the organization
                 industry:
                   type: integer
-                  nullable: true
                   description: The industry the organization belongs to
                 annual_revenue:
                   type: integer
-                  nullable: true
                   description: The annual revenue of the organization
                 employee_count:
                   type: integer
-                  nullable: true
                   description: The number of employees in the organization
                 custom_fields:
                   type: object
