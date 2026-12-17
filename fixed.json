@@ -6528,8 +6528,8 @@
         "tags": [
           "Organizations"
         ],
-        "summary": "Delete a organization",
-        "description": "Marks a organization as deleted. After 30 days, the organization will be permanently deleted.",
+        "summary": "Delete an organization",
+        "description": "Marks an organization as deleted. After 30 days, the organization will be permanently deleted.",
         "operationId": "DeleteOrganization",
         "parameters": [
           {
@@ -6576,7 +6576,7 @@
         "tags": [
           "Organizations"
         ],
-        "summary": "Get details of a organization",
+        "summary": "Get details of an organization",
         "description": "Returns the details of a specific organization.",
         "operationId": "GetOrganization",
         "parameters": [
@@ -6698,8 +6698,8 @@
         "tags": [
           "Organizations"
         ],
-        "summary": "Update a organization",
-        "description": "Updates the properties of a organization.",
+        "summary": "Update an organization",
+        "description": "Updates the properties of an organization.",
         "operationId": "UpdateOrganization",
         "parameters": [
           {
@@ -15087,7 +15087,7 @@
           },
           "type": {
             "type": "string",
-            "description": "The type of the activity. Must be the \u0060key_string\u0060 of an existing activity type (for example \u0060call\u0060 or \u0060meeting\u0060), not its display name. Activity types and their \u0060key_string\u0060 values are returned by \u0060GET /v1/activityTypes\u0060."
+            "description": "The type of the activity. Must be the \u0060key_string\u0060 of an active activity type, matched case-sensitively (key strings are lowercase, for example \u0060call\u0060 or \u0060meeting\u0060), not its display name. Deactivated types (\u0060active_flag\u0060 is \u0060false\u0060) are rejected. Activity types with their \u0060key_string\u0060 and \u0060active_flag\u0060 values are returned by \u0060GET /v1/activityTypes\u0060. If omitted when adding an activity, \u0060call\u0060 is used."
           },
           "owner_id": {
             "minimum": 1,
@@ -15244,7 +15244,7 @@
           },
           "type": {
             "type": "string",
-            "description": "The type of the activity. Must be the \u0060key_string\u0060 of an existing activity type (for example \u0060call\u0060 or \u0060meeting\u0060), not its display name. Activity types and their \u0060key_string\u0060 values are returned by \u0060GET /v1/activityTypes\u0060."
+            "description": "The type of the activity. Must be the \u0060key_string\u0060 of an active activity type, matched case-sensitively (key strings are lowercase, for example \u0060call\u0060 or \u0060meeting\u0060), not its display name. Deactivated types (\u0060active_flag\u0060 is \u0060false\u0060) are rejected. Activity types with their \u0060key_string\u0060 and \u0060active_flag\u0060 values are returned by \u0060GET /v1/activityTypes\u0060. If omitted when adding an activity, \u0060call\u0060 is used."
           },
           "owner_id": {
             "minimum": 1,
@@ -15657,7 +15657,7 @@
             "maximum": 100,
             "minimum": 0,
             "type": "integer",
-            "description": "The success probability percentage of the deal",
+            "description": "The success probability percentage of the deal. Set it only when deal probability is enabled for the deal\u0027s pipeline (the \u0060pipeline_id\u0060 in this request, or the deal\u0027s current pipeline); otherwise omit it, and don\u0027t send it as \u0060null\u0060 either.",
             "nullable": true
           },
           "lost_reason": {
@@ -20052,7 +20052,7 @@
       },
       "AddActivityRequestCustomFields": {
         "type": "object",
-        "description": "An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to \u0060null\u0060. For multi-option fields (field type \u0060set\u0060), use \u0060null\u0060 to clear the selection \u2014 sending an empty array \u0060[]\u0060 is not supported and will result in a validation error."
+        "description": "The custom field values to set, keyed by custom field key. The key is the 40-character hash returned by the entity\u0027s fields endpoint (for example \u0060GET /api/v2/dealFields\u0060). Unknown keys are rejected. To clear a value, set it to \u0060null\u0060.\n\nThe value format depends on the field type. Formats for the common types (\u0060time\u0060 and \u0060timerange\u0060 fields aren\u0027t covered here):\n\n- \u0060varchar\u0060, \u0060varchar_auto\u0060 and \u0060phone\u0060: a non-empty string of up to 255 characters.\n- \u0060text\u0060: a non-empty string of up to 65,535 characters.\n- \u0060double\u0060: a number, not a numeric string.\n- \u0060monetary\u0060: an object with a numeric \u0060value\u0060 (required) and an optional \u0060currency\u0060 code, for example \u0060{ \u0022value\u0022: 1500, \u0022currency\u0022: \u0022USD\u0022 }\u0060. A plain number is rejected.\n- \u0060enum\u0060: one option ID (an integer), not the option label.\n- \u0060set\u0060: a non-empty array of option IDs (integers), not labels or a comma-separated string. To clear it, send \u0060null\u0060, not \u0060[]\u0060.\n- \u0060address\u0060: an object with \u0060value\u0060, the full address as a string. Optional components such as \u0060country\u0060 or \u0060postal_code\u0060 are rejected unless \u0060value\u0060 is sent too.\n- \u0060date\u0060: a string in \u0060YYYY-MM-DD\u0060 format.\n- \u0060daterange\u0060: an object \u0060{ \u0022value\u0022: \u0022YYYY-MM-DD\u0022, \u0022until\u0022: \u0022YYYY-MM-DD\u0022 }\u0060.\n- \u0060user\u0060, \u0060people\u0060 and \u0060org\u0060: the integer ID of an existing user, person or organization.\n\nOption IDs are the \u0060id\u0060 values in the field\u0027s \u0060options\u0060, as returned by the fields endpoint."
       },
       "AddActivity200ResponseData": {
         "type": "object",
@@ -20460,7 +20460,7 @@
       },
       "UpdateActivityRequestCustomFields": {
         "type": "object",
-        "description": "An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to \u0060null\u0060. For multi-option fields (field type \u0060set\u0060), use \u0060null\u0060 to clear the selection \u2014 sending an empty array \u0060[]\u0060 is not supported and will result in a validation error."
+        "description": "The custom field values to set, keyed by custom field key. The key is the 40-character hash returned by the entity\u0027s fields endpoint (for example \u0060GET /api/v2/dealFields\u0060). Unknown keys are rejected. To clear a value, set it to \u0060null\u0060.\n\nThe value format depends on the field type. Formats for the common types (\u0060time\u0060 and \u0060timerange\u0060 fields aren\u0027t covered here):\n\n- \u0060varchar\u0060, \u0060varchar_auto\u0060 and \u0060phone\u0060: a non-empty string of up to 255 characters.\n- \u0060text\u0060: a non-empty string of up to 65,535 characters.\n- \u0060double\u0060: a number, not a numeric string.\n- \u0060monetary\u0060: an object with a numeric \u0060value\u0060 (required) and an optional \u0060currency\u0060 code, for example \u0060{ \u0022value\u0022: 1500, \u0022currency\u0022: \u0022USD\u0022 }\u0060. A plain number is rejected.\n- \u0060enum\u0060: one option ID (an integer), not the option label.\n- \u0060set\u0060: a non-empty array of option IDs (integers), not labels or a comma-separated string. To clear it, send \u0060null\u0060, not \u0060[]\u0060.\n- \u0060address\u0060: an object with \u0060value\u0060, the full address as a string. Optional components such as \u0060country\u0060 or \u0060postal_code\u0060 are rejected unless \u0060value\u0060 is sent too.\n- \u0060date\u0060: a string in \u0060YYYY-MM-DD\u0060 format.\n- \u0060daterange\u0060: an object \u0060{ \u0022value\u0022: \u0022YYYY-MM-DD\u0022, \u0022until\u0022: \u0022YYYY-MM-DD\u0022 }\u0060.\n- \u0060user\u0060, \u0060people\u0060 and \u0060org\u0060: the integer ID of an existing user, person or organization.\n\nOption IDs are the \u0060id\u0060 values in the field\u0027s \u0060options\u0060, as returned by the fields endpoint."
       },
       "UpdateActivity200ResponseData": {
         "type": "object",
@@ -20904,7 +20904,7 @@
       },
       "AddDealRequestCustomFields": {
         "type": "object",
-        "description": "An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to \u0060null\u0060. For multi-option fields (field type \u0060set\u0060), use \u0060null\u0060 to clear the selection \u2014 sending an empty array \u0060[]\u0060 is not supported and will result in a validation error."
+        "description": "The custom field values to set, keyed by custom field key. The key is the 40-character hash returned by the entity\u0027s fields endpoint (for example \u0060GET /api/v2/dealFields\u0060). Unknown keys are rejected. To clear a value, set it to \u0060null\u0060.\n\nThe value format depends on the field type. Formats for the common types (\u0060time\u0060 and \u0060timerange\u0060 fields aren\u0027t covered here):\n\n- \u0060varchar\u0060, \u0060varchar_auto\u0060 and \u0060phone\u0060: a non-empty string of up to 255 characters.\n- \u0060text\u0060: a non-empty string of up to 65,535 characters.\n- \u0060double\u0060: a number, not a numeric string.\n- \u0060monetary\u0060: an object with a numeric \u0060value\u0060 (required) and an optional \u0060currency\u0060 code, for example \u0060{ \u0022value\u0022: 1500, \u0022currency\u0022: \u0022USD\u0022 }\u0060. A plain number is rejected.\n- \u0060enum\u0060: one option ID (an integer), not the option label.\n- \u0060set\u0060: a non-empty array of option IDs (integers), not labels or a comma-separated string. To clear it, send \u0060null\u0060, not \u0060[]\u0060.\n- \u0060address\u0060: an object with \u0060value\u0060, the full address as a string. Optional components such as \u0060country\u0060 or \u0060postal_code\u0060 are rejected unless \u0060value\u0060 is sent too.\n- \u0060date\u0060: a string in \u0060YYYY-MM-DD\u0060 format.\n- \u0060daterange\u0060: an object \u0060{ \u0022value\u0022: \u0022YYYY-MM-DD\u0022, \u0022until\u0022: \u0022YYYY-MM-DD\u0022 }\u0060.\n- \u0060user\u0060, \u0060people\u0060 and \u0060org\u0060: the integer ID of an existing user, person or organization.\n\nOption IDs are the \u0060id\u0060 values in the field\u0027s \u0060options\u0060, as returned by the fields endpoint."
       },
       "AddDeal200ResponseData": {
         "type": "object",
@@ -21390,7 +21390,7 @@
       },
       "UpdateDealRequestCustomFields": {
         "type": "object",
-        "description": "An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to \u0060null\u0060. For multi-option fields (field type \u0060set\u0060), use \u0060null\u0060 to clear the selection \u2014 sending an empty array \u0060[]\u0060 is not supported and will result in a validation error."
+        "description": "The custom field values to set, keyed by custom field key. The key is the 40-character hash returned by the entity\u0027s fields endpoint (for example \u0060GET /api/v2/dealFields\u0060). Unknown keys are rejected. To clear a value, set it to \u0060null\u0060.\n\nThe value format depends on the field type. Formats for the common types (\u0060time\u0060 and \u0060timerange\u0060 fields aren\u0027t covered here):\n\n- \u0060varchar\u0060, \u0060varchar_auto\u0060 and \u0060phone\u0060: a non-empty string of up to 255 characters.\n- \u0060text\u0060: a non-empty string of up to 65,535 characters.\n- \u0060double\u0060: a number, not a numeric string.\n- \u0060monetary\u0060: an object with a numeric \u0060value\u0060 (required) and an optional \u0060currency\u0060 code, for example \u0060{ \u0022value\u0022: 1500, \u0022currency\u0022: \u0022USD\u0022 }\u0060. A plain number is rejected.\n- \u0060enum\u0060: one option ID (an integer), not the option label.\n- \u0060set\u0060: a non-empty array of option IDs (integers), not labels or a comma-separated string. To clear it, send \u0060null\u0060, not \u0060[]\u0060.\n- \u0060address\u0060: an object with \u0060value\u0060, the full address as a string. Optional components such as \u0060country\u0060 or \u0060postal_code\u0060 are rejected unless \u0060value\u0060 is sent too.\n- \u0060date\u0060: a string in \u0060YYYY-MM-DD\u0060 format.\n- \u0060daterange\u0060: an object \u0060{ \u0022value\u0022: \u0022YYYY-MM-DD\u0022, \u0022until\u0022: \u0022YYYY-MM-DD\u0022 }\u0060.\n- \u0060user\u0060, \u0060people\u0060 and \u0060org\u0060: the integer ID of an existing user, person or organization.\n\nOption IDs are the \u0060id\u0060 values in the field\u0027s \u0060options\u0060, as returned by the fields endpoint."
       },
       "UpdateDeal200ResponseData": {
         "type": "object",
@@ -23222,7 +23222,7 @@
         "properties": {
           "value": {
             "type": "string",
-            "description": "The full address of the person"
+            "description": "The full address of the person. Send \u0060value\u0060 with the full address whenever you set an address; the components are optional, but they are rejected when \u0060value\u0060 is missing or \u0060null\u0060."
           },
           "country": {
             "type": "string",
@@ -23293,7 +23293,7 @@
       },
       "AddPersonRequestCustomFields": {
         "type": "object",
-        "description": "An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to \u0060null\u0060. For multi-option fields (field type \u0060set\u0060), use \u0060null\u0060 to clear the selection \u2014 sending an empty array \u0060[]\u0060 is not supported and will result in a validation error."
+        "description": "The custom field values to set, keyed by custom field key. The key is the 40-character hash returned by the entity\u0027s fields endpoint (for example \u0060GET /api/v2/dealFields\u0060). Unknown keys are rejected. To clear a value, set it to \u0060null\u0060.\n\nThe value format depends on the field type. Formats for the common types (\u0060time\u0060 and \u0060timerange\u0060 fields aren\u0027t covered here):\n\n- \u0060varchar\u0060, \u0060varchar_auto\u0060 and \u0060phone\u0060: a non-empty string of up to 255 characters.\n- \u0060text\u0060: a non-empty string of up to 65,535 characters.\n- \u0060double\u0060: a number, not a numeric string.\n- \u0060monetary\u0060: an object with a numeric \u0060value\u0060 (required) and an optional \u0060currency\u0060 code, for example \u0060{ \u0022value\u0022: 1500, \u0022currency\u0022: \u0022USD\u0022 }\u0060. A plain number is rejected.\n- \u0060enum\u0060: one option ID (an integer), not the option label.\n- \u0060set\u0060: a non-empty array of option IDs (integers), not labels or a comma-separated string. To clear it, send \u0060null\u0060, not \u0060[]\u0060.\n- \u0060address\u0060: an object with \u0060value\u0060, the full address as a string. Optional components such as \u0060country\u0060 or \u0060postal_code\u0060 are rejected unless \u0060value\u0060 is sent too.\n- \u0060date\u0060: a string in \u0060YYYY-MM-DD\u0060 format.\n- \u0060daterange\u0060: an object \u0060{ \u0022value\u0022: \u0022YYYY-MM-DD\u0022, \u0022until\u0022: \u0022YYYY-MM-DD\u0022 }\u0060.\n- \u0060user\u0060, \u0060people\u0060 and \u0060org\u0060: the integer ID of an existing user, person or organization.\n\nOption IDs are the \u0060id\u0060 values in the field\u0027s \u0060options\u0060, as returned by the fields endpoint."
       },
       "AddPerson200ResponseData": {
         "type": "object",
@@ -23560,7 +23560,7 @@
         "properties": {
           "value": {
             "type": "string",
-            "description": "The full address of the person"
+            "description": "The full address of the person. Send \u0060value\u0060 with the full address whenever you set an address (to clear it, send an empty object \u0060{}\u0060 instead); the components are optional, but they are rejected when \u0060value\u0060 is missing or \u0060null\u0060. The whole address is replaced, so any component left out is cleared."
           },
           "country": {
             "type": "string",
@@ -23630,7 +23630,7 @@
       },
       "UpdatePersonRequestCustomFields": {
         "type": "object",
-        "description": "An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to \u0060null\u0060. For multi-option fields (field type \u0060set\u0060), use \u0060null\u0060 to clear the selection \u2014 sending an empty array \u0060[]\u0060 is not supported and will result in a validation error."
+        "description": "The custom field values to set, keyed by custom field key. The key is the 40-character hash returned by the entity\u0027s fields endpoint (for example \u0060GET /api/v2/dealFields\u0060). Unknown keys are rejected. To clear a value, set it to \u0060null\u0060.\n\nThe value format depends on the field type. Formats for the common types (\u0060time\u0060 and \u0060timerange\u0060 fields aren\u0027t covered here):\n\n- \u0060varchar\u0060, \u0060varchar_auto\u0060 and \u0060phone\u0060: a non-empty string of up to 255 characters.\n- \u0060text\u0060: a non-empty string of up to 65,535 characters.\n- \u0060double\u0060: a number, not a numeric string.\n- \u0060monetary\u0060: an object with a numeric \u0060value\u0060 (required) and an optional \u0060currency\u0060 code, for example \u0060{ \u0022value\u0022: 1500, \u0022currency\u0022: \u0022USD\u0022 }\u0060. A plain number is rejected.\n- \u0060enum\u0060: one option ID (an integer), not the option label.\n- \u0060set\u0060: a non-empty array of option IDs (integers), not labels or a comma-separated string. To clear it, send \u0060null\u0060, not \u0060[]\u0060.\n- \u0060address\u0060: an object with \u0060value\u0060, the full address as a string. Optional components such as \u0060country\u0060 or \u0060postal_code\u0060 are rejected unless \u0060value\u0060 is sent too.\n- \u0060date\u0060: a string in \u0060YYYY-MM-DD\u0060 format.\n- \u0060daterange\u0060: an object \u0060{ \u0022value\u0022: \u0022YYYY-MM-DD\u0022, \u0022until\u0022: \u0022YYYY-MM-DD\u0022 }\u0060.\n- \u0060user\u0060, \u0060people\u0060 and \u0060org\u0060: the integer ID of an existing user, person or organization.\n\nOption IDs are the \u0060id\u0060 values in the field\u0027s \u0060options\u0060, as returned by the fields endpoint."
       },
       "UpdatePerson200ResponseData": {
         "type": "object",
@@ -24394,7 +24394,7 @@
         "properties": {
           "value": {
             "type": "string",
-            "description": "The full address of the organization"
+            "description": "The full address of the organization. Send \u0060value\u0060 with the full address whenever you set an address; the components are optional, but they are rejected when \u0060value\u0060 is missing or \u0060null\u0060."
           },
           "country": {
             "type": "string",
@@ -24447,7 +24447,7 @@
       },
       "AddOrganizationRequestCustomFields": {
         "type": "object",
-        "description": "An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to \u0060null\u0060. For multi-option fields (field type \u0060set\u0060), use \u0060null\u0060 to clear the selection \u2014 sending an empty array \u0060[]\u0060 is not supported and will result in a validation error."
+        "description": "The custom field values to set, keyed by custom field key. The key is the 40-character hash returned by the entity\u0027s fields endpoint (for example \u0060GET /api/v2/dealFields\u0060). Unknown keys are rejected. To clear a value, set it to \u0060null\u0060.\n\nThe value format depends on the field type. Formats for the common types (\u0060time\u0060 and \u0060timerange\u0060 fields aren\u0027t covered here):\n\n- \u0060varchar\u0060, \u0060varchar_auto\u0060 and \u0060phone\u0060: a non-empty string of up to 255 characters.\n- \u0060text\u0060: a non-empty string of up to 65,535 characters.\n- \u0060double\u0060: a number, not a numeric string.\n- \u0060monetary\u0060: an object with a numeric \u0060value\u0060 (required) and an optional \u0060currency\u0060 code, for example \u0060{ \u0022value\u0022: 1500, \u0022currency\u0022: \u0022USD\u0022 }\u0060. A plain number is rejected.\n- \u0060enum\u0060: one option ID (an integer), not the option label.\n- \u0060set\u0060: a non-empty array of option IDs (integers), not labels or a comma-separated string. To clear it, send \u0060null\u0060, not \u0060[]\u0060.\n- \u0060address\u0060: an object with \u0060value\u0060, the full address as a string. Optional components such as \u0060country\u0060 or \u0060postal_code\u0060 are rejected unless \u0060value\u0060 is sent too.\n- \u0060date\u0060: a string in \u0060YYYY-MM-DD\u0060 format.\n- \u0060daterange\u0060: an object \u0060{ \u0022value\u0022: \u0022YYYY-MM-DD\u0022, \u0022until\u0022: \u0022YYYY-MM-DD\u0022 }\u0060.\n- \u0060user\u0060, \u0060people\u0060 and \u0060org\u0060: the integer ID of an existing user, person or organization.\n\nOption IDs are the \u0060id\u0060 values in the field\u0027s \u0060options\u0060, as returned by the fields endpoint."
       },
       "AddOrganization200ResponseData": {
         "type": "object",
@@ -24608,7 +24608,7 @@
         "properties": {
           "value": {
             "type": "string",
-            "description": "The full address of the organization"
+            "description": "The full address of the organization. Send \u0060value\u0060 with the full address whenever you set an address (to clear it, send an empty object \u0060{}\u0060 instead); the components are optional, but they are rejected when \u0060value\u0060 is missing or \u0060null\u0060. The whole address is replaced, so any component left out is cleared."
           },
           "country": {
             "type": "string",
@@ -24660,7 +24660,7 @@
       },
       "UpdateOrganizationRequestCustomFields": {
         "type": "object",
-        "description": "An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to \u0060null\u0060. For multi-option fields (field type \u0060set\u0060), use \u0060null\u0060 to clear the selection \u2014 sending an empty array \u0060[]\u0060 is not supported and will result in a validation error."
+        "description": "The custom field values to set, keyed by custom field key. The key is the 40-character hash returned by the entity\u0027s fields endpoint (for example \u0060GET /api/v2/dealFields\u0060). Unknown keys are rejected. To clear a value, set it to \u0060null\u0060.\n\nThe value format depends on the field type. Formats for the common types (\u0060time\u0060 and \u0060timerange\u0060 fields aren\u0027t covered here):\n\n- \u0060varchar\u0060, \u0060varchar_auto\u0060 and \u0060phone\u0060: a non-empty string of up to 255 characters.\n- \u0060text\u0060: a non-empty string of up to 65,535 characters.\n- \u0060double\u0060: a number, not a numeric string.\n- \u0060monetary\u0060: an object with a numeric \u0060value\u0060 (required) and an optional \u0060currency\u0060 code, for example \u0060{ \u0022value\u0022: 1500, \u0022currency\u0022: \u0022USD\u0022 }\u0060. A plain number is rejected.\n- \u0060enum\u0060: one option ID (an integer), not the option label.\n- \u0060set\u0060: a non-empty array of option IDs (integers), not labels or a comma-separated string. To clear it, send \u0060null\u0060, not \u0060[]\u0060.\n- \u0060address\u0060: an object with \u0060value\u0060, the full address as a string. Optional components such as \u0060country\u0060 or \u0060postal_code\u0060 are rejected unless \u0060value\u0060 is sent too.\n- \u0060date\u0060: a string in \u0060YYYY-MM-DD\u0060 format.\n- \u0060daterange\u0060: an object \u0060{ \u0022value\u0022: \u0022YYYY-MM-DD\u0022, \u0022until\u0022: \u0022YYYY-MM-DD\u0022 }\u0060.\n- \u0060user\u0060, \u0060people\u0060 and \u0060org\u0060: the integer ID of an existing user, person or organization.\n\nOption IDs are the \u0060id\u0060 values in the field\u0027s \u0060options\u0060, as returned by the fields endpoint."
       },
       "UpdateOrganization200ResponseData": {
         "type": "object",
@@ -30750,7 +30750,7 @@
         "properties": {
           "value": {
             "type": "string",
-            "description": "The full address of the person"
+            "description": "The full address of the person. Send \u0060value\u0060 with the full address whenever you set an address; the components are optional, but they are rejected when \u0060value\u0060 is missing or \u0060null\u0060."
           },
           "country": {
             "type": "string",
@@ -30865,7 +30865,7 @@
         "properties": {
           "value": {
             "type": "string",
-            "description": "The full address of the person"
+            "description": "The full address of the person. Send \u0060value\u0060 with the full address whenever you set an address; the components are optional, but they are rejected when \u0060value\u0060 is missing or \u0060null\u0060."
           },
           "country": {
             "type": "string",
@@ -30980,7 +30980,7 @@
         "properties": {
           "value": {
             "type": "string",
-            "description": "The full address of the person"
+            "description": "The full address of the person. Send \u0060value\u0060 with the full address whenever you set an address; the components are optional, but they are rejected when \u0060value\u0060 is missing or \u0060null\u0060."
           },
           "country": {
             "type": "string",
@@ -31095,7 +31095,7 @@
         "properties": {
           "value": {
             "type": "string",
-            "description": "The full address of the person"
+            "description": "The full address of the person. Send \u0060value\u0060 with the full address whenever you set an address; the components are optional, but they are rejected when \u0060value\u0060 is missing or \u0060null\u0060."
           },
           "country": {
             "type": "string",
@@ -31620,7 +31620,7 @@
         "properties": {
           "value": {
             "type": "string",
-            "description": "The full address of the organization"
+            "description": "The full address of the organization. Send \u0060value\u0060 with the full address whenever you set an address; the components are optional, but they are rejected when \u0060value\u0060 is missing or \u0060null\u0060."
           },
           "country": {
             "type": "string",
@@ -31681,7 +31681,7 @@
         "properties": {
           "value": {
             "type": "string",
-            "description": "The full address of the organization"
+            "description": "The full address of the organization. Send \u0060value\u0060 with the full address whenever you set an address; the components are optional, but they are rejected when \u0060value\u0060 is missing or \u0060null\u0060."
           },
           "country": {
             "type": "string",
@@ -31742,7 +31742,7 @@
         "properties": {
           "value": {
             "type": "string",
-            "description": "The full address of the organization"
+            "description": "The full address of the organization. Send \u0060value\u0060 with the full address whenever you set an address; the components are optional, but they are rejected when \u0060value\u0060 is missing or \u0060null\u0060."
           },
           "country": {
             "type": "string",
@@ -31803,7 +31803,7 @@
         "properties": {
           "value": {
             "type": "string",
-            "description": "The full address of the organization"
+            "description": "The full address of the organization. Send \u0060value\u0060 with the full address whenever you set an address; the components are optional, but they are rejected when \u0060value\u0060 is missing or \u0060null\u0060."
           },
           "country": {
             "type": "string",
@@ -44526,7 +44526,7 @@
       "properties": {
         "value": {
           "type": "string",
-          "description": "The full address of the organization"
+          "description": "The full address of the organization. Send \u0060value\u0060 with the full address whenever you set an address; the components are optional, but they are rejected when \u0060value\u0060 is missing or \u0060null\u0060."
         },
         "country": {
           "type": "string",
@@ -44623,7 +44623,7 @@
       "properties": {
         "value": {
           "type": "string",
-          "description": "The full address of the person"
+          "description": "The full address of the person. Send \u0060value\u0060 with the full address whenever you set an address; the components are optional, but they are rejected when \u0060value\u0060 is missing or \u0060null\u0060."
         },
         "country": {
           "type": "string",

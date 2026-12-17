@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "BDC15ACA5142189762CA9AAE35A62D6ECDB425BD418DEA0BF2A9ABB701C4AADFA6926330919596BB3E84D8F6FFBD11262FF17EA44FBE523F4F5AF69A70291B97",
+  "descriptionHash": "79AB368EAB5C805A5DCF6B842363289B1C3FD20420A52F82E7B92ECD3146CB419876BC317CD30693415D925114049E6FA19C0E03E08AD229196551A9FD3641DE",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "PipedriveOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Pipedrive.OpenApiClient",

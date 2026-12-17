@@ -40,7 +40,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Organizations.Item
         {
         }
         /// <summary>
-        /// Marks a organization as deleted. After 30 days, the organization will be permanently deleted.
+        /// Marks an organization as deleted. After 30 days, the organization will be permanently deleted.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Pipedrive.OpenApiClient.Models.DeleteOrganizationResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -76,7 +76,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Organizations.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Pipedrive.OpenApiClient.Models.GetOrganization200Response>(requestInfo, global::Soenneker.Pipedrive.OpenApiClient.Models.GetOrganization200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the properties of a organization.
+        /// Updates the properties of an organization.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Pipedrive.OpenApiClient.Models.UpdateOrganization200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -96,7 +96,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Organizations.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Pipedrive.OpenApiClient.Models.UpdateOrganization200Response>(requestInfo, global::Soenneker.Pipedrive.OpenApiClient.Models.UpdateOrganization200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Marks a organization as deleted. After 30 days, the organization will be permanently deleted.
+        /// Marks an organization as deleted. After 30 days, the organization will be permanently deleted.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -134,7 +134,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Organizations.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates the properties of a organization.
+        /// Updates the properties of an organization.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -132,7 +132,7 @@ namespace Soenneker.Pipedrive.OpenApiClient.Models
         public string Subpremise { get => _explicitNullValueSubpremise; set { _explicitNullValueSubpremise = value; AdditionalData?.Remove("subpremise"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("subpremise"); else _explicitNullProperties?.Remove("subpremise"); } }
         private string _explicitNullValueSubpremise = default!;
 #endif
-        /// <summary>The full address of the person</summary>
+        /// <summary>The full address of the person. Send `value` with the full address whenever you set an address (to clear it, send an empty object `{}` instead); the components are optional, but they are rejected when `value` is missing or `null`. The whole address is replaced, so any component left out is cleared.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; AdditionalData?.Remove("value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
